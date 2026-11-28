@@ -1,7 +1,8 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type CollectionConfig } from 'payload'
+import { nb } from '@payloadcms/translations/languages/nb'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
@@ -31,6 +32,8 @@ export default buildConfig({
   serverURL: process.env.PAYLOAD_URL || 'https://somiklinikken.no',
   admin: {
     user: Users.slug,
+    theme: 'light',
+    dateFormat: "d. MMM yyyy 'kl.' HH:mm",
     avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
@@ -59,7 +62,7 @@ export default buildConfig({
       icons: { icon: '/img/brand/somi-klinikken-logo-horizontal.png' },
     },
   },
-  collections: [
+  collections: ([
     Users,
     ...[Media, Pages, Posts, Behandlinger].map((collection) => ({
       ...collection,
@@ -89,7 +92,7 @@ export default buildConfig({
     SomiContentChanges,
     SomiPendingActions,
     SomiChangeRequests,
-  ],
+  ] as CollectionConfig[]).map((c) => ({ ...c, admin: { ...c.admin, hideAPIURL: true } })),
   globals: [
     ...[Header, Footer, SiteSettings, Homepage].map((global) => ({
       ...global,
@@ -100,6 +103,10 @@ export default buildConfig({
     })),
     SomiIntegrations,
   ],
+  i18n: {
+    supportedLanguages: { nb },
+    fallbackLanguage: 'nb',
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

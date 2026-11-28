@@ -9,7 +9,7 @@ const textList = (name: string, label: string, description?: string): Field => (
   name,
   type: 'array',
   label,
-  admin: { description, initCollapsed: true },
+  admin: { description, initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
   labels: { singular: 'Punkt', plural: 'Punkter' },
   fields: [{ name: 'text', type: 'textarea', required: true, label: 'Tekst' }],
 })
@@ -62,7 +62,8 @@ export const Behandlinger: CollectionConfig = {
               name: 'introPoints',
               type: 'array',
               label: 'Hovedpunkter under ingressen',
-              admin: { initCollapsed: true },
+              labels: { singular: 'Hovedpunkt', plural: 'Hovedpunkter' },
+              admin: { initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
               fields: [
                 { name: 'title', type: 'text', required: true, label: 'Tittel' },
                 { name: 'description', type: 'textarea', required: true, label: 'Tekst' },
@@ -80,7 +81,8 @@ export const Behandlinger: CollectionConfig = {
               name: 'faq',
               type: 'array',
               label: 'Vanlige spørsmål',
-              admin: { initCollapsed: true },
+              labels: { singular: 'Spørsmål', plural: 'Spørsmål' },
+              admin: { initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
               fields: [
                 { name: 'q', type: 'text', required: true, label: 'Spørsmål' },
                 { name: 'a', type: 'textarea', required: true, label: 'Svar' },
