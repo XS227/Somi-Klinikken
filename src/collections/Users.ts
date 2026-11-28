@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 import { allowed, can, ownerField, roles, roleLabels } from '@/lib/somi/access'
 import { auditChange, auditDelete } from '@/lib/somi/audit'
 
@@ -21,6 +21,20 @@ export const Users: CollectionConfig = {
     delete: ({ req, id }) => can(req.user, 'settings') && String(req.user?.id) !== String(id),
   },
   hooks: {
+    // Innlogging skjer bare med Vipps (/api/vipps/callback utsteder token direkte).
+    // Passordinnlogging via Payloads login-endepunkt avvises alltid.
+    beforeOperation: [
+      ({ operation, args }) => {
+        if (operation === 'forgotPassword' || operation === 'resetPassword')
+          throw new APIError('Innlogging skjer kun med Vipps.', 403)
+        return args
+      },
+    ],
+    beforeLogin: [
+      () => {
+        throw new APIError('Innlogging skjer kun med Vipps.', 403)
+      },
+    ],
     beforeDelete: [
       ({ id, req }) => {
         if (req.user && String(req.user.id) === String(id))

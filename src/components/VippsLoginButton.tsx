@@ -23,7 +23,7 @@ export function VippsLoginButton() {
         color: '#383838',
         textAlign: 'center',
       }}>
-        SOMI Klinikken — Admin
+        SOMI-panelet
       </p>
       <p style={{
         margin: 0,
@@ -32,7 +32,7 @@ export function VippsLoginButton() {
         textAlign: 'center',
         maxWidth: '280px',
       }}>
-        Logg inn med Vipps for å administrere nettsideinnhold.
+        Innlogging skjer med Vipps. Bare registrerte medarbeidere får tilgang.
       </p>
       <a
         href="/api/vipps/start"
@@ -73,20 +73,6 @@ export function VippsLoginButton() {
         </svg>
         Logg inn med Vipps
       </a>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          width: '100%',
-          gap: '8px',
-          color: '#aaa',
-          fontSize: '12px',
-        }}
-      >
-        <hr style={{ flex: 1, border: 'none', borderTop: '1px solid #ddd' }} />
-        eller e-post og passord nedenfor
-        <hr style={{ flex: 1, border: 'none', borderTop: '1px solid #ddd' }} />
-      </div>
     </div>
   )
 }

@@ -54,3 +54,11 @@
 [data-puck-entry] [class*="_PuckFields"] textarea::placeholder {
   color: #999999;
 }
+
+
+/* Vipps er eneste innloggingsmetode: skjul e-post/passord-skjema og glemt-passord. */
+.login__form,
+.forgot-password,
+a[href$="/forgot"] {
+  display: none !important;
+}
