@@ -1,0 +1,46 @@
+name: SOMI panel checks
+on:
+  pull_request:
+    branches: [nextjs-app]
+  push:
+    branches: [feature/somi-panelet-20261128]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run generate:types && npm run generate:importmap
+      - run: git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'
+      - run: npm run typecheck
+      - run: npm run test:somi
+      - name: Start disposable MongoDB replica set
+        run: |
+          docker run -d --name somi-test-mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for attempt in $(seq 1 30); do
+            if docker exec somi-test-mongo mongosh --quiet --eval 'db.adminCommand({ping:1})'; then break; fi
+            sleep 1
+          done
+          docker exec somi-test-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+      - name: Verify database boundaries and production build
+        env:
+          DATABASE_URL: mongodb://127.0.0.1:27017/somi_ci?replicaSet=rs0
+          PAYLOAD_SECRET: somi-ci-disposable-test-secret
+          PAYLOAD_URL: http://localhost:3002
+          SOMI_DATABASE_TESTS: 'true'
+          SOMI_EXTERNAL_AGENT_ENABLED: 'true'
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npx vitest run tests/int/somi-db.int.spec.ts
+          npm run build
+          npx playwright install --with-deps chromium
+          node --import=tsx tests/helpers/somi-browser-seed.ts
+          npm run start -- -p 3002 -H 127.0.0.1 > /tmp/somi-server.log 2>&1 &
+          somi_server_pid=$!
+          trap 'kill "$somi_server_pid"' EXIT
+          node --input-type=module -e 'for (let n=0;n<100;n++) { try { const r=await fetch("http://localhost:3002/admin/login"); if(r.ok) process.exit(0) } catch {} await new Promise(r=>setTimeout(r,500)) } process.exit(1)'
+          npm run test:somi:browser

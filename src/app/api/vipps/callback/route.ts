@@ -15,7 +15,7 @@ const WELL_KNOWN_TEST =
 const PHONE_WHITELIST = ['+4741227175', '+4745219525']
 
 // Derive public base URL from the redirect URI so redirects work behind NGINX
-const SITE_ORIGIN = new URL(process.env.VIPPS_REDIRECT_URI!).origin  // https://somiklinikken.no
+const SITE_ORIGIN = new URL(process.env.VIPPS_REDIRECT_URI || process.env.PAYLOAD_URL || 'https://somiklinikken.no').origin
 
 // Normalise any phone format to E.164 (+47XXXXXXXX)
 function normalizePhone(raw: string | undefined | null): string {
@@ -178,7 +178,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     await payload.update({
       collection: 'users',
       id: userId,
-      data: { phone },
+      data: { phone, name },
       overrideAccess: true,
     })
   } else {
@@ -186,6 +186,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       collection: 'users',
       data: {
         email,
+        name,
+        role: 'pending',
+        active: true,
         password: crypto.randomUUID(), // never used — Vipps is the auth provider
         vippsSub: sub,
         phone,
@@ -211,7 +214,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   console.log('[vipps/callback] login success — userId:', userId, 'redirecting to /admin')
 
-  const redirectTo = new URL('/admin', SITE_ORIGIN)
+  const redirectTo = new URL(req.cookies.has('somi-oauth-pending') ? '/admin/somi-connect' : '/admin', SITE_ORIGIN)
   const response = NextResponse.redirect(redirectTo)
   clearAuthCookies(response)
 

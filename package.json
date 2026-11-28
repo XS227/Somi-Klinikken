@@ -5,6 +5,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "somi:grant-owner": "tsx scripts/somi-grant-owner.ts",
+    "test:somi": "vitest run tests/int/somi-panel.int.spec.ts tests/int/somi-oauth.int.spec.ts tests/int/newsletter-render.int.spec.ts",
+    "typecheck": "tsc --noEmit",
+    "test:somi:browser": "node tests/somi-browser.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=1536\" next build --webpack",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev -p ${PORT:-3002}",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev -p ${PORT:-3002}",
