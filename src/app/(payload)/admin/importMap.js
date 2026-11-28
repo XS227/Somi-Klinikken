@@ -22,7 +22,14 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { TextRowLabel as TextRowLabel_efd4c54d248d7024be20e2b7ea05cc1d } from '@/components/somi/RowLabel'
+import { PanelNav as PanelNav_3229a5bb4f9d02a8b39c6286064a57f6 } from '@/components/somi/PanelNav'
+import { PanelIcon as PanelIcon_26faaa055d01b36912d868a3fc426d49 } from '@/components/somi/PanelIdentity'
+import { PanelLogo as PanelLogo_26faaa055d01b36912d868a3fc426d49 } from '@/components/somi/PanelIdentity'
 import { VippsLoginButton as VippsLoginButton_19dd123c4b92e642e0604ba987926756 } from '@/components/VippsLoginButton'
+import { PanelDashboard as PanelDashboard_943207a0033021f3c2956abd48d6e313 } from '@/components/somi/PanelDashboard'
+import { SeoView as SeoView_7c6638a85f7517b88950ccda0304b812 } from '@/components/somi/SeoView'
+import { AgentConsent as AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c } from '@/components/somi/AgentConsent'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -51,6 +58,13 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/somi/RowLabel#TextRowLabel": TextRowLabel_efd4c54d248d7024be20e2b7ea05cc1d,
+  "@/components/somi/PanelNav#PanelNav": PanelNav_3229a5bb4f9d02a8b39c6286064a57f6,
+  "@/components/somi/PanelIdentity#PanelIcon": PanelIcon_26faaa055d01b36912d868a3fc426d49,
+  "@/components/somi/PanelIdentity#PanelLogo": PanelLogo_26faaa055d01b36912d868a3fc426d49,
   "@/components/VippsLoginButton#VippsLoginButton": VippsLoginButton_19dd123c4b92e642e0604ba987926756,
+  "@/components/somi/PanelDashboard#PanelDashboard": PanelDashboard_943207a0033021f3c2956abd48d6e313,
+  "@/components/somi/SeoView#SeoView": SeoView_7c6638a85f7517b88950ccda0304b812,
+  "@/components/somi/AgentConsent#AgentConsent": AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

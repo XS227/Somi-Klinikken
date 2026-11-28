@@ -2,9 +2,9 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Priser | SOMI Klinikken i Sandnes',
+  title: 'Priser på hudpleie, bryn, vippeløft og laser i Sandnes | SOMI',
   description:
-    'Se priser på microblading, permanent makeup, laser hårfjerning, hudpleie og injeksjonsbehandlinger hos SOMI Klinikken i Sandnes.',
+    'Se behandlingspriser hos SOMI Klinikken i Sandnes: vippeløft, microblading, hudpleie, bryn, voks og laser. Finn behandling, pris og varighet – book time på nett.',
   openGraph: {
     type: 'website',
     title: 'Priser | SOMI Klinikken',

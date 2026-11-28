@@ -1,3 +1,4 @@
+import { requireStaff } from '@/lib/somi/requireStaff'
 import React from 'react'
 import type { Metadata } from 'next'
 import InternalPagesNav from '@/components/InternalPagesNav'
@@ -426,7 +427,10 @@ function Bar({ label, pct, color, value, title }: { label: string; pct: number; 
   )
 }
 
-export default function SeoStrategiPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function SeoStrategiPage() {
+  await requireStaff('/seo')
   return (
     <div className="seo-wrap">
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />

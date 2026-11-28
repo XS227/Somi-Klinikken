@@ -22,12 +22,14 @@ const BEHANDLING_SLUGS = [
   'permanent-makeup',
   'laser-harfjerning',
   'laser-tattoo-removal',
+  'fjerning-permanent-makeup',
   'injeksjonsbehandlinger',
   'profhilo',
   'medisinsk-hudpleie',
   'klassisk-hudpleie',
   'harfjerning-voks-elektrolyse',
   'gratis-konsultasjon',
+  'vippeloft-sandnes',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

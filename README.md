@@ -1,5 +1,7 @@
 # Payload Blank Template
 
+**SOMI-panelet:** se [moduler, SOMI-agent, roller og utrulling](docs/SOMI-PANELET.md). Det nye panelet bruker eksisterende CMS og nyhetsbrev. Første administrator tildeles fra server med `npm run somi:grant-owner -- eksisterende@epost.no`.
+
 [**⚠️ SOMI: frontend-gjenoppretting etter serverhendelsen 7. november 2026**](docs/INCIDENT-2026-11-07-FRONTEND-RECOVERY.md) – frontend-only reserve, full CMS gjenopprettes separat.
 
 

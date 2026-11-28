@@ -2,11 +2,16 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { getCmsExcerpts } from '@/lib/somi/treatments'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Behandlinger | SOMI Klinikken Sandnes',
+  title: 'Behandlinger i Sandnes | Bryn, vippeløft og hudpleie – SOMI',
   description:
-    'Utforsk alle behandlinger hos SOMI Klinikken i Sandnes: PRX-T33, BioRePeel CL3, permanent makeup, laser hårfjerning, hudpleie, injeksjoner og mer. Gratis konsultasjon inkludert.',
+    'Finn behandling hos SOMI Klinikken i Sandnes: microblading, bryn, vippeløft, hudpleie, voksing og laser. Les om alternativer, sammenlign priser og book time.',
   openGraph: {
     type: 'website',
     title: 'Behandlinger – SOMI Klinikken Sandnes',
@@ -46,9 +51,15 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'laser-tattoo-removal',
-    title: 'Laser tattoofjerning',
-    desc: 'Fjern tatoveringer effektivt med laser eller saline tattoo removal. Alle hudtyper.',
+    title: 'Laser tatoveringsfjerning',
+    desc: 'Individuelt tilpasset laserbehandling med Zimmer-kjøling. Gratis konsultasjon og mulighet for gratis testskudd.',
     icon: '⚡',
+  },
+  {
+    slug: 'fjerning-permanent-makeup',
+    title: 'Fjerning av permanent makeup (PMU)',
+    desc: 'Vurdering av gammel PMU, microblading og powder brows. Laserfjerning av bryn med gratis konsultasjon og mulighet for gratis testskudd.',
+    icon: '◌',
   },
   {
     slug: 'permanent-makeup',
@@ -101,7 +112,8 @@ const categories: TreatmentCategory[] = [
   },
 ]
 
-export default function BehandlingerPage() {
+export default async function BehandlingerPage() {
+  const excerpts = await getCmsExcerpts(await getPayload({ config }))
   return (
     <main style={{ paddingTop: 48, paddingBottom: 64 }}>
       <div className="container">
@@ -114,11 +126,15 @@ export default function BehandlingerPage() {
             hvordan vi jobber. Priser finner du på{' '}
             <a href="/priser" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>prissiden</a>.
           </p>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
+            <a className="btn btn--primary" href="/booking">Book time hos SOMI</a>
+            <a href="/behandlinger/vippeloft-sandnes" style={{display:'inline-flex',alignItems:'center',padding:'10px 18px',border:'1px solid #d6adb3',borderRadius:999,color:'#4b4145',textDecoration:'none'}}>Vippeløft i Sandnes · Se pris og behandling</a>
+          </div>
         </header>
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, minmax(0,1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
           gap: 16,
         }}>
           {categories.map((cat) => {
@@ -157,7 +173,7 @@ export default function BehandlingerPage() {
                   {cat.title}
                 </strong>
                 <p style={{ fontSize: 14, color: 'rgba(56,56,56,0.68)', lineHeight: 1.55, margin: 0 }}>
-                  {cat.desc}
+                  {excerpts[cat.slug] ?? cat.desc}
                 </p>
                 <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600, marginTop: 4 }}>
                   {cat.comingSoon ? 'Mer informasjon kommer' : 'Les mer →'}

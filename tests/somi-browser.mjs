@@ -1,0 +1,120 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import { mkdir } from 'node:fs/promises'
+
+if (process.env.SOMI_DATABASE_TESTS !== 'true') throw new Error('Kun for isolert testdatabase.')
+const base = process.env.SOMI_E2E_BASE_URL || 'http://localhost:3002'
+const output = process.env.SOMI_E2E_OUTPUT || 'test-results/somi'
+await mkdir(output, { recursive: true })
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH
+    ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH }
+    : {}),
+  args: process.env.SOMI_CHROMIUM_ARGS
+    ? JSON.parse(process.env.SOMI_CHROMIUM_ARGS)
+    : ['--no-sandbox'],
+})
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } })
+  const page = await context.newPage()
+  page.setDefaultTimeout(15000)
+  const errors = []
+  page.on('pageerror', (error) => errors.push(String(error)))
+  const login = await context.request.post(`${base}/api/users/login`, {
+    data: { email: 'somi-browser-owner@example.test', password: 'SomiBrowserTestOnly-2026' },
+  })
+  assert.equal(login.status(), 200, await login.text())
+  await page.goto(`${base}/admin`, { waitUntil: 'networkidle' })
+  await page.getByRole('heading', { name: 'SOMI-panelet', exact: true }).waitFor()
+  assert.equal(await page.locator('.app-header').count(), 1, 'One panel shell')
+  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 6)
+  await page.locator('.nav-toggler:visible').first().click()
+  await page.getByRole('navigation', { name: 'Moduler' }).waitFor()
+  await page.waitForFunction(
+    () => document.querySelector('.somi-nav').getBoundingClientRect().left >= -1,
+  )
+  await page.screenshot({ path: `${output}/desktop.png`, fullPage: true, animations: 'disabled' })
+  await page.locator('.nav-toggler:visible').first().click()
+  await page.locator('#somi-query').fill('bestiller')
+  await page.getByRole('button', { name: 'Finn', exact: true }).click()
+  await page.getByRole('heading', { name: 'Hvordan bestiller jeg time?' }).first().waitFor()
+  for (const width of [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.screenshot({ path: `${output}/mobile-${width}.png`, fullPage: true })
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      true,
+      `No overflow at ${width}`,
+    )
+  }
+  await page.goto(`${base}/admin/collections/somi-tasks/create`)
+  await page.getByRole('textbox', { name: 'Oppgave', exact: false }).fill('Test fra nettleser')
+  await page.getByRole('button', { name: 'Lagre', exact: true }).click()
+  await page.waitForURL(/somi-tasks\/[a-f\d]{24}$/)
+  const anonymous = await browser.newContext()
+  const unauthenticated = await anonymous.request.post(`${base}/api/somi/mcp`, {
+    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+    headers: { 'X-Somi-Panel': '1' },
+  })
+  assert.equal(unauthenticated.status(), 401)
+  assert.match(unauthenticated.headers()['www-authenticate'], /resource_metadata/)
+  console.log('PASS desktop, mobile, CMS save, internal SOMI search and MCP discovery')
+
+  const verifier = crypto.randomBytes(48).toString('base64url')
+  const challenge = crypto.createHash('sha256').update(verifier).digest('base64url')
+  const query = new URLSearchParams({
+    client_id: 'https://chatgpt.com/oauth/client.json',
+    redirect_uri: 'https://chatgpt.com/connector_platform_oauth_redirect',
+    response_type: 'code',
+    code_challenge_method: 'S256',
+    code_challenge: challenge,
+    state: 'browser-verified-state',
+    resource: `${base}/api/somi/mcp`,
+    scope: 'somi:panel',
+  })
+  await page.goto(`${base}/api/somi/authorize?${query}`)
+  await page.getByRole('heading', { name: 'SOMI i ChatGPT' }).waitFor()
+  let callback = ''
+  // Intercept the callback; the test never visits a real external account.
+  await page.route('https://chatgpt.com/connector_platform_oauth_redirect**', async (route) => {
+    callback = route.request().url()
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Test callback</p>' })
+  })
+  await page.getByRole('button', { name: 'Godkjenn tilkobling', exact: true }).click()
+  await page.waitForURL('https://chatgpt.com/connector_platform_oauth_redirect**')
+  const code = new URL(callback).searchParams.get('code')
+  assert.ok(code)
+  const tokenResponse = await context.request.post(`${base}/api/somi/token`, {
+    form: { grant_type: 'authorization_code', code, code_verifier: verifier },
+  })
+  assert.equal(tokenResponse.status(), 200, await tokenResponse.text())
+  const tokens = await tokenResponse.json()
+  const call = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+    data: {
+      jsonrpc: '2.0',
+      id: 7,
+      method: 'tools/call',
+      params: { name: 'panel_overview', arguments: {} },
+    },
+  })
+  assert.equal(call.status(), 200, await call.text())
+  assert.match(JSON.stringify(await call.json()), /SOMI-panelet/)
+  const refresh = await context.request.post(`${base}/api/somi/token`, {
+    data: { grant_type: 'refresh_token', refresh_token: tokens.refresh_token },
+  })
+  assert.equal(refresh.status(), 200, await refresh.text())
+  const rotated = await refresh.json()
+  await context.request.post(`${base}/api/somi/revoke`, { form: { token: rotated.refresh_token } })
+  const revoked = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${rotated.access_token}` },
+    data: { jsonrpc: '2.0', id: 8, method: 'tools/list' },
+  })
+  assert.equal(revoked.status(), 401)
+  assert.deepEqual(errors, [])
+  console.log('PASS consent, PKCE exchange, MCP call, refresh and revocation')
+} finally {
+  await browser.close()
+}

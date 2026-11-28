@@ -5,6 +5,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "somi:grant-owner": "tsx scripts/somi-grant-owner.ts",
+    "test:somi": "vitest run tests/int/somi-panel.int.spec.ts tests/int/somi-oauth.int.spec.ts tests/int/newsletter-render.int.spec.ts tests/int/somi-content.int.spec.ts",
+    "typecheck": "tsc --noEmit",
+    "test:somi:browser": "node tests/somi-browser.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=1536\" next build --webpack",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev -p ${PORT:-3002}",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev -p ${PORT:-3002}",
@@ -15,7 +19,9 @@
     "start": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=400\" next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "somi:seed-treatments": "tsx scripts/somi-seed-treatments.ts",
+    "somi:github-sync": "tsx scripts/somi-github-sync.ts"
   },
   "dependencies": {
     "@measured/puck": "^0.20.2",
