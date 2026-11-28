@@ -83,6 +83,9 @@ export interface Config {
     'somi-faq': SomiFaq;
     'somi-audit': SomiAudit;
     'somi-oauth': SomiOauth;
+    'somi-content-changes': SomiContentChange;
+    'somi-pending-actions': SomiPendingAction;
+    'somi-change-requests': SomiChangeRequest;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -106,6 +109,9 @@ export interface Config {
     'somi-faq': SomiFaqSelect<false> | SomiFaqSelect<true>;
     'somi-audit': SomiAuditSelect<false> | SomiAuditSelect<true>;
     'somi-oauth': SomiOauthSelect<false> | SomiOauthSelect<true>;
+    'somi-content-changes': SomiContentChangesSelect<false> | SomiContentChangesSelect<true>;
+    'somi-pending-actions': SomiPendingActionsSelect<false> | SomiPendingActionsSelect<true>;
+    'somi-change-requests': SomiChangeRequestsSelect<false> | SomiChangeRequestsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -269,6 +275,8 @@ export interface Post {
   createdAt: string;
 }
 /**
+ * Tekstene på behandlingssidene. Tomme felt bruker standardteksten fra nettsiden. Tidligere versjoner finnes under «Versjoner».
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "behandlinger".
  */
@@ -276,6 +284,56 @@ export interface Behandlinger {
   id: string;
   title: string;
   excerpt?: string | null;
+  tagline?: string | null;
+  heroDesc?: string | null;
+  introPoints?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  hvaSer?: string | null;
+  effektMot?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  hvemPasser?: string | null;
+  fordeler?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  foer?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  under?: string | null;
+  etter?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  faq?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  ctaText?: string | null;
   featuredImage?: (string | null) | Media;
   content?: {
     root: {
@@ -292,6 +350,9 @@ export interface Behandlinger {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Endres ikke uten avtale med utvikler (lenker og Google).
+   */
   slug: string;
   meta?: {
     title?: string | null;
@@ -507,6 +568,98 @@ export interface SomiOauth {
   createdAt: string;
 }
 /**
+ * Endringer SOMI har gjort på nettsiden. Be SOMI angre en endring, eller se Versjoner på behandlingen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-content-changes".
+ */
+export interface SomiContentChange {
+  id: string;
+  summary: string;
+  resource: string;
+  docId: string;
+  slug?: string | null;
+  fields?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  before?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  after?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  actor: string;
+  actorName?: string | null;
+  status: 'applied' | 'undone';
+  undoneAt?: string | null;
+  undoneByName?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-pending-actions".
+ */
+export interface SomiPendingAction {
+  id: string;
+  tokenHash: string;
+  actor: string;
+  kind: string;
+  payload:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  expiresAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Nye sider, design, bilder og funksjoner. Ønsket blir en oppgave hos utvikleren (SETAEI) innen få minutter.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-change-requests".
+ */
+export interface SomiChangeRequest {
+  id: string;
+  title: string;
+  /**
+   * Ikke skriv kundeopplysninger eller helseopplysninger her.
+   */
+  description: string;
+  page?: string | null;
+  status?: ('venter' | 'sendt' | 'ferdig' | 'feil') | null;
+  githubNumber?: number | null;
+  githubUrl?: string | null;
+  requestedBy?: string | null;
+  requestedByName?: string | null;
+  syncError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -593,6 +746,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'somi-oauth';
         value: string | SomiOauth;
+      } | null)
+    | ({
+        relationTo: 'somi-content-changes';
+        value: string | SomiContentChange;
+      } | null)
+    | ({
+        relationTo: 'somi-pending-actions';
+        value: string | SomiPendingAction;
+      } | null)
+    | ({
+        relationTo: 'somi-change-requests';
+        value: string | SomiChangeRequest;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -721,6 +886,56 @@ export interface PostsSelect<T extends boolean = true> {
 export interface BehandlingerSelect<T extends boolean = true> {
   title?: T;
   excerpt?: T;
+  tagline?: T;
+  heroDesc?: T;
+  introPoints?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  hvaSer?: T;
+  effektMot?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  hvemPasser?: T;
+  fordeler?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  foer?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  under?: T;
+  etter?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  ctaText?: T;
   featuredImage?: T;
   content?: T;
   slug?: T;
@@ -895,6 +1110,56 @@ export interface SomiOauthSelect<T extends boolean = true> {
   redirectUri?: T;
   consumed?: T;
   revoked?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-content-changes_select".
+ */
+export interface SomiContentChangesSelect<T extends boolean = true> {
+  summary?: T;
+  resource?: T;
+  docId?: T;
+  slug?: T;
+  fields?: T;
+  before?: T;
+  after?: T;
+  actor?: T;
+  actorName?: T;
+  status?: T;
+  undoneAt?: T;
+  undoneByName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-pending-actions_select".
+ */
+export interface SomiPendingActionsSelect<T extends boolean = true> {
+  tokenHash?: T;
+  actor?: T;
+  kind?: T;
+  payload?: T;
+  expiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-change-requests_select".
+ */
+export interface SomiChangeRequestsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  page?: T;
+  status?: T;
+  githubNumber?: T;
+  githubUrl?: T;
+  requestedBy?: T;
+  requestedByName?: T;
+  syncError?: T;
   updatedAt?: T;
   createdAt?: T;
 }

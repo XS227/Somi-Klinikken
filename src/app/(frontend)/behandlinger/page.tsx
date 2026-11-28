@@ -2,6 +2,11 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { getCmsExcerpts } from '@/lib/somi/treatments'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Behandlinger i Sandnes | Bryn, vippeløft og hudpleie – SOMI',
@@ -107,7 +112,8 @@ const categories: TreatmentCategory[] = [
   },
 ]
 
-export default function BehandlingerPage() {
+export default async function BehandlingerPage() {
+  const excerpts = await getCmsExcerpts(await getPayload({ config }))
   return (
     <main style={{ paddingTop: 48, paddingBottom: 64 }}>
       <div className="container">
@@ -167,7 +173,7 @@ export default function BehandlingerPage() {
                   {cat.title}
                 </strong>
                 <p style={{ fontSize: 14, color: 'rgba(56,56,56,0.68)', lineHeight: 1.55, margin: 0 }}>
-                  {cat.desc}
+                  {excerpts[cat.slug] ?? cat.desc}
                 </p>
                 <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600, marginTop: 4 }}>
                   {cat.comingSoon ? 'Mer informasjon kommer' : 'Les mer →'}

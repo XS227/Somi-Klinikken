@@ -22,6 +22,7 @@ import { SomiIntegrations } from './globals/SomiIntegrations'
 import { allowed } from './lib/somi/access'
 import { auditChange, auditDelete } from './lib/somi/audit'
 import { SomiOAuth } from './collections/SomiOAuth'
+import { SomiChangeRequests, SomiContentChanges, SomiPendingActions } from './collections/SomiContent'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -85,6 +86,9 @@ export default buildConfig({
     })),
     ...somiCollections,
     SomiOAuth,
+    SomiContentChanges,
+    SomiPendingActions,
+    SomiChangeRequests,
   ],
   globals: [
     ...[Header, Footer, SiteSettings, Homepage].map((global) => ({

@@ -1,3 +1,4 @@
+import { requireStaff } from '@/lib/somi/requireStaff'
 import React from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -394,7 +395,10 @@ function VideoScript({
   )
 }
 
-export default function KampanjePage() {
+export const dynamic = 'force-dynamic'
+
+export default async function KampanjePage() {
+  await requireStaff('/kampanje')
   return (
     <div className="kmp-wrap">
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />

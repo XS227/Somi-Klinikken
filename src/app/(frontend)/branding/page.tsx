@@ -1,3 +1,4 @@
+import { requireStaff } from '@/lib/somi/requireStaff'
 import React from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -108,7 +109,10 @@ const colors: { name: string; hex: string; note: string }[] = [
   { name: 'Hvit', hex: '#ffffff', note: 'Hovedbakgrunn på nettsiden.' },
 ]
 
-export default function BrandingPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function BrandingPage() {
+  await requireStaff('/branding')
   return (
     <div className="brd-wrap">
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />

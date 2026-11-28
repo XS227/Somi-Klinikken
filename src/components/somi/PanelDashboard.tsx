@@ -76,7 +76,7 @@ export async function PanelDashboard(props: AdminViewServerProps) {
                 <p>{m.description}</p>
                 <div className="somi-card-links">
                   {m.links.map((l) => (
-                    <Link key={l.href} href={l.href}>
+                    <Link key={l.href} href={l.href} prefetch={false}>
                       {l.label} <span aria-hidden>↗</span>
                     </Link>
                   ))}

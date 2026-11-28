@@ -16,6 +16,8 @@ export const modules: PanelModule[] = [
     links: [
       { label: 'Åpne SOMI', href: '/admin#somi-agent' },
       { label: 'ChatGPT / Claude', href: '/admin/somi-connect' },
+      { label: 'Endringer gjort av SOMI', href: '/admin/collections/somi-content-changes' },
+      { label: 'Ønsker til utvikler', href: '/admin/collections/somi-change-requests' },
     ],
   },
   {

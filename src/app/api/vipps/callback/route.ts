@@ -149,7 +149,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   const sub: string = userInfo.sub
   const phone = normalizePhone(userInfo.phone_number ?? userInfo.phoneNumber)
-  const name: string = userInfo.name ?? userInfo.given_name ?? 'Vipps User'
+  const vippsName: string | undefined = userInfo.name ?? userInfo.given_name ?? undefined
+  const name: string = vippsName ?? 'Vipps User'
   const email: string = userInfo.email ?? `${sub}@vipps.user`
 
   // Whitelist check
@@ -178,7 +179,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     await payload.update({
       collection: 'users',
       id: userId,
-      data: { phone, name },
+      // Behold navnet som er satt i panelet hvis Vipps ikke sender navn.
+      data: vippsName ? { phone, name: vippsName } : { phone },
       overrideAccess: true,
     })
   } else {
