@@ -1,0 +1,93 @@
+import { can, type Capability, type StaffIdentity } from './access'
+
+export type PanelModule = {
+  id: string
+  label: string
+  description: string
+  capability: Capability
+  links: { label: string; href: string }[]
+}
+export const modules: PanelModule[] = [
+  {
+    id: 'agent',
+    label: 'SOMI-agenten',
+    description: 'Oversikt, søk og oppfølging med dine tilganger.',
+    capability: 'panel',
+    links: [
+      { label: 'Åpne SOMI', href: '/admin#somi-agent' },
+      { label: 'ChatGPT / Claude', href: '/admin/somi-connect' },
+    ],
+  },
+  {
+    id: 'customers',
+    label: 'Kunder og oppfølging',
+    description: 'Kundekort, henvendelser og interne aktivitetsnotater.',
+    capability: 'customers',
+    links: [
+      { label: 'Kunderegister', href: '/admin/collections/somi-customers' },
+      { label: 'Henvendelser', href: '/admin/collections/somi-cases' },
+      { label: 'Kundenotater', href: '/admin/collections/somi-notes' },
+    ],
+  },
+  {
+    id: 'content',
+    label: 'Innhold og bilder',
+    description: 'Behandlinger, sider, artikler, bilder og kunnskapsbase.',
+    capability: 'content',
+    links: [
+      { label: 'Behandlinger', href: '/admin/collections/behandlinger' },
+      { label: 'Sider', href: '/admin/collections/pages' },
+      { label: 'Blogg', href: '/admin/collections/posts' },
+      { label: 'Mediebibliotek', href: '/admin/collections/media' },
+      { label: 'FAQ', href: '/admin/collections/somi-faq' },
+      { label: 'Forside', href: '/admin/globals/homepage' },
+    ],
+  },
+  {
+    id: 'marketing',
+    label: 'Nyhetsbrev og kundeklubb',
+    description: 'Eksisterende nyhetsbrev med abonnenter, samtykke og godkjent utsendelse.',
+    capability: 'marketing',
+    links: [
+      { label: 'Nyhetsbrev', href: '/kampanje/nyhetsbrev' },
+      { label: 'Abonnenter', href: '/admin/collections/newsletter-subscribers' },
+      { label: 'Utsendelser', href: '/admin/collections/newsletter-campaigns' },
+    ],
+  },
+  {
+    id: 'seo',
+    label: 'SEO og Google',
+    description: 'SEO-plan, sidemetadata og oppgaver for videre synlighet.',
+    capability: 'content',
+    links: [
+      { label: 'SEO-oversikt', href: '/seo' },
+      { label: 'Sidemetadata', href: '/admin/collections/pages' },
+    ],
+  },
+  {
+    id: 'calendar',
+    label: 'Plan og kalender',
+    description:
+      'Felles arbeidsliste, møter og frister. Booking håndteres fortsatt i bookingsystemet.',
+    capability: 'panel',
+    links: [
+      { label: 'Arbeidsliste', href: '/admin/collections/somi-tasks' },
+      { label: 'Kalender og møter', href: '/admin/collections/somi-calendar' },
+      { label: 'Kunnskapsbase', href: '/admin/collections/somi-faq' },
+    ],
+  },
+  {
+    id: 'settings',
+    label: 'Medarbeidere og oppsett',
+    description: 'Personlige roller, kundetilgang, tilkoblinger og endringslogg.',
+    capability: 'settings',
+    links: [
+      { label: 'Medarbeidere', href: '/admin/collections/users' },
+      { label: 'Tilkoblinger', href: '/admin/globals/somi-integrations' },
+      { label: 'Endringslogg', href: '/admin/collections/somi-audit' },
+      { label: 'Nettsted', href: '/admin/globals/site-settings' },
+    ],
+  },
+]
+export const modulesFor = (user: StaffIdentity | null | undefined) =>
+  modules.filter((m) => can(user, m.capability))

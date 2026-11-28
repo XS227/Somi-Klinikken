@@ -75,6 +75,14 @@ export interface Config {
     'newsletter-subscribers': NewsletterSubscriber;
     'newsletter-campaigns': NewsletterCampaign;
     'newsletter-deliveries': NewsletterDelivery;
+    'somi-customers': SomiCustomer;
+    'somi-notes': SomiNote;
+    'somi-cases': SomiCase;
+    'somi-tasks': SomiTask;
+    'somi-calendar': SomiCalendar;
+    'somi-faq': SomiFaq;
+    'somi-audit': SomiAudit;
+    'somi-oauth': SomiOauth;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +98,14 @@ export interface Config {
     'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
     'newsletter-campaigns': NewsletterCampaignsSelect<false> | NewsletterCampaignsSelect<true>;
     'newsletter-deliveries': NewsletterDeliveriesSelect<false> | NewsletterDeliveriesSelect<true>;
+    'somi-customers': SomiCustomersSelect<false> | SomiCustomersSelect<true>;
+    'somi-notes': SomiNotesSelect<false> | SomiNotesSelect<true>;
+    'somi-cases': SomiCasesSelect<false> | SomiCasesSelect<true>;
+    'somi-tasks': SomiTasksSelect<false> | SomiTasksSelect<true>;
+    'somi-calendar': SomiCalendarSelect<false> | SomiCalendarSelect<true>;
+    'somi-faq': SomiFaqSelect<false> | SomiFaqSelect<true>;
+    'somi-audit': SomiAuditSelect<false> | SomiAuditSelect<true>;
+    'somi-oauth': SomiOauthSelect<false> | SomiOauthSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -104,12 +120,14 @@ export interface Config {
     footer: Footer;
     'site-settings': SiteSetting;
     homepage: Homepage;
+    'somi-integrations': SomiIntegration;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'somi-integrations': SomiIntegrationsSelect<false> | SomiIntegrationsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -145,6 +163,10 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: string;
+  name?: string | null;
+  role: 'owner' | 'editor' | 'staff' | 'viewer' | 'pending';
+  active?: boolean | null;
+  customerAccess?: boolean | null;
   vippsSub?: string | null;
   phone?: string | null;
   updatedAt: string;
@@ -350,6 +372,141 @@ export interface NewsletterDelivery {
   createdAt: string;
 }
 /**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-customers".
+ */
+export interface SomiCustomer {
+  id: string;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  status?: ('active' | 'archived') | null;
+  /**
+   * Dette melder ikke kunden på nyhetsbrev. Bruk abonnentmodulen for påmelding og avmelding.
+   */
+  marketingConsent?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notes".
+ */
+export interface SomiNote {
+  id: string;
+  note: string;
+  customer: string | SomiCustomer;
+  kind?: ('note' | 'task' | 'reply') | null;
+  createdBy?: (string | null) | User;
+  requestKey: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-cases".
+ */
+export interface SomiCase {
+  id: string;
+  title: string;
+  customer: string | SomiCustomer;
+  status?: ('new' | 'in_progress' | 'waiting' | 'resolved') | null;
+  channel?: ('phone' | 'email' | 'website' | 'instagram' | 'other') | null;
+  assignedTo?: (string | null) | User;
+  dueAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-tasks".
+ */
+export interface SomiTask {
+  id: string;
+  title: string;
+  details?: string | null;
+  status?: ('planned' | 'in_progress' | 'waiting' | 'done') | null;
+  dueAt?: string | null;
+  assignedTo?: (string | null) | User;
+  module?: ('content' | 'marketing' | 'seo' | 'operations') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-calendar".
+ */
+export interface SomiCalendar {
+  id: string;
+  title: string;
+  startsAt: string;
+  kind?: ('meeting' | 'task' | 'milestone' | 'follow_up') | null;
+  details?: string | null;
+  status?: ('planned' | 'done' | 'cancelled') | null;
+  createdBy?: (string | null) | User;
+  requestKey: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-faq".
+ */
+export interface SomiFaq {
+  id: string;
+  question: string;
+  answer: string;
+  category?: ('clinic' | 'booking' | 'treatments' | 'aftercare' | 'marketing' | 'internal') | null;
+  status: 'draft' | 'approved';
+  sourceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-audit".
+ */
+export interface SomiAudit {
+  id: string;
+  actor: string;
+  action: string;
+  resource: string;
+  resourceId: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-oauth".
+ */
+export interface SomiOauth {
+  id: string;
+  tokenHash: string;
+  kind: 'code' | 'access' | 'refresh';
+  userId: string;
+  clientId: string;
+  sessionId: string;
+  expiresAt: string;
+  challenge?: string | null;
+  redirectUri?: string | null;
+  consumed?: boolean | null;
+  revoked?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -404,6 +561,38 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'newsletter-deliveries';
         value: string | NewsletterDelivery;
+      } | null)
+    | ({
+        relationTo: 'somi-customers';
+        value: string | SomiCustomer;
+      } | null)
+    | ({
+        relationTo: 'somi-notes';
+        value: string | SomiNote;
+      } | null)
+    | ({
+        relationTo: 'somi-cases';
+        value: string | SomiCase;
+      } | null)
+    | ({
+        relationTo: 'somi-tasks';
+        value: string | SomiTask;
+      } | null)
+    | ({
+        relationTo: 'somi-calendar';
+        value: string | SomiCalendar;
+      } | null)
+    | ({
+        relationTo: 'somi-faq';
+        value: string | SomiFaq;
+      } | null)
+    | ({
+        relationTo: 'somi-audit';
+        value: string | SomiAudit;
+      } | null)
+    | ({
+        relationTo: 'somi-oauth';
+        value: string | SomiOauth;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -452,6 +641,10 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  active?: T;
+  customerAccess?: T;
   vippsSub?: T;
   phone?: T;
   updatedAt?: T;
@@ -595,6 +788,118 @@ export interface NewsletterDeliveriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-customers_select".
+ */
+export interface SomiCustomersSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  status?: T;
+  marketingConsent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notes_select".
+ */
+export interface SomiNotesSelect<T extends boolean = true> {
+  note?: T;
+  customer?: T;
+  kind?: T;
+  createdBy?: T;
+  requestKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-cases_select".
+ */
+export interface SomiCasesSelect<T extends boolean = true> {
+  title?: T;
+  customer?: T;
+  status?: T;
+  channel?: T;
+  assignedTo?: T;
+  dueAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-tasks_select".
+ */
+export interface SomiTasksSelect<T extends boolean = true> {
+  title?: T;
+  details?: T;
+  status?: T;
+  dueAt?: T;
+  assignedTo?: T;
+  module?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-calendar_select".
+ */
+export interface SomiCalendarSelect<T extends boolean = true> {
+  title?: T;
+  startsAt?: T;
+  kind?: T;
+  details?: T;
+  status?: T;
+  createdBy?: T;
+  requestKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-faq_select".
+ */
+export interface SomiFaqSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  category?: T;
+  status?: T;
+  sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-audit_select".
+ */
+export interface SomiAuditSelect<T extends boolean = true> {
+  actor?: T;
+  action?: T;
+  resource?: T;
+  resourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-oauth_select".
+ */
+export interface SomiOauthSelect<T extends boolean = true> {
+  tokenHash?: T;
+  kind?: T;
+  userId?: T;
+  clientId?: T;
+  sessionId?: T;
+  expiresAt?: T;
+  challenge?: T;
+  redirectUri?: T;
+  consumed?: T;
+  revoked?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -731,6 +1036,23 @@ export interface Homepage {
   createdAt?: string | null;
 }
 /**
+ * Oppsett og ansvar. Nøkler og passord settes kun som miljøvariabler på serveren.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-integrations".
+ */
+export interface SomiIntegration {
+  id: string;
+  bookingUrl?: string | null;
+  integrationNotes?: string | null;
+  bookingProvider?: string | null;
+  googleProperty?: string | null;
+  analyticsProperty?: string | null;
+  instagramAccount?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -803,6 +1125,21 @@ export interface HomepageSelect<T extends boolean = true> {
   behandlingerSeksjonTittel?: T;
   teamSeksjonTittel?: T;
   googleAnalyticsId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-integrations_select".
+ */
+export interface SomiIntegrationsSelect<T extends boolean = true> {
+  bookingUrl?: T;
+  integrationNotes?: T;
+  bookingProvider?: T;
+  googleProperty?: T;
+  analyticsProperty?: T;
+  instagramAccount?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -4,6 +4,7 @@ import { headers as nextHeaders } from 'next/headers'
 import { getPayload, type Payload, type Where } from 'payload'
 import config from '@payload-config'
 import { renderEmail, type Template } from './render'
+import { can } from '@/lib/somi/access'
 
 export const getP = async (): Promise<Payload> => getPayload({ config })
 
@@ -11,7 +12,7 @@ export const getP = async (): Promise<Payload> => getPayload({ config })
 export async function getAdmin(headers?: Headers) {
   const payload = await getP()
   const { user } = await payload.auth({ headers: headers ?? (await nextHeaders()) })
-  return user ? { payload, user } : null
+  return can(user, 'marketing') ? { payload, user: user! } : null
 }
 
 export const siteUrl = () => (process.env.NEXT_PUBLIC_SERVER_URL || 'https://somiklinikken.no').replace(/\/$/, '')
