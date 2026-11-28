@@ -27,6 +27,7 @@ import { PanelIcon as PanelIcon_26faaa055d01b36912d868a3fc426d49 } from '@/compo
 import { PanelLogo as PanelLogo_26faaa055d01b36912d868a3fc426d49 } from '@/components/somi/PanelIdentity'
 import { VippsLoginButton as VippsLoginButton_19dd123c4b92e642e0604ba987926756 } from '@/components/VippsLoginButton'
 import { PanelDashboard as PanelDashboard_943207a0033021f3c2956abd48d6e313 } from '@/components/somi/PanelDashboard'
+import { SeoView as SeoView_7c6638a85f7517b88950ccda0304b812 } from '@/components/somi/SeoView'
 import { AgentConsent as AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c } from '@/components/somi/AgentConsent'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -61,6 +62,7 @@ export const importMap = {
   "@/components/somi/PanelIdentity#PanelLogo": PanelLogo_26faaa055d01b36912d868a3fc426d49,
   "@/components/VippsLoginButton#VippsLoginButton": VippsLoginButton_19dd123c4b92e642e0604ba987926756,
   "@/components/somi/PanelDashboard#PanelDashboard": PanelDashboard_943207a0033021f3c2956abd48d6e313,
+  "@/components/somi/SeoView#SeoView": SeoView_7c6638a85f7517b88950ccda0304b812,
   "@/components/somi/AgentConsent#AgentConsent": AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

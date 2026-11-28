@@ -57,10 +57,11 @@ export const modules: PanelModule[] = [
   {
     id: 'seo',
     label: 'SEO og Google',
-    description: 'SEO-plan, sidemetadata og oppgaver for videre synlighet.',
-    capability: 'content',
+    description: 'Søkeord, klikk og posisjon fra Google Search Console, oppdatert hver halvtime.',
+    capability: 'panel',
     links: [
-      { label: 'SEO-oversikt', href: '/seo' },
+      { label: 'Synlighet i Google', href: '/admin/seo' },
+      { label: 'SEO-plan (intern side)', href: '/seo' },
       { label: 'Sidemetadata', href: '/admin/collections/pages' },
     ],
   },

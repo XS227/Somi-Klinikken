@@ -43,6 +43,10 @@ export default buildConfig({
       Nav: '@/components/somi/PanelNav#PanelNav',
       views: {
         dashboard: { Component: '@/components/somi/PanelDashboard#PanelDashboard' },
+        somiSeo: {
+          Component: '@/components/somi/SeoView#SeoView',
+          path: '/seo',
+        },
         somiConnect: {
           Component: '@/components/somi/AgentConsent#AgentConsent',
           path: '/somi-connect',

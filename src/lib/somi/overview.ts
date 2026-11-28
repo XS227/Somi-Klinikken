@@ -1,3 +1,4 @@
+import { seoSummary } from './seo'
 import type { StaffContext } from './server'
 import { can } from './access'
 import { modulesFor } from './modules'
@@ -27,6 +28,7 @@ export async function panelOverview({ payload, user }: StaffContext) {
     payload.count({ ...auth, collection: 'behandlinger' }),
     can(user, 'customers') ? payload.count({ ...auth, collection: 'somi-customers' }) : null,
   ])
+  const seo = await seoSummary()
   return {
     name: 'SOMI-panelet',
     identity: { id: user.id, name: user.name || user.email, role: user.role },
@@ -78,10 +80,32 @@ export async function panelOverview({ payload, user }: StaffContext) {
         detail: 'Eksisterende booking. Ingen avtaler synkroniseres til panelet ennå.',
       },
       {
-        id: 'google',
-        label: 'Google og Instagram',
+        id: 'search-console',
+        label: 'Google Search Console',
+        status: seo.available ? 'configured' : 'needs_setup',
+        detail: seo.available
+          ? `Tilkoblet. Data til og med ${seo.latestDay}. Se SEO og Google.`
+          : String(seo.reason || 'Ikke tilgjengelig'),
+      },
+      {
+        id: 'analytics',
+        label: 'Google Analytics 4',
+        status: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? 'configured' : 'needs_setup',
+        detail: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+          ? 'Måling er aktiv på nettsiden. Rapporter vises i Google Analytics.'
+          : 'Målings-ID mangler.',
+      },
+      {
+        id: 'business-profile',
+        label: 'Google Bedriftsprofil',
         status: 'needs_setup',
-        detail: 'API-tilgang må kobles til før automatiske rapporter kan vises.',
+        detail: 'Google-tilgangen må fornyes før statistikk kan hentes automatisk.',
+      },
+      {
+        id: 'instagram',
+        label: 'Instagram',
+        status: 'needs_setup',
+        detail: 'Ikke koblet til.',
       },
       {
         id: 'agent',

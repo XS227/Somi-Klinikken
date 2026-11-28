@@ -1,5 +1,6 @@
 import { can, type Capability } from './access'
 import { panelOverview } from './overview'
+import { seoSummary } from './seo'
 import { PanelError, requireCapability, type StaffContext } from './server'
 import type { Where } from 'payload'
 
@@ -35,6 +36,13 @@ export const agentTools: Tool[] = [
     description: 'Finn behandlinger og lenker til innholdet. Ingen medisinsk vurdering.',
     capability: 'panel',
     inputSchema: schema({ query: string }),
+  },
+  {
+    name: 'seo_overview',
+    description:
+      'Synlighet i Google siste 28 dager: klikk, visninger, posisjon, viktigste søk, prioriterte behandlinger og anbefalinger (Google Search Console).',
+    capability: 'panel',
+    inputSchema: schema(),
   },
   {
     name: 'list_calendar',
@@ -120,6 +128,7 @@ export async function callTool(
   const auth = { user, overrideAccess: false as const, depth: 0 }
   if (name === 'panel_overview') return panelOverview(ctx)
   if (name === 'list_calendar') return (await panelOverview(ctx)).calendar
+  if (name === 'seo_overview') return seoSummary()
   if (name === 'faq_search' || name === 'search_treatments') {
     const query = textArg(args, 'query', 200, true)
     if (name === 'faq_search') {
