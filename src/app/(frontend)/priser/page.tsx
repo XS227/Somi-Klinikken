@@ -79,9 +79,9 @@ export default function PriserPage() {
           {/* Header */}
           <header className="section" style={{ paddingBottom: 0 }}>
             <div className="kicker">Priser</div>
-            <h1 className="h1" style={{ marginTop: 8 }}>Ryddig oversikt over priser</h1>
+            <h1 className="h1" style={{ marginTop: 8 }}>Priser på behandlinger i Sandnes</h1>
             <p className="muted" style={{ marginTop: 10, maxWidth: '74ch' }}>
-              Bruk søk eller kategori for rask oversikt over pris og varighet.
+              Finn priser og varighet for vippeløft, bryn, microblading, hudpleie, hårfjerning og andre behandlinger. Velg kategori, og book time når du er klar.
             </p>
 
             {/* Category jump chips */}

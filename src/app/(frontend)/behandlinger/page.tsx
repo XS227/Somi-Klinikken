@@ -4,9 +4,9 @@ import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
 
 export const metadata: Metadata = {
-  title: 'Behandlinger | SOMI Klinikken Sandnes',
+  title: 'Behandlinger i Sandnes | Bryn, vippeløft og hudpleie – SOMI',
   description:
-    'Utforsk alle behandlinger hos SOMI Klinikken i Sandnes: PRX-T33, BioRePeel CL3, permanent makeup, laser hårfjerning, hudpleie, injeksjoner og mer. Gratis konsultasjon inkludert.',
+    'Finn behandling hos SOMI Klinikken i Sandnes: microblading, bryn, vippeløft, hudpleie, voksing og laser. Les om alternativer, sammenlign priser og book time.',
   openGraph: {
     type: 'website',
     title: 'Behandlinger – SOMI Klinikken Sandnes',
@@ -120,6 +120,10 @@ export default function BehandlingerPage() {
             hvordan vi jobber. Priser finner du på{' '}
             <a href="/priser" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>prissiden</a>.
           </p>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
+            <a className="btn btn--primary" href="/booking">Book time hos SOMI</a>
+            <a href="/behandlinger/vippeloft-sandnes" style={{display:'inline-flex',alignItems:'center',padding:'10px 18px',border:'1px solid #d6adb3',borderRadius:999,color:'#4b4145',textDecoration:'none'}}>Vippeløft i Sandnes · Se pris og behandling</a>
+          </div>
         </header>
 
         <div style={{

@@ -29,6 +29,7 @@ const BEHANDLING_SLUGS = [
   'klassisk-hudpleie',
   'harfjerning-voks-elektrolyse',
   'gratis-konsultasjon',
+  'vippeloft-sandnes',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
