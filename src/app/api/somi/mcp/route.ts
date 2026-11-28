@@ -31,8 +31,9 @@ export async function GET(req: Request) {
 }
 export async function POST(req: Request) {
   try {
-    checkOrigin(req)
+    // Autentisering først: uten token skal klienten få 401 + WWW-Authenticate for å starte OAuth.
     const ctx = await mcpStaff(req)
+    checkOrigin(req)
     const body = await readBody(req)
     const id = body.id
     if (
