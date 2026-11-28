@@ -51,7 +51,7 @@ try {
   }
   await page.goto(`${base}/admin/collections/somi-tasks/create`)
   await page.getByRole('textbox', { name: 'Oppgave', exact: false }).fill('Test fra nettleser')
-  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await page.getByRole('button', { name: 'Lagre', exact: true }).click()
   await page.waitForURL(/somi-tasks\/[a-f\d]{24}$/)
   const anonymous = await browser.newContext()
   const unauthenticated = await anonymous.request.post(`${base}/api/somi/mcp`, {
