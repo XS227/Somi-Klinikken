@@ -32,6 +32,9 @@ export const Users: CollectionConfig = {
     ],
     beforeLogin: [
       () => {
+        // Kun i CI med engangsdatabase (nettlesertest med syntetiske brukere). Aldri satt i produksjon.
+        if (process.env.SOMI_DATABASE_TESTS === 'true' && process.env.SOMI_TEST_PASSWORD_LOGIN === 'true')
+          return
         throw new APIError('Innlogging skjer kun med Vipps.', 403)
       },
     ],

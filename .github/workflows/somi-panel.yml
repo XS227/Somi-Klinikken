@@ -34,6 +34,7 @@ jobs:
           PAYLOAD_URL: http://localhost:3002
           SOMI_DATABASE_TESTS: 'true'
           SOMI_EXTERNAL_AGENT_ENABLED: 'true'
+          SOMI_TEST_PASSWORD_LOGIN: 'true'
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           npx vitest run tests/int/somi-db.int.spec.ts
