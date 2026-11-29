@@ -58,6 +58,29 @@ export type SeoResult =
   | { ok: true; data: SeoSnapshot; ageMinutes: number }
   | { ok: false; reason: string }
 
+/** Keep numeric recommendations tied to the same snapshot as the focus table. */
+export function refreshSeoActions(data: Pick<SeoSnapshot, 'actions' | 'focus'>): SeoAction[] {
+  const format = (n: number) => n.toLocaleString('nb-NO', { maximumFractionDigits: 2 })
+  return (data.actions || []).map((action) => {
+    const query = action.title === 'Prioriter hudpleie i Sandnes'
+      ? 'hudpleie sandnes'
+      : action.title === 'Styrk siden om permanent makeup'
+        ? 'permanent sminke'
+        : null
+    if (!query) return action
+    const row = (data.focus || []).find((f) => f.query.trim().toLowerCase() === query)
+    const impressions = row?.impressions
+    const clicks = row?.clicks
+    const position = row?.position
+    const parts = [
+      impressions == null ? 'visninger: mangler data' : format(impressions) + ' visninger',
+      clicks == null ? 'klikk: mangler data' : format(clicks) + ' klikk',
+      position == null ? 'posisjon: mangler data' : 'snittposisjon ' + format(position),
+    ]
+    return { ...action, why: '«' + query + '»: ' + parts.join(', ') + ' i perioden.' }
+  })
+}
+
 export async function loadSeo(): Promise<SeoResult> {
   try {
     const [raw, info] = await Promise.all([readFile(SEO_PATH, 'utf8'), stat(SEO_PATH)])
@@ -82,6 +105,7 @@ export async function loadSeo(): Promise<SeoResult> {
       }
     }
     data.pages = [...pages.values()].sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
+    data.actions = refreshSeoActions(data)
     return { ok: true, data, ageMinutes: Math.round((Date.now() - info.mtimeMs) / 60000) }
   } catch (err) {
     const code = (err as NodeJS.ErrnoException)?.code
