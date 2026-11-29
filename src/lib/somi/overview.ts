@@ -2,10 +2,11 @@ import { seoSummary } from './seo'
 import type { StaffContext } from './server'
 import { can } from './access'
 import { modulesFor } from './modules'
+import { onboardingFor } from './onboarding'
 
 export async function panelOverview({ payload, user }: StaffContext) {
   const auth = { user, overrideAccess: false as const, depth: 0 }
-  const [tasks, calendar, treatments, customers] = await Promise.all([
+  const [tasks, calendar, treatments, customers, connections] = await Promise.all([
     payload.find({
       ...auth,
       collection: 'somi-tasks',
@@ -27,11 +28,44 @@ export async function panelOverview({ payload, user }: StaffContext) {
     }),
     payload.count({ ...auth, collection: 'behandlinger' }),
     can(user, 'customers') ? payload.count({ ...auth, collection: 'somi-customers' }) : null,
+    can(user, 'settings')
+      ? payload.find({
+          ...auth,
+          collection: 'users',
+          where: { 'somiConnection.firstConnectedAt': { exists: true } },
+          sort: '-somiConnection.firstConnectedAt',
+          limit: 100,
+          select: { name: true, role: true, active: true, somiConnection: true },
+        })
+      : null,
   ])
   const seo = await seoSummary()
   return {
     name: 'SOMI-panelet',
     identity: { id: user.id, name: user.name || user.email, role: user.role },
+    onboarding: onboardingFor(user),
+    sharedWorkspace: {
+      name: 'SOMI-panelet',
+      calendar: '/admin/collections/somi-calendar',
+      tasks: '/admin/collections/somi-tasks',
+      note: 'Medarbeidere bruker felles kalender og arbeidsliste med personlige roller. Kalenderen er intern; booking synkroniseres ikke.',
+    },
+    ...(connections
+      ? {
+          connections: connections.docs
+            .filter((d) => d.somiConnection?.firstConnectedAt)
+            .map((d) => ({
+              userId: d.id,
+              name: d.name || 'Medarbeider',
+              role: d.role,
+              active: d.active,
+              firstConnectedAt: d.somiConnection!.firstConnectedAt,
+              lastConnectedAt: d.somiConnection!.lastConnectedAt,
+              client: d.somiConnection!.client,
+              welcomeShownAt: d.somiConnection!.welcomeShownAt,
+            })),
+        }
+      : {}),
     permissions: {
       editContent: can(user, 'content'),
       editPricesServicesCategories: can(user, 'content'),

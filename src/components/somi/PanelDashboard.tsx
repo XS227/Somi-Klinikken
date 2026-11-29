@@ -62,6 +62,21 @@ export async function PanelDashboard(props: AdminViewServerProps) {
           </Link>
         )}
       </div>
+      {data.connections && data.connections.length > 0 && (
+        <section className="somi-card">
+          <h2>Medarbeidere koblet til SOMI</h2>
+          <ul className="somi-work-list">
+            {data.connections.map((c) => (
+              <li key={c.userId}>
+                <Link href={`/admin/collections/users/${c.userId}`}>{c.name}</Link>
+                <small>
+                  Første tilkobling: {date(c.firstConnectedAt)} · {c.client}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="somi-section">
         <div className="somi-section-heading">
           <h2>Din arbeidsflate</h2>

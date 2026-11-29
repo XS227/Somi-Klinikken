@@ -21,6 +21,11 @@ export async function AgentConsent(props: AdminViewServerProps) {
               vegne.
             </p>
             <p>
+              Når tilkoblingen lykkes, registreres tidspunktet i fellespanelet slik at Khabat kan se
+              at du er koblet til. I den første samtalen får du en personlig velkomst fra SOMI. Dere
+              bruker samme interne kalender og arbeidsliste, med hver deres tilganger.
+            </p>
+            <p>
               Kundeopplysninger du ber SOMI hente, deles med {clientKind(pending.clientId)} i den
               aktuelle samtalen. Redaktører kan endre innhold og nettsidens priser etter
               forhåndsvisning og tydelig bekreftelse. SEO-innstillinger, utvikling og integrasjoner

@@ -3,6 +3,7 @@ import type { Payload } from 'payload'
 import type { MongooseAdapter } from '@payloadcms/db-mongodb'
 import { can } from './access'
 import { PanelError, type StaffContext } from './server'
+import { recordAgentConnection } from './onboarding'
 
 export const oauthScope = 'somi:panel'
 export const pendingCookie = 'somi-oauth-pending'
@@ -229,10 +230,15 @@ export async function exchangeToken(payload: Payload, body: Record<string, strin
         grant.challenge)
   )
     throw new PanelError('invalid_grant')
-  await freshUser(payload, grant.userId)
+  const user = await freshUser(payload, grant.userId)
   const consumed = await store.findOneAndUpdate(filter, { $set: { consumed: true } }).lean()
   if (!consumed) throw new PanelError('invalid_grant')
-  return createTokens(payload, grant)
+  const tokens = await createTokens(payload, grant)
+  if (isCode) {
+    const client = clientKind(grant.clientId)
+    if (client) await recordAgentConnection(payload, user, client)
+  }
+  return tokens
 }
 export async function oauthStaff(payload: Payload, authorization: string): Promise<StaffContext> {
   const token = authorization.match(/^Bearer (somi_at_[A-Za-z0-9_-]{43})$/)?.[1]

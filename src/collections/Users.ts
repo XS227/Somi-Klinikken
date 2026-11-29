@@ -33,7 +33,10 @@ export const Users: CollectionConfig = {
     beforeLogin: [
       () => {
         // Kun i CI med engangsdatabase (nettlesertest med syntetiske brukere). Aldri satt i produksjon.
-        if (process.env.SOMI_DATABASE_TESTS === 'true' && process.env.SOMI_TEST_PASSWORD_LOGIN === 'true')
+        if (
+          process.env.SOMI_DATABASE_TESTS === 'true' &&
+          process.env.SOMI_TEST_PASSWORD_LOGIN === 'true'
+        )
           return
         throw new APIError('Innlogging skjer kun med Vipps.', 403)
       },
@@ -78,6 +81,24 @@ export const Users: CollectionConfig = {
     tokenExpiration: 7200,
   },
   fields: [
+    {
+      name: 'somiConnection',
+      type: 'group',
+      label: 'Personlig SOMI-tilkobling',
+      access: { create: () => false, update: () => false },
+      admin: {
+        readOnly: true,
+        description:
+          'Registreres automatisk etter vellykket tilkobling. Endrer ingen roller eller tilganger.',
+      },
+      fields: [
+        { name: 'firstConnectedAt', type: 'date', label: 'Første vellykkede tilkobling' },
+        { name: 'lastConnectedAt', type: 'date', label: 'Siste nye tilkobling' },
+        { name: 'client', type: 'text', label: 'Tilkoblet fra' },
+        { name: 'welcomeId', type: 'text', admin: { hidden: true } },
+        { name: 'welcomeShownAt', type: 'date', label: 'Velkomst vist' },
+      ],
+    },
     { name: 'name', type: 'text', label: 'Visningsnavn' },
     {
       name: 'role',
