@@ -1,5 +1,7 @@
 # SOMI-panelet
 
+> Tilgang og arbeidsflyt ble oppdatert 29. november 2026. [Katarinas redaktørtilgang og SETAEI-godkjenning](SOMI-EDITOR-APPROVAL-2026-11-29.md) er gjeldende for SEO, priser, blogg, bilder, utvikling og integrasjoner. Eldre leveransebeskrivelser nedenfor dokumenterer grunnversjonen.
+
 Intern arbeidsflate på `/admin`, bygget videre på SOMIs eksisterende Next.js 16 / Payload 3 / MongoDB. Mønsteret følger Sten-panelet: felles modulmeny, personlig innlogging, egen kundetilgang, kalender, endringslogg og rollefiltrerte agentverktøy. Referanse: `XS227/stenhuset-web`, `fix/sten-first-introduction-20261126`, `docs/sten-panelet-beta.md`, `admin/_layout.php` og `api/sten/mcp.php`. Ingen Stenhuset-data er kopiert.
 
 ## Moduler og faktisk funksjon
@@ -45,7 +47,7 @@ OAuth-oppdagelse finnes under `/.well-known/oauth-authorization-server` og `/.we
 
 Etter HTTPS-utrulling settes `SOMI_EXTERNAL_AGENT_ENABLED=true` og serveradressen `https://somiklinikken.no/api/somi/mcp` legges inn i ChatGPT/Claude med OAuth. Dette er ikke aktivert eller appregistrert på produksjon av kodeleveransen. Del aldri Payload-passord eller administratortoken i chat. API-et har ikke wildcard CORS; interne browserkall krever riktig Origin eller `X-Somi-Panel: 1`. Body begrenses til 16 KiB og sensitive svar har `Cache-Control: no-store`.
 
-Den interne SOMI-flaten bruker verktøy direkte, uten ekstern språkmodell. Ved ekstern tilkobling hentes data bare etter medarbeiderens verktøyforespørsler; samtykkesiden forklarer at data deles med den valgte klienten. Agenten publiserer ikke innhold, endrer ikke priser og sender ikke nyhetsbrev.
+Den interne SOMI-flaten bruker verktøy direkte, uten ekstern språkmodell. Ved ekstern tilkobling hentes data bare etter medarbeiderens verktøyforespørsler; samtykkesiden forklarer at data deles med den valgte klienten. Redaktører kan lagre og publisere godkjent innhold og endre nettsidens priser gjennom SOMI etter forhåndsvisning og eksplisitt bekreftelse. SEO-innstillinger, eksisterende URL-er, utvikling og integrasjoner krever SETAEI-godkjenning. Agenten sender ikke nyhetsbrev.
 
 ## Utrulling
 

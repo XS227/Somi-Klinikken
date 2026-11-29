@@ -38,3 +38,15 @@ Panelet tilbyr varslingsveiledning og husker avvisning per bruker/nettleser. Mob
 - Oppdater kun `5.249.252.88`. Ingen SOMI-tjenester gjenopprettes på de gamle serverne.
 
 Etter serveroppdatering må ChatGPT oppdatere verktøylisten/tilkoblingen for å se de nye pris- og bloggverktøyene. Tilgangssperrene på serveren gjelder også gamle tilkoblinger.
+
+
+## Bekreftet produksjonsstatus 29. november 2026
+
+- PR [#168](https://github.com/XS227/Somi-Klinikken/pull/168) er slått sammen som `552cadf175f9e38daeca391d343c8f3a6169c224` og satt i drift på `5.249.252.88`.
+- GitHub Actions-kjøring [46245761584](https://github.com/XS227/Somi-Klinikken/actions/runs/46245761584) er grønn. 22 SOMI-tester, 9 MongoDB-integrasjonstester, TypeScript, produksjonsbygg og utvidet mobil/desktop-/redaktør-/OAuth-test er bestått.
+- Katarinas faktiske konto er `editor`. SEO-forhåndsvisning avvises med 403, mens pris- og bloggverktøy er tilgjengelige. Khabat er `owner`. Ingen roller ble endret.
+- Hjem, admininnlogging, priser, blogg, resultater og permanent makeup svarer 200. Pris-API-et leverer alle 15 kategorier og 165 eksisterende tjenester. Ingen eksisterende priser eller bookingpriser ble endret.
+- Aktiv SOMI-tilkobling i ChatGPT leser nå den nye policyen og utviklermodulen. Nye verktøy kan kreve oppdatering av ChatGPTs verktøyliste.
+- Backup av alle 25 eksisterende samlinger er validert i `/home/ubuntu/backups/somi-editor-approval-20261129/database.ejson.gz`. Forrige bygg og commit er beholdt i samme katalog. Ingen testidentiteter er lagt i produksjon.
+- Produksjonsbygget ble klargjort og kontrollert i en separat worktree før byttet. Den midlertidige testprosessen på loopback-port 3003 er stoppet.
+- Tre separate ønsker er registrert for SETAEI-godkjenning: Instagram/Google Bedriftsprofil, automatisk overføring av valgte Drive-bilder, og varsler ved panelhendelser. Ingen av disse integrasjonene er aktivert.
