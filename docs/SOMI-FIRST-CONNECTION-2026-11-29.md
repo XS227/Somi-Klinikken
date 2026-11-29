@@ -31,3 +31,15 @@ ChatGPT kan kontrollere `panel_overview.connections` hver time og varsle én gan
 ## Validering
 
 Databaseintegrasjon kontrollerer vellykket og mislykket OAuth, bevart førstetidspunkt, token-refresh, engangsvelkomst, bekreftelse med feil identitet, beskyttelse mot forfalsket tilkoblingsmetadata, administratorens private tilkoblingsoversikt og delt kalender med riktig forfatter. Eksisterende rolle-, SEO-, pris-, blogg-, OAuth- og nettlesertester beholdes. Testdata brukes kun i isolert replica-set-database.
+
+
+## Utrullingsstatus og gjenopptakelse
+
+- PR [#172](https://github.com/XS227/Somi-Klinikken/pull/172) er slått sammen som `af8ee6bd1fe258f843dbca940382999ec3a00f48`. Kjøring [46248676230](https://github.com/XS227/Somi-Klinikken/actions/runs/46248676230) er grønn: 22 SOMI-tester, 11 databaseintegrasjonstester, typekontroll, bygg og nettlesertester.
+- **Ikke bekreftet aktiv i produksjon.** Remote-forbindelsen sluttet å svare mens et separat produksjonsbygg ble klargjort. SOMI-API-et svarte fortsatt normalt, men hadde ennå ikke `connections` i `panel_overview`. Ingen ny release er byttet inn, og ingen roller er endret.
+- Server: `5.249.252.88`, prosjekt `/home/ubuntu/somi-klinikken`. Staging-worktree: `/home/ubuntu/somi-build-welcome-20261129`, commit `0d73658034d566840f0176959fb94c09477e9f60`, forventet kode-tre `d0d120d7fdf1372f7a50170b3898b4b3bd5e8d85`. Oppstartet byggeprosess var PID `2217603`; sluttstatus må leses før den eventuelt startes igjen.
+- Validert backup: `/home/ubuntu/backups/somi-welcome-20261129/database.ejson.gz`, 28 samlinger, 55 616 byte. Bygg- og typekontrollogger ligger i samme mappe. Forrige commit er lagret der. Byggestatus på serveren er ukjent inntil Remote svarer.
+- Når forbindelsen er tilbake: kontroller bygg og aktiv commit, behold forrige `.next`, bytt kun på `.88`, restart bare SOMI-tjenesten og kontroller reell ny prosess samt `panel_overview.connections`. Ikke kjør syntetiske OAuth-/velkomsttester på Katarinas produksjonskonto eller marker velkomsten som vist for henne.
+- Katarinas verifiserte identitet er `6a27ef7c1e04ae33ada24a5e`, rolle `editor`; hun hadde ingen OAuth-access-grants da arbeidet begynte. Eventuell faktisk tilkobling mens utrullingen ventet må undersøkes før status rapporteres.
+- ChatGPT-varsling er **ikke aktivert**. Opprettelse av betinget timeskontroll ble avvist med `too_many_active_automations`, 5 av 5 aktive oppgaver. Ingen oppgave ble opprettet, pauset eller endret. Brukeren må velge hvilken eksisterende oppgave som midlertidig kan pauses før en ny oppgave opprettes.
+- Ny oppgave skal bare varsle én gang ved bekreftet `connections.userId` lik Katarinas ID og gyldig `firstConnectedAt`, deretter stoppe. Manglende `connections` betyr ukjent status, ikke at hun ikke er koblet til.
