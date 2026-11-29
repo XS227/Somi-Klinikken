@@ -33,7 +33,16 @@ ChatGPT kan kontrollere `panel_overview.connections` hver time og varsle én gan
 Databaseintegrasjon kontrollerer vellykket og mislykket OAuth, bevart førstetidspunkt, token-refresh, engangsvelkomst, bekreftelse med feil identitet, beskyttelse mot forfalsket tilkoblingsmetadata, administratorens private tilkoblingsoversikt og delt kalender med riktig forfatter. Eksisterende rolle-, SEO-, pris-, blogg-, OAuth- og nettlesertester beholdes. Testdata brukes kun i isolert replica-set-database.
 
 
-## Utrullingsstatus og gjenopptakelse
+## Bekreftet aktiv 29. november 2026
+
+- Velkomst og tilkoblingsregistrering er satt i drift på `5.249.252.88`. Produksjonsbygget fra PR #172 er kontrollert, forrige bygg er beholdt, og en ny aktiv SOMI-prosess er verifisert.
+- `panel_overview` returnerer nå `onboarding`, `sharedWorkspace` og administratorens `connections`. Listen var tom etter utrullingen; Katarina var ennå ikke tilkoblet. Ingen produksjonsvelkomst ble markert som vist på hennes vegne.
+- Hjem, admininnlogging, priser, blogg, resultater og permanent makeup svarer 200. Tilgangene er uendret, og ingen kalenderavtaler ble opprettet.
+- Brukeren godkjente midlertidig pause av «SOMI – ukentlig SEO» for å frigjøre plass. Oppgaven `Automation_9841b665bb7081919f1e929275fc2a35` er bekreftet pauset med opprinnelig prompt og kalenderregel bevart.
+- Varselkontrollen «Katarinas SOMI-tilkobling», `Automation_74f78723702881919012c999a23cfd7c`, er bekreftet opprettet og aktiv. Den kontrollerer hver time via eksisterende SOMI-tilkobling i denne samtalen.
+- Ved første bekreftede tilkobling skal kontrollen deaktivere seg selv, gjenoppta den opprinnelige SEO-oppgaven uten endring av prompt/tidsplan og levere ett varsel til Khabat. Kundedata, roller og kalender skal ikke endres av kontrollen.
+
+## Historikk: midlertidig blokkering før aktivering
 
 - PR [#172](https://github.com/XS227/Somi-Klinikken/pull/172) er slått sammen som `af8ee6bd1fe258f843dbca940382999ec3a00f48`. Kjøring [46248676230](https://github.com/XS227/Somi-Klinikken/actions/runs/46248676230) er grønn: 22 SOMI-tester, 11 databaseintegrasjonstester, typekontroll, bygg og nettlesertester.
 - **Ikke bekreftet aktiv i produksjon.** Remote-forbindelsen sluttet å svare mens et separat produksjonsbygg ble klargjort. SOMI-API-et svarte fortsatt normalt, men hadde ennå ikke `connections` i `panel_overview`. Ingen ny release er byttet inn, og ingen roller er endret.
