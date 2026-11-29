@@ -63,6 +63,168 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI database integ
       }),
     ).rejects.toThrow()
   })
+  it('allows editorial text while blocking SEO and URL edits through the agent and direct API', async () => {
+    const doc = await payload.create({
+      collection: 'behandlinger',
+      user: owner,
+      overrideAccess: false,
+      data: {
+        title: 'Testbehandling',
+        slug: 'test-governance',
+        heroDesc: 'Original',
+        meta: { title: 'SETAEI SEO' },
+      },
+    })
+    const attempt = async (data: Record<string, unknown>) => {
+      try {
+        await payload.update({
+          collection: 'behandlinger',
+          id: doc.id,
+          user: editor,
+          overrideAccess: false,
+          data,
+        })
+      } catch {}
+    }
+    await attempt({ meta: { title: 'Uautorisert SEO' } })
+    await attempt({ slug: 'ny-url' })
+    const after = await payload.findByID({ collection: 'behandlinger', id: doc.id })
+    expect(after.meta?.title).toBe('SETAEI SEO')
+    expect(after.slug).toBe('test-governance')
+    const preview = (await callTool({ payload, user: editor }, 'treatment_update', {
+      slug: doc.slug,
+      changes: { heroDesc: 'Ny tekst' },
+    })) as { confirm_token: string }
+    expect((await payload.findByID({ collection: 'behandlinger', id: doc.id })).heroDesc).toBe(
+      'Original',
+    )
+    await callTool({ payload, user: editor }, 'treatment_update', {
+      confirm_token: preview.confirm_token,
+    })
+    expect((await payload.findByID({ collection: 'behandlinger', id: doc.id })).heroDesc).toBe(
+      'Ny tekst',
+    )
+    await expect(
+      callTool({ payload, user: editor }, 'treatment_update', {
+        slug: doc.slug,
+        changes: { metaTitle: 'Nei' },
+      }),
+    ).rejects.toThrow(/SETAEI/)
+    // A preview made as owner cannot be confirmed after the same identity loses its owner role.
+    const seoPreview = (await callTool({ payload, user: owner }, 'treatment_update', {
+      slug: doc.slug,
+      changes: { metaTitle: 'Forhåndsvist SEO' },
+    })) as { confirm_token: string }
+    await expect(
+      callTool({ payload, user: { ...owner, role: 'editor' } }, 'treatment_update', {
+        confirm_token: seoPreview.confirm_token,
+      }),
+    ).rejects.toThrow(/SETAEI/)
+  })
+  it('keeps developer submission separate from SETAEI approval, including forged fields', async () => {
+    const request = await payload.create({
+      collection: 'somi-change-requests',
+      user: editor,
+      overrideAccess: false,
+      data: { title: 'Instagram', description: 'Koble til klinikkens konto', approval: 'approved' },
+    })
+    expect(request.approval).toBe('awaiting')
+    await expect(
+      payload.update({
+        collection: 'somi-change-requests',
+        id: request.id,
+        user: editor,
+        overrideAccess: false,
+        data: { approval: 'approved' },
+      }),
+    ).rejects.toThrow()
+    const approved = await payload.update({
+      collection: 'somi-change-requests',
+      id: request.id,
+      user: owner,
+      overrideAccess: false,
+      data: { approval: 'approved' },
+    })
+    expect(approved.approval).toBe('approved')
+    expect(approved.approvedBy).toBe(owner.id)
+    const synced = await payload.update({
+      collection: 'somi-change-requests',
+      id: request.id,
+      overrideAccess: true,
+      data: { status: 'sendt' },
+    })
+    expect(synced.approval).toBe('approved')
+    expect(synced.approvedBy).toBe(owner.id)
+  })
+  it('previews price edits without publishing and detects stale confirmations', async () => {
+    const ctx = { payload, user: editor }
+    const category = {
+      title: 'Testkategori',
+      items: [{ id: 'test', name: 'Testtjeneste', price: '500 kr' }],
+    }
+    const preview = (await callTool(ctx, 'price_update', {
+      category_id: 'testkategori',
+      category,
+    })) as { confirm_token: string }
+    const before = (await callTool(ctx, 'price_catalog')) as { categories: { id: string }[] }
+    expect(before.categories.some((c) => c.id === 'testkategori')).toBe(false)
+    const saved = await callTool(ctx, 'price_update', { confirm_token: preview.confirm_token })
+    expect(saved).toMatchObject({ saved: true })
+    const after = (await callTool(ctx, 'price_catalog')) as { categories: { id: string }[] }
+    expect(after.categories.some((c) => c.id === 'testkategori')).toBe(true)
+    const stale = (await callTool(ctx, 'price_update', {
+      category_id: 'testkategori',
+      category,
+    })) as { confirm_token: string }
+    await payload.updateGlobal({
+      slug: 'price-list',
+      user: editor,
+      overrideAccess: false,
+      data: { categories: [] },
+    })
+    await expect(
+      callTool(ctx, 'price_update', { confirm_token: stale.confirm_token }),
+    ).rejects.toThrow(/endret/)
+  })
+  it('creates blog drafts after confirmation, protects SEO and checks gallery publishing rights', async () => {
+    const ctx = { payload, user: editor }
+    const preview = (await callTool(ctx, 'post_update', {
+      changes: {
+        title: 'Arrangement i klinikken',
+        body: 'Velkommen til informasjonsdag.',
+        category: 'Arrangement',
+      },
+    })) as { confirm_token: string }
+    const saved = await callTool(ctx, 'post_update', { confirm_token: preview.confirm_token })
+    expect(saved).toMatchObject({ saved: true, published: false })
+    const doc = (
+      await payload.find({
+        collection: 'posts',
+        where: { slug: { equals: 'arrangement-i-klinikken' } },
+      })
+    ).docs[0]
+    expect(doc.category).toBe('Arrangement')
+    await expect(
+      callTool(ctx, 'post_update', { post_id: doc.id, changes: { meta: { title: 'Nei' } } }),
+    ).rejects.toThrow(/SETAEI/)
+    try {
+      await payload.update({
+        collection: 'posts',
+        id: doc.id,
+        user: editor,
+        overrideAccess: false,
+        data: { meta: { title: 'Nei' } },
+      })
+    } catch {}
+    expect((await payload.findByID({ collection: 'posts', id: doc.id })).meta?.title).not.toBe(
+      'Nei',
+    )
+    const { Media } = await import('@/collections/Media')
+    const hook = Media.hooks!.beforeChange![0]
+    expect(() =>
+      hook({ data: { showInResults: true, rightsConfirmed: false }, originalDoc: {} } as never),
+    ).toThrow(/bruksrett/)
+  })
   it('stores one attributed note for simultaneous duplicate requests', async () => {
     const request_id = crypto.randomUUID(),
       ctx = { payload, user: owner }

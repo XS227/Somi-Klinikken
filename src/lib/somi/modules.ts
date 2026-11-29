@@ -39,7 +39,9 @@ export const modules: PanelModule[] = [
     links: [
       { label: 'Behandlinger', href: '/admin/collections/behandlinger' },
       { label: 'Sider', href: '/admin/collections/pages' },
-      { label: 'Blogg', href: '/admin/collections/posts' },
+      { label: 'Blogg og arrangementer', href: '/admin/collections/posts' },
+      { label: 'Priser, tjenester og kategorier', href: '/admin/globals/price-list' },
+      { label: 'Bilder og varsler – kom i gang', href: '/admin/somi-help' },
       { label: 'Mediebibliotek', href: '/admin/collections/media' },
       { label: 'FAQ', href: '/admin/collections/somi-faq' },
       { label: 'Forside', href: '/admin/globals/homepage' },
@@ -58,13 +60,13 @@ export const modules: PanelModule[] = [
   },
   {
     id: 'seo',
-    label: 'SEO og Google',
-    description: 'Søkeord, klikk og posisjon fra Google Search Console, oppdatert hver halvtime.',
+    label: 'Synlighet og innholdsforslag',
+    description:
+      'Les statistikk og få innholdsforslag. SEO-innstillinger og tekniske endringer forvaltes av SETAEI.',
     capability: 'panel',
     links: [
       { label: 'Synlighet i Google', href: '/admin/seo' },
       { label: 'SEO-plan (intern side)', href: '/seo' },
-      { label: 'Sidemetadata', href: '/admin/collections/pages' },
     ],
   },
   {
@@ -77,6 +79,17 @@ export const modules: PanelModule[] = [
       { label: 'Arbeidsliste', href: '/admin/collections/somi-tasks' },
       { label: 'Kalender og møter', href: '/admin/collections/somi-calendar' },
       { label: 'Kunnskapsbase', href: '/admin/collections/somi-faq' },
+    ],
+  },
+  {
+    id: 'developer',
+    label: 'Utvikler og godkjenning',
+    description:
+      'SEO, utvikling og integrasjoner sendes til SETAEI. Ingen endringer utføres før SETAEI har godkjent.',
+    capability: 'panel',
+    links: [
+      { label: 'Ønsker og SETAEI-godkjenning', href: '/admin/collections/somi-change-requests' },
+      { label: 'Hjelp med Instagram, Google og Drive', href: '/admin/somi-help' },
     ],
   },
   {

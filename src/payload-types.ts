@@ -127,6 +127,7 @@ export interface Config {
     'site-settings': SiteSetting;
     homepage: Homepage;
     'somi-integrations': SomiIntegration;
+    'price-list': PriceList;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -134,6 +135,7 @@ export interface Config {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'somi-integrations': SomiIntegrationsSelect<false> | SomiIntegrationsSelect<true>;
+    'price-list': PriceListSelect<false> | PriceListSelect<true>;
   };
   locale: null;
   widgets: {
@@ -193,6 +195,15 @@ export interface User {
  */
 export interface Media {
   id: string;
+  usage?: ('general' | 'before-after' | 'event' | 'blog') | null;
+  /**
+   * Kun en referanse. Ingen automatisk synkronisering eller opplasting.
+   */
+  sourceDriveUrl?: string | null;
+  rightsConfirmed?: boolean | null;
+  showInResults?: boolean | null;
+  resultLabel?: string | null;
+  resultCategory?: string | null;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -223,6 +234,9 @@ export interface Page {
     | boolean
     | null;
   slug: string;
+  /**
+   * Forvaltes av SETAEI. Be SOMI sende et ønske til utvikleren for godkjenning.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -241,6 +255,7 @@ export interface Post {
    * Maks 155 tegn anbefalt for SEO
    */
   excerpt?: string | null;
+  category?: string | null;
   featuredImage?: (string | null) | Media;
   content: {
     root: {
@@ -267,6 +282,9 @@ export interface Post {
   slug: string;
   publishedDate?: string | null;
   author?: string | null;
+  /**
+   * Forvaltes av SETAEI. Be SOMI sende et ønske til utvikleren for godkjenning.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -354,6 +372,9 @@ export interface Behandlinger {
    * Endres ikke uten avtale med utvikler (lenker og Google).
    */
   slug: string;
+  /**
+   * Forvaltes av SETAEI. Be SOMI sende et ønske til utvikleren for godkjenning.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -568,7 +589,7 @@ export interface SomiOauth {
   createdAt: string;
 }
 /**
- * Endringer SOMI har gjort på nettsiden. Be SOMI angre en endring, eller se Versjoner på behandlingen.
+ * Endringer gjort av SOMI. Behandlingsendringer kan angres via SOMI. Øvrig innhold gjenopprettes under Versjoner.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "somi-content-changes".
@@ -637,13 +658,16 @@ export interface SomiPendingAction {
   createdAt: string;
 }
 /**
- * Nye sider, design, bilder og funksjoner. Ønsket blir en oppgave hos utvikleren (SETAEI) innen få minutter.
+ * SEO, utvikling og integrasjoner venter på SETAEI-godkjenning. Oversending til utvikleren betyr ikke at arbeidet er godkjent eller utført.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "somi-change-requests".
  */
 export interface SomiChangeRequest {
   id: string;
+  approval?: ('awaiting' | 'approved' | 'rejected') | null;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
   title: string;
   /**
    * Ikke skriv kundeopplysninger eller helseopplysninger her.
@@ -827,6 +851,12 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  usage?: T;
+  sourceDriveUrl?: T;
+  rightsConfirmed?: T;
+  showInResults?: T;
+  resultLabel?: T;
+  resultCategory?: T;
   alt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -864,6 +894,7 @@ export interface PagesSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   excerpt?: T;
+  category?: T;
   featuredImage?: T;
   content?: T;
   published?: T;
@@ -1151,6 +1182,9 @@ export interface SomiPendingActionsSelect<T extends boolean = true> {
  * via the `definition` "somi-change-requests_select".
  */
 export interface SomiChangeRequestsSelect<T extends boolean = true> {
+  approval?: T;
+  approvedBy?: T;
+  approvedAt?: T;
   title?: T;
   description?: T;
   page?: T;
@@ -1318,6 +1352,36 @@ export interface SomiIntegration {
   createdAt?: string | null;
 }
 /**
+ * Publiseres på /priser. Endrer ikke prisene i det eksterne bookingsystemet.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-list".
+ */
+export interface PriceList {
+  id: string;
+  categories?:
+    | {
+        key: string;
+        title: string;
+        desc?: string | null;
+        items?:
+          | {
+              key: string;
+              name: string;
+              short?: string | null;
+              duration?: string | null;
+              price?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  initialized?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -1405,6 +1469,34 @@ export interface SomiIntegrationsSelect<T extends boolean = true> {
   googleProperty?: T;
   analyticsProperty?: T;
   instagramAccount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-list_select".
+ */
+export interface PriceListSelect<T extends boolean = true> {
+  categories?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        desc?: T;
+        items?:
+          | T
+          | {
+              key?: T;
+              name?: T;
+              short?: T;
+              duration?: T;
+              price?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  initialized?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

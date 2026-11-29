@@ -1,3 +1,4 @@
+import { technicalAccess, technicalAdmin, protectTechnicalContent } from '@/lib/somi/governance'
 import type { CollectionAfterChangeHook, CollectionConfig, Field } from 'payload'
 import { revalidatePath } from 'next/cache'
 
@@ -9,7 +10,11 @@ const textList = (name: string, label: string, description?: string): Field => (
   name,
   type: 'array',
   label,
-  admin: { description, initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
+  admin: {
+    description,
+    initCollapsed: true,
+    components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' },
+  },
   labels: { singular: 'Punkt', plural: 'Punkter' },
   fields: [{ name: 'text', type: 'textarea', required: true, label: 'Tekst' }],
 })
@@ -42,7 +47,7 @@ export const Behandlinger: CollectionConfig = {
   access: {
     read: () => true,
   },
-  hooks: { afterChange: [revalidate] },
+  hooks: { beforeValidate: [protectTechnicalContent], afterChange: [revalidate] },
   fields: [
     {
       type: 'tabs',
@@ -63,7 +68,10 @@ export const Behandlinger: CollectionConfig = {
               type: 'array',
               label: 'Hovedpunkter under ingressen',
               labels: { singular: 'Hovedpunkt', plural: 'Hovedpunkter' },
-              admin: { initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
+              admin: {
+                initCollapsed: true,
+                components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' },
+              },
               fields: [
                 { name: 'title', type: 'text', required: true, label: 'Tittel' },
                 { name: 'description', type: 'textarea', required: true, label: 'Tekst' },
@@ -82,7 +90,10 @@ export const Behandlinger: CollectionConfig = {
               type: 'array',
               label: 'Vanlige spørsmål',
               labels: { singular: 'Spørsmål', plural: 'Spørsmål' },
-              admin: { initCollapsed: true, components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' } },
+              admin: {
+                initCollapsed: true,
+                components: { RowLabel: '@/components/somi/RowLabel#TextRowLabel' },
+              },
               fields: [
                 { name: 'q', type: 'text', required: true, label: 'Spørsmål' },
                 { name: 'a', type: 'textarea', required: true, label: 'Svar' },
@@ -95,7 +106,11 @@ export const Behandlinger: CollectionConfig = {
               relationTo: 'media',
               label: 'Forsidebilde (brukes ikke på siden ennå)',
             },
-            { name: 'content', type: 'richText', label: 'Ekstra innhold (brukes ikke på siden ennå)' },
+            {
+              name: 'content',
+              type: 'richText',
+              label: 'Ekstra innhold (brukes ikke på siden ennå)',
+            },
           ],
         },
         {
@@ -103,6 +118,7 @@ export const Behandlinger: CollectionConfig = {
           fields: [
             {
               name: 'slug',
+              access: { update: technicalAccess.update },
               type: 'text',
               required: true,
               unique: true,
@@ -112,6 +128,8 @@ export const Behandlinger: CollectionConfig = {
             },
             {
               name: 'meta',
+              access: technicalAccess,
+              admin: technicalAdmin,
               type: 'group',
               label: 'SEO-metadata',
               fields: [

@@ -27,6 +27,7 @@ import { PanelNav as PanelNav_3229a5bb4f9d02a8b39c6286064a57f6 } from '@/compone
 import { PanelIcon as PanelIcon_26faaa055d01b36912d868a3fc426d49 } from '@/components/somi/PanelIdentity'
 import { PanelLogo as PanelLogo_26faaa055d01b36912d868a3fc426d49 } from '@/components/somi/PanelIdentity'
 import { VippsLoginButton as VippsLoginButton_19dd123c4b92e642e0604ba987926756 } from '@/components/VippsLoginButton'
+import { SomiHelp as SomiHelp_a2e559b7e2038328e0c1d5d2bbcd697e } from '@/components/somi/SomiHelp'
 import { PanelDashboard as PanelDashboard_943207a0033021f3c2956abd48d6e313 } from '@/components/somi/PanelDashboard'
 import { SeoView as SeoView_7c6638a85f7517b88950ccda0304b812 } from '@/components/somi/SeoView'
 import { AgentConsent as AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c } from '@/components/somi/AgentConsent'
@@ -63,6 +64,7 @@ export const importMap = {
   "@/components/somi/PanelIdentity#PanelIcon": PanelIcon_26faaa055d01b36912d868a3fc426d49,
   "@/components/somi/PanelIdentity#PanelLogo": PanelLogo_26faaa055d01b36912d868a3fc426d49,
   "@/components/VippsLoginButton#VippsLoginButton": VippsLoginButton_19dd123c4b92e642e0604ba987926756,
+  "@/components/somi/SomiHelp#SomiHelp": SomiHelp_a2e559b7e2038328e0c1d5d2bbcd697e,
   "@/components/somi/PanelDashboard#PanelDashboard": PanelDashboard_943207a0033021f3c2956abd48d6e313,
   "@/components/somi/SeoView#SeoView": SeoView_7c6638a85f7517b88950ccda0304b812,
   "@/components/somi/AgentConsent#AgentConsent": AgentConsent_8140ee10fa4ef45ca7f3e4287b9f969c,

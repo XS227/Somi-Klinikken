@@ -29,7 +29,7 @@ try {
   await page.goto(`${base}/admin`, { waitUntil: 'networkidle' })
   await page.getByRole('heading', { name: 'SOMI-panelet', exact: true }).waitFor()
   assert.equal(await page.locator('.app-header').count(), 1, 'One panel shell')
-  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 6)
+  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 7)
   await page.locator('.nav-toggler:visible').first().click()
   await page.getByRole('navigation', { name: 'Moduler' }).waitFor()
   await page.waitForFunction(
@@ -61,6 +61,37 @@ try {
   assert.equal(unauthenticated.status(), 401)
   assert.match(unauthenticated.headers()['www-authenticate'], /resource_metadata/)
   console.log('PASS desktop, mobile, CMS save, internal SOMI search and MCP discovery')
+
+  const editorContext = await browser.newContext({ viewport: { width: 390, height: 900 } })
+  const editorLogin = await editorContext.request.post(`${base}/api/users/login`, {
+    data: { email: 'somi-browser-editor@example.test', password: 'SomiBrowserTestOnly-2026' },
+  })
+  assert.equal(editorLogin.status(), 200, await editorLogin.text())
+  const editorPage = await editorContext.newPage()
+  await editorPage.goto(`${base}/admin/somi-help`, { waitUntil: 'networkidle' })
+  await editorPage
+    .getByRole('heading', { name: 'Innhold, bilder og varsler', exact: true })
+    .waitFor()
+  assert.equal(
+    await editorPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    true,
+  )
+  await editorPage.goto(`${base}/admin/collections/posts/create`, { waitUntil: 'networkidle' })
+  assert.equal(
+    await editorPage.locator('input[name="meta.title"]').count(),
+    0,
+    'Editor has no SEO metadata input',
+  )
+  await editorPage.getByRole('textbox', { name: 'Tittel', exact: false }).first().waitFor()
+  await editorPage.goto(`${base}/admin/globals/price-list`, { waitUntil: 'networkidle' })
+  await editorPage
+    .getByRole('heading', { name: 'Priser, tjenester og kategorier', exact: true })
+    .waitFor()
+  const prices = await anonymous.request.get(`${base}/api/prices`)
+  assert.equal(prices.status(), 200)
+  assert.ok(Array.isArray((await prices.json()).categories))
+  await editorContext.close()
+  console.log('PASS editor guide, hidden SEO fields, price editor and public price API')
 
   const verifier = crypto.randomBytes(48).toString('base64url')
   const challenge = crypto.createHash('sha256').update(verifier).digest('base64url')

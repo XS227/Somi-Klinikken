@@ -1,3 +1,4 @@
+import { technicalAccess, technicalAdmin } from '@/lib/somi/governance'
 import type { GlobalConfig } from 'payload'
 
 export const Homepage: GlobalConfig = {
@@ -43,9 +44,11 @@ export const Homepage: GlobalConfig = {
     },
     {
       name: 'googleAnalyticsId',
+      access: technicalAccess,
       type: 'text',
       label: 'Google Analytics Measurement ID',
       admin: {
+        ...technicalAdmin,
         position: 'sidebar',
         description: 'F.eks. G-XXXXXXXXXX. Overskriver .env-variabelen.',
       },

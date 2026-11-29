@@ -1,4 +1,6 @@
-import crypto from 'crypto'
+import { assertEditorialFields } from './governance'
+import { createPending, takePending } from './pending'
+import { callEditorialTool, editorialToolNames } from './editorial'
 import { behandlingerData } from '@/lib/content/behandlinger'
 import { PanelError, requireCapability, type StaffContext } from './server'
 import {
@@ -10,8 +12,6 @@ import {
   type TreatmentEditable,
 } from './treatments'
 
-const TTL_MS = 30 * 60 * 1000
-const hash = (t: string) => crypto.createHash('sha256').update(t).digest('hex')
 const who = (ctx: StaffContext) => ctx.user.name || ctx.user.email || String(ctx.user.id)
 const LABELS: Record<string, string> = {
   ...Object.fromEntries(Object.entries(TREATMENT_TEXT_FIELDS).map(([k, v]) => [k, v.label])),
@@ -33,47 +33,6 @@ const scrub = (s: string) =>
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[e-post fjernet]')
     .replace(/(?:\+47[\s-]?)?\d(?:[\s-]?\d){7,}/g, '[telefon fjernet]')
 
-async function createPending(ctx: StaffContext, kind: string, payload: unknown) {
-  const token = crypto.randomBytes(12).toString('hex')
-  // Rydd opp i utløpte bekreftelser.
-  await ctx.payload.delete({
-    collection: 'somi-pending-actions',
-    where: { expiresAt: { less_than: new Date().toISOString() } },
-    overrideAccess: true,
-  })
-  await ctx.payload.create({
-    collection: 'somi-pending-actions',
-    overrideAccess: true,
-    data: {
-      tokenHash: hash(token),
-      actor: String(ctx.user.id),
-      kind,
-      payload: payload as Record<string, unknown>,
-      expiresAt: new Date(Date.now() + TTL_MS).toISOString(),
-    },
-  })
-  return token
-}
-
-async function takePending(ctx: StaffContext, kind: string, token: string) {
-  if (!/^[a-f0-9]{24}$/.test(token)) throw new PanelError('Ugyldig bekreftelseskode.')
-  const found = await ctx.payload.find({
-    collection: 'somi-pending-actions',
-    where: { tokenHash: { equals: hash(token) } },
-    limit: 1,
-    overrideAccess: true,
-  })
-  const p = found.docs[0] as unknown as
-    | { id: string; actor: string; kind: string; payload: unknown; expiresAt: string }
-    | undefined
-  if (!p || p.actor !== String(ctx.user.id) || p.kind !== kind)
-    throw new PanelError('Fant ingen ventende forhåndsvisning. Lag en ny forhåndsvisning.')
-  await ctx.payload.delete({ collection: 'somi-pending-actions', id: p.id, overrideAccess: true })
-  if (Date.parse(p.expiresAt) < Date.now())
-    throw new PanelError('Forhåndsvisningen er utløpt (30 min). Lag en ny.')
-  return p.payload
-}
-
 async function findTreatment(ctx: StaffContext, slug: string) {
   const found = await ctx.payload.find({
     collection: 'behandlinger',
@@ -83,7 +42,12 @@ async function findTreatment(ctx: StaffContext, slug: string) {
     overrideAccess: true,
   })
   return found.docs[0] as unknown as
-    | (Record<string, unknown> & { id: string; slug: string; title: string; meta?: { title?: string; description?: string } })
+    | (Record<string, unknown> & {
+        id: string
+        slug: string
+        title: string
+        meta?: { title?: string; description?: string }
+      })
     | undefined
 }
 
@@ -94,6 +58,7 @@ function pick(e: TreatmentEditable, keys: string[]) {
 }
 
 export const contentToolNames = new Set([
+  ...editorialToolNames,
   'list_treatments',
   'treatment_details',
   'treatment_update',
@@ -103,8 +68,13 @@ export const contentToolNames = new Set([
   'list_change_requests',
 ])
 
-export async function callContentTool(ctx: StaffContext, name: string, args: Record<string, unknown>) {
+export async function callContentTool(
+  ctx: StaffContext,
+  name: string,
+  args: Record<string, unknown>,
+) {
   const { payload } = ctx
+  if (editorialToolNames.has(name)) return callEditorialTool(ctx, name, args)
 
   if (name === 'list_treatments') {
     const found = await payload.find({
@@ -133,10 +103,12 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
     return {
       slug,
       url: `https://somiklinikken.no/behandlinger/${slug}`,
-      editableFields: LABELS,
+      editableFields: Object.fromEntries(
+        Object.entries(LABELS).filter(([k]) => ctx.user.role === 'owner' || !k.startsWith('meta')),
+      ),
       current: toEditable(doc as never),
       notEditableHere:
-        'Bilder, video, før/etter-bilder, priser og oppsett endres av utvikler. Bruk request_change.',
+        'SEO-metadata, URL-er, oppsett og integrasjoner krever SETAEI-godkjenning via request_change. Priser, tjenester og kategorier: price_catalog/price_update. Bilder og blogg: innholdsmodulen.',
     }
   }
 
@@ -151,10 +123,14 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
         fields: string[]
         beforeUpdatedAt: string
       }
+      assertEditorialFields(ctx.user, Object.keys(p.changes))
       const doc = await findTreatment(ctx, p.slug)
-      if (!doc || String(doc.id) !== p.docId) throw new PanelError('Behandlingen finnes ikke lenger.')
+      if (!doc || String(doc.id) !== p.docId)
+        throw new PanelError('Behandlingen finnes ikke lenger.')
       if (String(doc.updatedAt) !== p.beforeUpdatedAt)
-        throw new PanelError('Siden er endret av noen andre siden forhåndsvisningen. Lag en ny forhåndsvisning.')
+        throw new PanelError(
+          'Siden er endret av noen andre siden forhåndsvisningen. Lag en ny forhåndsvisning.',
+        )
       const before = pick(toEditable(doc as never), p.fields)
       await payload.update({
         collection: 'behandlinger',
@@ -195,6 +171,7 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
     }
     const doc = await findTreatment(ctx, slug)
     if (!doc) throw new PanelError('Fant ikke behandlingen. Bruk list_treatments for riktig slug.')
+    assertEditorialFields(ctx.user, Object.keys(changes))
     const fields = Object.keys(changes)
     const current = toEditable(doc as never)
     const preview = fields.map((f) => ({
@@ -216,8 +193,7 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       url: `https://somiklinikken.no/behandlinger/${slug}`,
       confirm_token,
       expires_in_minutes: 30,
-      next:
-        'Vis endringen (før → etter) for medarbeideren. Lagre først når hen sier ja: kall treatment_update med bare confirm_token.',
+      next: 'Vis endringen (før → etter) for medarbeideren. Lagre først når hen sier ja: kall treatment_update med bare confirm_token.',
     }
   }
 
@@ -237,6 +213,8 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       by: c.actorName,
       at: c.createdAt,
       slug: c.slug,
+      resource: c.resource,
+      undo: c.resource === 'behandlinger' ? 'undo_content_change' : 'Versjoner i innholdsmodulen',
     }))
   }
 
@@ -244,12 +222,20 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
     requireCapability(ctx, 'content')
     const token = str(args, 'confirm_token', 40, true)
     const changeId = token
-      ? String(((await takePending(ctx, 'undo_content_change', token)) as { changeId: string }).changeId)
+      ? String(
+          ((await takePending(ctx, 'undo_content_change', token)) as { changeId: string }).changeId,
+        )
       : str(args, 'change_id', 40)
     const change = (await payload
-      .findByID({ collection: 'somi-content-changes', id: changeId, overrideAccess: true, depth: 0 })
+      .findByID({
+        collection: 'somi-content-changes',
+        id: changeId,
+        overrideAccess: true,
+        depth: 0,
+      })
       .catch(() => null)) as null | {
       id: string
+      resource: string
       docId: string
       slug: string
       summary: string
@@ -259,6 +245,9 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       status: string
     }
     if (!change) throw new PanelError('Fant ikke endringen. Bruk content_changes.')
+    if (change.resource !== 'behandlinger')
+      throw new PanelError('Denne endringen gjenopprettes i Versjoner i innholdsmodulen.')
+    assertEditorialFields(ctx.user, change.fields)
     if (change.status === 'undone') throw new PanelError('Endringen er allerede angret.')
     const doc = await findTreatment(ctx, change.slug)
     if (!doc) throw new PanelError('Behandlingen finnes ikke lenger.')
@@ -270,7 +259,11 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       const confirm_token = await createPending(ctx, 'undo_content_change', { changeId: change.id })
       return {
         summary: change.summary,
-        restore: change.fields.map((f) => ({ label: LABELS[f] || f, now: current[f], restoreTo: change.before[f] })),
+        restore: change.fields.map((f) => ({
+          label: LABELS[f] || f,
+          now: current[f],
+          restoreTo: change.before[f],
+        })),
         warning: changedSince.length
           ? `Feltene ${changedSince.map((f) => LABELS[f] || f).join(', ')} er endret igjen etterpå. Angring overskriver også den senere endringen.`
           : undefined,
@@ -281,7 +274,8 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
     const restore: TreatmentEditable = {}
     for (const f of change.fields) {
       const v = change.before[f]
-      ;(restore as Record<string, unknown>)[f] = v === null ? (Array.isArray(change.after[f]) ? [] : undefined) : v
+      ;(restore as Record<string, unknown>)[f] =
+        v === null ? (Array.isArray(change.after[f]) ? [] : undefined) : v
     }
     await payload.update({
       collection: 'behandlinger',
@@ -296,7 +290,11 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       overrideAccess: true,
       data: { status: 'undone', undoneAt: new Date().toISOString(), undoneByName: who(ctx) },
     })
-    return { undone: true, summary: change.summary, url: `https://somiklinikken.no/behandlinger/${change.slug}` }
+    return {
+      undone: true,
+      summary: change.summary,
+      url: `https://somiklinikken.no/behandlinger/${change.slug}`,
+    }
   }
 
   if (name === 'request_change') {
@@ -316,7 +314,7 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       return {
         sent: true,
         request_id: doc.id,
-        note: 'Ønsket er registrert og blir en oppgave hos utvikleren innen få minutter. Status vises med list_change_requests.',
+        note: 'Ønsket er registrert hos utvikleren og venter på SETAEI-godkjenning. Det er ikke gjennomført. Status vises med list_change_requests.',
       }
     }
     const title = scrub(str(args, 'title', 120))
@@ -349,6 +347,7 @@ export async function callContentTool(ctx: StaffContext, name: string, args: Rec
       title: r.title,
       status: label[String(r.status)] || r.status,
       task: r.githubNumber ? `#${r.githubNumber}` : null,
+      approval: r.approval,
       at: r.createdAt,
     }))
   }

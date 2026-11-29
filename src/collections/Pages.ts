@@ -1,3 +1,4 @@
+import { technicalAccess, technicalAdmin, protectTechnicalContent } from '@/lib/somi/governance'
 import type { CollectionConfig } from 'payload'
 
 export const Pages: CollectionConfig = {
@@ -6,6 +7,8 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
   },
+  hooks: { beforeValidate: [protectTechnicalContent] },
+  versions: { maxPerDoc: 50 },
   fields: [
     // Title øverst, full bredde, alltid synlig uavhengig av tab
     {
@@ -41,6 +44,7 @@ export const Pages: CollectionConfig = {
           fields: [
             {
               name: 'slug',
+              access: { update: technicalAccess.update },
               type: 'text',
               required: true,
               unique: true,
@@ -48,10 +52,12 @@ export const Pages: CollectionConfig = {
             },
             {
               name: 'meta',
+              access: technicalAccess,
+              admin: technicalAdmin,
               type: 'group',
               label: 'SEO-metadata',
               fields: [
-                { name: 'title',       type: 'text',     label: 'SEO-tittel' },
+                { name: 'title', type: 'text', label: 'SEO-tittel' },
                 { name: 'description', type: 'textarea', label: 'Meta-beskrivelse' },
               ],
             },

@@ -2,16 +2,10 @@ import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
 import { can, type Capability } from './access'
 import type { User } from '@/payload-types'
+import { PanelError } from './errors'
+export { PanelError } from './errors'
 
 export type StaffContext = { payload: Payload; user: User }
-export class PanelError extends Error {
-  constructor(
-    message: string,
-    public status = 400,
-  ) {
-    super(message)
-  }
-}
 export async function staffContext(headers: Headers): Promise<StaffContext> {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers })
