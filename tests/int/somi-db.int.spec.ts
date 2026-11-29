@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
 import { callTool } from '@/lib/somi/agent'
+import { recordAgentConnection } from '@/lib/somi/onboarding'
 import {
   exchangeToken,
   issueCode,
@@ -62,6 +63,115 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI database integ
         data: { role: 'owner' },
       }),
     ).rejects.toThrow()
+  })
+  it('welcomes a new connection once, keeps owner status private, and ignores failed exchanges and refreshes', async () => {
+    const kat = await payload.create({
+      collection: 'users',
+      data: {
+        email: `welcome-${crypto.randomUUID()}@example.test`,
+        password: crypto.randomUUID(),
+        name: 'Katarina',
+        role: 'editor',
+        active: true,
+      },
+    })
+    const verifier = crypto.randomBytes(48).toString('base64url')
+    const pending: PendingGrant = {
+      clientId: 'https://chatgpt.com/oauth/client.json',
+      redirectUri: 'https://chatgpt.com/connector_platform_oauth_redirect',
+      challenge: crypto.createHash('sha256').update(verifier).digest('base64url'),
+      state: 'welcome-test',
+      nonce: crypto.randomUUID(),
+      expiresAt: Date.now() + 60000,
+    }
+    const code = await issueCode({ payload, user: kat }, pending)
+    await expect(
+      exchangeToken(payload, {
+        grant_type: 'authorization_code',
+        code,
+        code_verifier: 'x'.repeat(43),
+      }),
+    ).rejects.toThrow('invalid_grant')
+    expect(
+      (await payload.findByID({ collection: 'users', id: kat.id })).somiConnection
+        ?.firstConnectedAt,
+    ).toBeFalsy()
+    const tokens = await exchangeToken(payload, {
+      grant_type: 'authorization_code',
+      code,
+      code_verifier: verifier,
+    })
+    const connected = await payload.findByID({ collection: 'users', id: kat.id })
+    expect(connected.somiConnection?.firstConnectedAt).toBeTruthy()
+    const before = connected.somiConnection!
+    const overview = (await callTool({ payload, user: connected }, 'panel_overview')) as {
+      onboarding: { message: string; welcomeId: string }
+      connections?: unknown
+    }
+    expect(overview.onboarding.message).toContain('Hei Katarina')
+    expect(overview.onboarding.message).toContain('Khabat hilser')
+    expect(overview.onboarding.message).toContain('godkjenning')
+    expect(overview.connections).toBeUndefined()
+    const admin = (await callTool({ payload, user: owner }, 'panel_overview')) as {
+      connections: { userId: string }[]
+    }
+    expect(admin.connections.some((c) => c.userId === kat.id)).toBe(true)
+    await expect(
+      callTool({ payload, user: editor }, 'acknowledge_welcome', {
+        welcome_id: overview.onboarding.welcomeId,
+      }),
+    ).rejects.toMatchObject({ status: 403 })
+    await callTool({ payload, user: connected }, 'acknowledge_welcome', {
+      welcome_id: overview.onboarding.welcomeId,
+    })
+    expect(
+      await callTool({ payload, user: connected }, 'acknowledge_welcome', {
+        welcome_id: overview.onboarding.welcomeId,
+      }),
+    ).toMatchObject({ repeated: true })
+    await exchangeToken(payload, {
+      grant_type: 'refresh_token',
+      refresh_token: tokens.refresh_token,
+    })
+    const refreshed = await payload.findByID({ collection: 'users', id: kat.id })
+    expect(refreshed.somiConnection?.lastConnectedAt).toBe(before.lastConnectedAt)
+    expect(
+      ((await callTool({ payload, user: refreshed }, 'panel_overview')) as { onboarding: unknown })
+        .onboarding,
+    ).toBeNull()
+    await recordAgentConnection(payload, refreshed, 'ChatGPT')
+    const reconnected = await payload.findByID({ collection: 'users', id: kat.id })
+    expect(reconnected.somiConnection?.firstConnectedAt).toBe(before.firstConnectedAt)
+    expect(reconnected.somiConnection?.welcomeId).toBe(before.welcomeId)
+    expect(reconnected.somiConnection?.welcomeShownAt).toBe(
+      refreshed.somiConnection?.welcomeShownAt,
+    )
+    expect(reconnected.role).toBe('editor')
+    await payload.update({
+      collection: 'users',
+      id: kat.id,
+      user: owner,
+      overrideAccess: false,
+      data: { somiConnection: { firstConnectedAt: '2000-01-01T00:00:00Z' } },
+    })
+    expect(
+      (await payload.findByID({ collection: 'users', id: kat.id })).somiConnection
+        ?.firstConnectedAt,
+    ).toBe(before.firstConnectedAt)
+  })
+  it('shares internal calendar entries between the owner and editor with attributed authors', async () => {
+    const result = (await callTool({ payload, user: editor }, 'add_calendar_entry', {
+      title: 'Felles testmøte',
+      starts_at: '2030-01-01T10:00:00+01:00',
+      request_id: crypto.randomUUID(),
+    })) as { id: string }
+    for (const user of [owner, editor]) {
+      const calendar = (await callTool({ payload, user }, 'list_calendar')) as { id: string }[]
+      expect(calendar.some((c) => c.id === result.id)).toBe(true)
+    }
+    expect(
+      (await payload.findByID({ collection: 'somi-calendar', id: result.id, depth: 0 })).createdBy,
+    ).toBe(editor.id)
   })
   it('allows editorial text while blocking SEO and URL edits through the agent and direct API', async () => {
     const doc = await payload.create({

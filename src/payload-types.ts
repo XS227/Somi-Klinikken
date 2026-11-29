@@ -171,6 +171,16 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: string;
+  /**
+   * Registreres automatisk etter vellykket tilkobling. Endrer ingen roller eller tilganger.
+   */
+  somiConnection?: {
+    firstConnectedAt?: string | null;
+    lastConnectedAt?: string | null;
+    client?: string | null;
+    welcomeId?: string | null;
+    welcomeShownAt?: string | null;
+  };
   name?: string | null;
   role: 'owner' | 'editor' | 'staff' | 'viewer' | 'pending';
   active?: boolean | null;
@@ -830,6 +840,15 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  somiConnection?:
+    | T
+    | {
+        firstConnectedAt?: T;
+        lastConnectedAt?: T;
+        client?: T;
+        welcomeId?: T;
+        welcomeShownAt?: T;
+      };
   name?: T;
   role?: T;
   active?: T;
