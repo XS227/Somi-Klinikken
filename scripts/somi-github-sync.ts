@@ -15,6 +15,7 @@ const scrub = (s: string) =>
 
 const payload = await getPayload({ config })
 let labelReady = false
+let exitCode = 0
 try {
   const waiting = await payload.find({
     collection: 'somi-change-requests',
@@ -111,6 +112,10 @@ try {
       console.error('status', r.githubNumber, (e as Error).message)
     }
   }
+} catch (e) {
+  exitCode = 1
+  console.error('SOMI-synk kunne ikke fullføres:', e instanceof Error ? e.name : 'Ukjent feil')
 } finally {
-  process.exit(0)
+  await payload.destroy()
+  process.exit(exitCode)
 }

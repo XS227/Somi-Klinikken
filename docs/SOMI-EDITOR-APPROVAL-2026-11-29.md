@@ -50,3 +50,5 @@ Etter serveroppdatering må ChatGPT oppdatere verktøylisten/tilkoblingen for å
 - Backup av alle 25 eksisterende samlinger er validert i `/home/ubuntu/backups/somi-editor-approval-20261129/database.ejson.gz`. Forrige bygg og commit er beholdt i samme katalog. Ingen testidentiteter er lagt i produksjon.
 - Produksjonsbygget ble klargjort og kontrollert i en separat worktree før byttet. Den midlertidige testprosessen på loopback-port 3003 er stoppet.
 - Tre separate ønsker er registrert for SETAEI-godkjenning: Instagram/Google Bedriftsprofil, automatisk overføring av valgte Drive-bilder, og varsler ved panelhendelser. Ingen av disse integrasjonene er aktivert.
+
+Godkjenningsønskene er også bekreftet i GitHub: [#169 – panelvarsler](https://github.com/XS227/Somi-Klinikken/issues/169), [#170 – valgte Drive-bilder](https://github.com/XS227/Somi-Klinikken/issues/170), [#171 – Instagram og Google Bedriftsprofil](https://github.com/XS227/Somi-Klinikken/issues/171). Alle står som `awaiting` i panelet. Synkroniseringsskriptet avslutter databaseforbindelsen før prosessen stopper og returnerer feilstatus ved en uventet hovedfeil.
