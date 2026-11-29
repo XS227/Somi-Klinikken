@@ -4,6 +4,7 @@ import type { AdminViewServerProps } from 'payload'
 import { panelOverview } from '@/lib/somi/overview'
 import { can, roleLabels } from '@/lib/somi/access'
 import { AgentWorkspace } from './AgentWorkspace'
+import { NotificationHelp } from './NotificationHelp'
 
 const date = (value: string | null | undefined) =>
   value
@@ -128,6 +129,7 @@ export async function PanelDashboard(props: AdminViewServerProps) {
         </section>
       </div>
       <AgentWorkspace customerAccess={can(req.user, 'customers')} />
+      <NotificationHelp userId={String(req.user.id)} />
       <section className="somi-section">
         <div className="somi-section-heading">
           <h2>Tilkoblinger</h2>

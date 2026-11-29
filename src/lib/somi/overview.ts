@@ -32,6 +32,16 @@ export async function panelOverview({ payload, user }: StaffContext) {
   return {
     name: 'SOMI-panelet',
     identity: { id: user.id, name: user.name || user.email, role: user.role },
+    permissions: {
+      editContent: can(user, 'content'),
+      editPricesServicesCategories: can(user, 'content'),
+      editBlog: can(user, 'content'),
+      editSeoAndIntegrations: can(user, 'settings'),
+      technicalApproval: 'SETAEI / Khabat',
+      policy:
+        'SEO, utvikling og integrasjoner krever SETAEI-godkjenning. Innhold og priser bekreftes av redaktøren.',
+      help: '/admin/somi-help',
+    },
     counts: {
       tasks: tasks.totalDocs,
       calendar: calendar.totalDocs,

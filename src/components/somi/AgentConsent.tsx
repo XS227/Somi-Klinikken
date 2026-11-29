@@ -22,7 +22,9 @@ export async function AgentConsent(props: AdminViewServerProps) {
             </p>
             <p>
               Kundeopplysninger du ber SOMI hente, deles med {clientKind(pending.clientId)} i den
-              aktuelle samtalen. Agenten kan ikke publisere, endre priser eller sende nyhetsbrev.
+              aktuelle samtalen. Redaktører kan endre innhold og nettsidens priser etter
+              forhåndsvisning og tydelig bekreftelse. SEO-innstillinger, utvikling og integrasjoner
+              krever SETAEI-godkjenning. Agenten sender ikke nyhetsbrev.
             </p>
             <ConsentActions nonce={pending.nonce} />
           </>

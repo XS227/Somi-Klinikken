@@ -1,3 +1,4 @@
+import { PriceList } from './globals/PriceList'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
@@ -23,7 +24,11 @@ import { SomiIntegrations } from './globals/SomiIntegrations'
 import { allowed } from './lib/somi/access'
 import { auditChange, auditDelete } from './lib/somi/audit'
 import { SomiOAuth } from './collections/SomiOAuth'
-import { SomiChangeRequests, SomiContentChanges, SomiPendingActions } from './collections/SomiContent'
+import {
+  SomiChangeRequests,
+  SomiContentChanges,
+  SomiPendingActions,
+} from './collections/SomiContent'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -46,6 +51,10 @@ export default buildConfig({
       beforeLogin: ['@/components/VippsLoginButton#VippsLoginButton'],
       Nav: '@/components/somi/PanelNav#PanelNav',
       views: {
+        somiHelp: {
+          Component: '@/components/somi/SomiHelp#SomiHelp',
+          path: '/somi-help',
+        },
         dashboard: { Component: '@/components/somi/PanelDashboard#PanelDashboard' },
         somiSeo: {
           Component: '@/components/somi/SeoView#SeoView',
@@ -62,37 +71,39 @@ export default buildConfig({
       icons: { icon: '/img/brand/somi-klinikken-logo-horizontal.png' },
     },
   },
-  collections: ([
-    Users,
-    ...[Media, Pages, Posts, Behandlinger].map((collection) => ({
-      ...collection,
-      access: {
-        ...collection.access,
-        create: allowed('content'),
-        update: allowed('content'),
-        delete: allowed('content'),
-      },
-      hooks: {
-        ...collection.hooks,
-        afterChange: [...(collection.hooks?.afterChange || []), auditChange],
-        afterDelete: [...(collection.hooks?.afterDelete || []), auditDelete],
-      },
-    })),
-    ...[NewsletterSubscribers, NewsletterCampaigns, NewsletterDeliveries].map((collection) => ({
-      ...collection,
-      access: {
-        read: allowed('marketing'),
-        create: allowed('marketing'),
-        update: allowed('marketing'),
-        delete: allowed('marketing'),
-      },
-    })),
-    ...somiCollections,
-    SomiOAuth,
-    SomiContentChanges,
-    SomiPendingActions,
-    SomiChangeRequests,
-  ] as CollectionConfig[]).map((c) => ({ ...c, admin: { ...c.admin, hideAPIURL: true } })),
+  collections: (
+    [
+      Users,
+      ...[Media, Pages, Posts, Behandlinger].map((collection) => ({
+        ...collection,
+        access: {
+          ...collection.access,
+          create: allowed('content'),
+          update: allowed('content'),
+          delete: allowed('content'),
+        },
+        hooks: {
+          ...collection.hooks,
+          afterChange: [...(collection.hooks?.afterChange || []), auditChange],
+          afterDelete: [...(collection.hooks?.afterDelete || []), auditDelete],
+        },
+      })),
+      ...[NewsletterSubscribers, NewsletterCampaigns, NewsletterDeliveries].map((collection) => ({
+        ...collection,
+        access: {
+          read: allowed('marketing'),
+          create: allowed('marketing'),
+          update: allowed('marketing'),
+          delete: allowed('marketing'),
+        },
+      })),
+      ...somiCollections,
+      SomiOAuth,
+      SomiContentChanges,
+      SomiPendingActions,
+      SomiChangeRequests,
+    ] as CollectionConfig[]
+  ).map((c) => ({ ...c, admin: { ...c.admin, hideAPIURL: true } })),
   globals: [
     ...[Header, Footer, SiteSettings, Homepage].map((global) => ({
       ...global,
@@ -102,6 +113,7 @@ export default buildConfig({
       },
     })),
     SomiIntegrations,
+    PriceList,
   ],
   i18n: {
     supportedLanguages: { nb },

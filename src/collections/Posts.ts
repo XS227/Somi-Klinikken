@@ -1,3 +1,4 @@
+import { technicalAccess, technicalAdmin, protectTechnicalContent } from '@/lib/somi/governance'
 import type { CollectionConfig } from 'payload'
 
 export const Posts: CollectionConfig = {
@@ -10,6 +11,8 @@ export const Posts: CollectionConfig = {
   access: {
     read: () => true,
   },
+  hooks: { beforeValidate: [protectTechnicalContent] },
+  versions: { maxPerDoc: 50 },
   fields: [
     {
       type: 'tabs',
@@ -32,6 +35,11 @@ export const Posts: CollectionConfig = {
               },
             },
             {
+              name: 'category',
+              type: 'text',
+              label: 'Kategori (for eksempel arrangement eller hudpleie)',
+            },
+            {
               name: 'featuredImage',
               type: 'upload',
               relationTo: 'media',
@@ -52,13 +60,15 @@ export const Posts: CollectionConfig = {
               name: 'published',
               type: 'checkbox',
               label: 'Publisert offentlig',
-              defaultValue: true,
+              defaultValue: false,
               admin: {
-                description: 'Av = kun synlig via direkte lenke (ikke i blogglisten, forsiden eller sitemap). Brukes for innlegg som venter på godkjenning.',
+                description:
+                  'Av = kun synlig via direkte lenke (ikke i blogglisten, forsiden eller sitemap). Brukes for innlegg som venter på godkjenning.',
               },
             },
             {
               name: 'slug',
+              access: { update: technicalAccess.update },
               type: 'text',
               required: true,
               unique: true,
@@ -83,11 +93,17 @@ export const Posts: CollectionConfig = {
             },
             {
               name: 'meta',
+              access: technicalAccess,
+              admin: technicalAdmin,
               type: 'group',
               label: 'SEO-metadata',
               fields: [
-                { name: 'title',       type: 'text',     label: 'SEO-tittel' },
-                { name: 'description', type: 'textarea', label: 'Meta-beskrivelse (maks 155 tegn)' },
+                { name: 'title', type: 'text', label: 'SEO-tittel' },
+                {
+                  name: 'description',
+                  type: 'textarea',
+                  label: 'Meta-beskrivelse (maks 155 tegn)',
+                },
               ],
             },
           ],

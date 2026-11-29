@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { allowed, can } from '@/lib/somi/access'
+import { allowed, can, ownerField } from '@/lib/somi/access'
 
 const nobody = () => false
 
@@ -11,7 +11,8 @@ export const SomiContentChanges: CollectionConfig = {
     group: 'SOMI-panelet',
     useAsTitle: 'summary',
     defaultColumns: ['summary', 'status', 'actorName', 'createdAt'],
-    description: 'Endringer SOMI har gjort på nettsiden. Be SOMI angre en endring, eller se Versjoner på behandlingen.',
+    description:
+      'Endringer gjort av SOMI. Behandlingsendringer kan angres via SOMI. Øvrig innhold gjenopprettes under Versjoner.',
   },
   access: { read: allowed('content'), create: nobody, update: nobody, delete: nobody },
   fields: [
@@ -62,34 +63,77 @@ export const SomiChangeRequests: CollectionConfig = {
   admin: {
     group: 'SOMI-panelet',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'status', 'requestedByName', 'createdAt'],
+    defaultColumns: ['title', 'approval', 'status', 'requestedByName', 'createdAt'],
     description:
-      'Nye sider, design, bilder og funksjoner. Ønsket blir en oppgave hos utvikleren (SETAEI) innen få minutter.',
+      'SEO, utvikling og integrasjoner venter på SETAEI-godkjenning. Oversending til utvikleren betyr ikke at arbeidet er godkjent eller utført.',
   },
   access: {
     read: ({ req }) =>
-      can(req.user, 'settings') ? true : can(req.user, 'panel') ? { requestedBy: { equals: String(req.user!.id) } } : false,
+      can(req.user, 'settings')
+        ? true
+        : can(req.user, 'panel')
+          ? { requestedBy: { equals: String(req.user!.id) } }
+          : false,
     create: allowed('panel'),
     update: allowed('settings'),
     delete: allowed('settings'),
   },
   hooks: {
     beforeChange: [
-      ({ data, operation, req }) => {
+      ({ data, operation, req, originalDoc }) => {
         if (operation === 'create') {
           if (req.user) {
             data.requestedBy = String(req.user.id)
             data.requestedByName = req.user.name || req.user.email
           }
+          data.approval = 'awaiting'
+          data.approvedBy = null
+          data.approvedAt = null
           data.status = 'venter'
           data.githubNumber = null
           data.githubUrl = null
+        }
+        if (
+          operation === 'update' &&
+          data.approval !== undefined &&
+          data.approval !== originalDoc?.approval
+        ) {
+          if (!can(req.user, 'settings'))
+            throw new Error('Bare SETAEI kan godkjenne utviklerønsker.')
+          data.approvedBy = String(req.user!.id)
+          data.approvedAt = new Date().toISOString()
         }
         return data
       },
     ],
   },
   fields: [
+    {
+      name: 'approval',
+      type: 'select',
+      label: 'SETAEI-godkjenning',
+      defaultValue: 'awaiting',
+      access: { create: ownerField, update: ownerField },
+      options: [
+        { value: 'awaiting', label: 'Venter på SETAEI' },
+        { value: 'approved', label: 'Godkjent av SETAEI' },
+        { value: 'rejected', label: 'Avvist av SETAEI' },
+      ],
+    },
+    {
+      name: 'approvedBy',
+      type: 'text',
+      access: { create: ownerField, update: ownerField },
+      admin: { readOnly: true },
+      label: 'Behandlet av',
+    },
+    {
+      name: 'approvedAt',
+      type: 'date',
+      access: { create: ownerField, update: ownerField },
+      admin: { readOnly: true },
+      label: 'Behandlet tidspunkt',
+    },
     { name: 'title', type: 'text', required: true, maxLength: 120, label: 'Kort tittel' },
     {
       name: 'description',
