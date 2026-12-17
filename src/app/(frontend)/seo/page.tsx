@@ -248,7 +248,7 @@ const meetingAgenda = [
     when: '01',
     title: 'Nye ansatte og fagprofil',
     items: [
-      'Jane og Irena: bekreft endelig presentasjonstekst, bilder, behandlinger og egne bookinglenker.',
+      'Jane: bekreft endelig presentasjonstekst, bilder, behandlinger og egne bookinglenker.',
       'Avklar den neste behandleren som fortsatt står som «kommer snart»: navn, rolle, bilde og tjenester.',
       'Koble hver ansatt til sine viktigste behandlinger, blogginnlegg, videoer og SEO-søkeord.',
     ],
@@ -268,7 +268,7 @@ const meetingAgenda = [
     items: [
       'Katarina har varslet ny fotografering: avklar dato og shot-list for ansatte, klinikken og behandlingene.',
       'Bestem hvilke eksisterende bilder på forside, team og behandlingssider som skal byttes ut.',
-      'Kontroller at tekst/bilder for Jane og Irena er endelige og at fagprofilene er korrekte.',
+      'Kontroller at tekst/bilder for Jane er endelige og at fagprofilen er korrekt.',
     ],
   },
   {
@@ -724,7 +724,7 @@ export default async function SeoStrategiPage() {
         </section>
 
         <footer className="page-footer">
-          Sist oppdatert 30. september 2026 · Full Search Console-eksport: 26. juni–25. september · Fersk ranking-/indekseringssjekk 30. september · 301 www→non-www og legacy-redirects utført · Internlenker styrket · Møt Jane/Irena publisert · Møteagenda oppdatert fra Katarinas e-poster · Intern side, vises ikke i søk · Full kampanjeplan: <a href="/kampanje" style={{ color: 'inherit' }}>/kampanje</a>
+          Sist oppdatert 30. september 2026 · Full Search Console-eksport: 26. juni–25. september · Fersk ranking-/indekseringssjekk 30. september · 301 www→non-www og legacy-redirects utført · Internlenker styrket · Møt Jane publisert · Møteagenda oppdatert fra Katarinas e-poster · Intern side, vises ikke i søk · Full kampanjeplan: <a href="/kampanje" style={{ color: 'inherit' }}>/kampanje</a>
         </footer>
 
       </div>

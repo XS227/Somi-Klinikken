@@ -145,6 +145,7 @@ const treatmentRedirects: Redirect[] = Object.entries(TREATMENT_MAP).flatMap(([d
 const r = (source: string, destination: string): Redirect => ({ source, destination, permanent: true })
 
 export const legacyRedirects: Redirect[] = [
+  r('/blogg/moet-irena-estetisk-medisin-somi', '/team'),
   // Toppnivå-sider
   r('/index.html', '/'),
   r('/indexold.html', '/'),

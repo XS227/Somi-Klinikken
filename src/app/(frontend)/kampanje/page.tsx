@@ -209,14 +209,6 @@ const teamContent: {
     contentRole: 'Ny ansatt. Bilde og bio er allerede live på /team. Blogginnlegget «Møt Jane» er publisert. Video 2 (manus klart under) introduserer henne først — det haster mest å gi en helt ny ansatt egne kunder.',
     status: 'Ny — synlighet i gang',
   },
-  {
-    name: 'Irena',
-    role: 'Intensivsykepleier',
-    specialty: 'Estetisk medisin · Injeksjonsbehandlinger',
-    photo: '/img/team/irena-intensivsykepleier-somi-klinikken.webp',
-    contentRole: 'Ny ansatt. Bilde og bio er allerede live på /team. Blogginnlegget «Møt Irena» er publisert. Egen video gjenstår — foreslått rekkefølge: rett etter Emma i videoserien.',
-    status: 'Ny — synlighet i gang',
-  },
 ]
 
 const services: { name: string; slug: string; keyword?: string }[] = [
@@ -251,7 +243,6 @@ const publishedPosts: { title: string; slug: string }[] = [
   { title: 'Permanent makeup — naturlige bryn', slug: 'permanent-makeup-naturlige-bryn' },
   { title: 'Laser hårfjerning i Sandnes', slug: 'laser-harfjerning-sandnes' },
   { title: 'Møt Jane — kosmetisk sykepleie hos SOMI', slug: 'moet-jane-kosmetisk-sykepleie-somi' },
-  { title: 'Møt Irena — estetisk medisin hos SOMI', slug: 'moet-irena-estetisk-medisin-somi' },
 ]
 
 const videoFormat = [
@@ -269,7 +260,7 @@ const videoOneScript = [
   { when: '0:08–0:13', title: 'Katarina — Permanent makeup', visual: 'Ekte bilde av Katarina i arbeid, animert til naturlig bevegelse', text: '«Permanent Makeup · Katarina»', vo: '«Fra permanent makeup…»' },
   { when: '0:13–0:18', title: 'Arianna — Laser tattoofjerning', visual: 'Klipp av laserbehandling, glir over i før/etter-bilde', text: '«Laser tatoveringsfjerning»', vo: '«…til laser tatoveringsfjerning…»' },
   { when: '0:18–0:22', title: 'Emma — PRX-T33 / BioRePeel', visual: 'Nærbilde av hudbehandling, myk glød-effekt', text: '«PRX-T33 · BioRePeel»', vo: '«…og avansert hudpleie.»' },
-  { when: '0:22–0:26', title: 'Møt teamet', visual: 'Rask montasje: Jane, Irena og resten av teamet', text: '«Møt hele teamet»', vo: '«Hele teamet er klare for deg.»' },
+  { when: '0:22–0:26', title: 'Møt teamet', visual: 'Rask montasje: Jane og resten av teamet', text: '«Møt hele teamet»', vo: '«Hele teamet er klare for deg.»' },
   { when: '0:26–0:30', title: 'Avslutning — CTA', visual: 'Logo + roligt fade, bookinglenke vises på skjermen', text: '«Book time i dag → somiklinikken.no»', vo: '«Book din time hos SOMI Klinikken i Sandnes.»' },
 ]
 
@@ -327,7 +318,7 @@ const plan = [
     items: [
       'Skriv ut og sett opp QR-plakaten ved resepsjon/kortterminal — klar til utskrift, se under',
       'Publiser video 2 (Jane) og video 3 (Arianna) — manus er klare, se under',
-      '«Møt Jane»- og «Møt Irena»-blogginnleggene er publisert — del dem på Instagram/Facebook sammen med videoene',
+      '«Møt Jane»-blogginnlegget er publisert — del det på Instagram/Facebook sammen med videoene',
     ],
   },
   {
@@ -341,7 +332,7 @@ const plan = [
   {
     when: 'Måned 2–3', title: 'Bygg videre',
     items: [
-      'Video 5 — Katarina (permanent makeup/microblading), video 6 — Irena (injeksjonsbehandlinger)',
+      'Video 5 — Katarina (permanent makeup/microblading)',
       'Utvid kjernesidene (permanent makeup, microblading, laser hårfjerning) med FAQ og kundehistorier',
       'Jevnlig publisering fortsetter, ikke som enkeltstående kampanje',
     ],
@@ -532,7 +523,7 @@ export default async function KampanjePage() {
         <section>
           <div className="section-head">
             <h2>Blogginnlegg</h2>
-            <p>10 innlegg er publisert, inkludert introduksjonen av de to nye ansatte, Jane og Irena.</p>
+            <p>9 innlegg er listet her, inkludert introduksjonen av Jane.</p>
           </div>
           <div className="card">
             <div className="blog-list">
@@ -548,7 +539,7 @@ export default async function KampanjePage() {
             <span className="mark">→</span>
             <span>
               Alle innleggene er live i blogglisten og sitemap. Hvert innlegg lenker nå automatisk videre til
-              behandlingene det omtaler (se «Internlenker» på /seo) — Jane- og Irena-innleggene peker til
+              behandlingene det omtaler (se «Internlenker» på /seo) — Jane-innlegget peker til
               injeksjonsbehandlinger, medisinsk hudpleie og BioRePeel.
             </span>
           </div>
@@ -584,7 +575,7 @@ export default async function KampanjePage() {
             <VideoScript
               button="Video 3 — Arianna"
               title="Video 3 — Arianna · Laser tattoofjerning Sandnes"
-              note="Bruker før/etter-bildet fra behandlingssiden. Neste i serien: Emma (PRX-T33/BioRePeel) → Katarina (permanent makeup/microblading) → Irena (injeksjonsbehandlinger)."
+              note="Bruker før/etter-bildet fra behandlingssiden. Neste i serien: Emma (PRX-T33/BioRePeel) → Katarina (permanent makeup/microblading)."
               scenes={videoThreeScript}
             />
           </div>
