@@ -10,7 +10,7 @@ export async function panelOverview({ payload, user }: StaffContext) {
     payload.find({
       ...auth,
       collection: 'somi-tasks',
-      where: { status: { not_equals: 'done' } },
+      where: { and: [{ status: { not_equals: 'done' } }, { status: { not_equals: 'archived' } }] },
       limit: 6,
       sort: 'dueAt',
     }),

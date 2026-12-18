@@ -134,7 +134,8 @@ export async function getCmsExcerpts(payload: Payload): Promise<Record<string, s
 
 /** Validerer en endringsforespørsel fra SOMI/agent. Kaster Error med norsk melding ved feil. */
 export function validateChanges(raw: unknown): TreatmentEditable {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('changes må være et objekt.')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw))
+    throw new Error('changes må være et objekt.')
   const input = raw as Record<string, unknown>
   const out: TreatmentEditable = {}
   const allowed = new Set([
@@ -156,18 +157,27 @@ export function validateChanges(raw: unknown): TreatmentEditable {
     if (/<\s*script|javascript:/i.test(s)) throw new Error(`${label} inneholder ugyldig kode.`)
     return s
   }
-  for (const [k, def] of Object.entries(TREATMENT_TEXT_FIELDS) as [TextField, { label: string; max: number }][])
+  for (const [k, def] of Object.entries(TREATMENT_TEXT_FIELDS) as [
+    TextField,
+    { label: string; max: number },
+  ][])
     if (k in input) out[k] = clean(input[k], def.max, def.label)
-  for (const [k, def] of Object.entries(TREATMENT_LIST_FIELDS) as [ListField, { label: string; max: number }][])
+  for (const [k, def] of Object.entries(TREATMENT_LIST_FIELDS) as [
+    ListField,
+    { label: string; max: number },
+  ][])
     if (k in input) {
       const v = input[k]
-      if (!Array.isArray(v) || v.length > 20) throw new Error(`${def.label} må være en liste med maks 20 punkter.`)
+      if (!Array.isArray(v) || v.length > 20)
+        throw new Error(`${def.label} må være en liste med maks 20 punkter.`)
       out[k] = v.map((x) => clean(x, def.max, def.label))
     }
   if ('faq' in input) {
     const v = input.faq
     if (!Array.isArray(v) || v.length > TREATMENT_FAQ_MAX.items)
-      throw new Error(`Vanlige spørsmål må være en liste med maks ${TREATMENT_FAQ_MAX.items} spørsmål.`)
+      throw new Error(
+        `Vanlige spørsmål må være en liste med maks ${TREATMENT_FAQ_MAX.items} spørsmål.`,
+      )
     out.faq = v.map((f) => ({
       q: clean((f as { q?: unknown })?.q, TREATMENT_FAQ_MAX.q, 'Spørsmål'),
       a: clean((f as { a?: unknown })?.a, TREATMENT_FAQ_MAX.a, 'Svar'),
@@ -176,7 +186,9 @@ export function validateChanges(raw: unknown): TreatmentEditable {
   if ('introPoints' in input) {
     const v = input.introPoints
     if (!Array.isArray(v) || v.length > TREATMENT_INTRO_MAX.items)
-      throw new Error(`Hovedpunkter må være en liste med maks ${TREATMENT_INTRO_MAX.items} punkter.`)
+      throw new Error(
+        `Hovedpunkter må være en liste med maks ${TREATMENT_INTRO_MAX.items} punkter.`,
+      )
     out.introPoints = v.map((f) => ({
       title: clean((f as { title?: unknown })?.title, TREATMENT_INTRO_MAX.title, 'Punkttittel'),
       description: clean(
@@ -188,4 +200,87 @@ export function validateChanges(raw: unknown): TreatmentEditable {
   }
   if (!Object.keys(out).length) throw new Error('Ingen endringer oppgitt.')
   return out
+}
+
+export type TreatmentStatus = 'published' | 'draft' | 'archived'
+export const treatmentStatus = (doc: Record<string, unknown>): TreatmentStatus =>
+  doc.status === 'draft' || doc.status === 'archived' ? doc.status : 'published'
+
+/** Hele CMS-dokumentet med synlighet. Feil gir null (siden bruker da standardtekst). */
+export async function getCmsTreatmentDoc(payload: Payload, slug: string) {
+  try {
+    const found = await payload.find({
+      collection: 'behandlinger',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
+    const doc = found.docs[0] as unknown as CmsDoc | undefined
+    return doc
+      ? { id: String(doc.id), status: treatmentStatus(doc), editable: toEditable(doc) }
+      : null
+  } catch {
+    return null
+  }
+}
+
+/** Slugs som ikke skal vises offentlig (utkast og arkivert). */
+export async function getHiddenTreatmentSlugs(payload: Payload): Promise<Set<string>> {
+  try {
+    const found = await payload.find({
+      collection: 'behandlinger',
+      where: { status: { in: ['draft', 'archived'] } },
+      limit: 200,
+      depth: 0,
+      overrideAccess: true,
+      select: { slug: true },
+    })
+    return new Set((found.docs as unknown as { slug?: string }[]).map((d) => d.slug || ''))
+  } catch {
+    return new Set()
+  }
+}
+
+/** Publiserte behandlinger som bare finnes i CMS (ikke i kodens standardtekster). */
+export async function getCmsOnlyTreatments(payload: Payload, codeSlugs: string[]) {
+  try {
+    const found = await payload.find({
+      collection: 'behandlinger',
+      where: {
+        and: [{ status: { equals: 'published' } }, { slug: { not_in: codeSlugs } }],
+      },
+      limit: 100,
+      depth: 0,
+      overrideAccess: true,
+    })
+    return (found.docs as unknown as CmsDoc[]).map((d) => ({
+      slug: d.slug,
+      editable: toEditable(d),
+    }))
+  } catch {
+    return []
+  }
+}
+
+/** Bygger sidedata for en behandling som bare finnes i CMS. Manglende deler får trygge standardverdier. */
+export function cmsOnlyToPage(e: TreatmentEditable) {
+  return {
+    title: e.title ?? '',
+    tagline: e.tagline ?? '',
+    heroDesc: e.heroDesc ?? '',
+    introPoints: e.introPoints,
+    hvaSer: e.hvaSer ?? '',
+    effektMot: e.effektMot,
+    hvemPasser: e.hvemPasser ?? '',
+    fordeler: e.fordeler,
+    steps: e.steps ?? [],
+    foer: e.foer ?? [],
+    under: e.under ?? '',
+    etter: e.etter ?? [],
+    faq: e.faq ?? [],
+    ctaText: e.ctaText,
+    metaTitle: e.metaTitle,
+    metaDescription: e.metaDescription,
+  }
 }

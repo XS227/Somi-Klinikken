@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { behandlingerData } from '@/lib/content/behandlinger'
+import { getCmsOnlyTreatments, getHiddenTreatmentSlugs } from '@/lib/somi/treatments'
+import { visiblePostsWhere } from '@/lib/somi/schedule'
 
 const BASE_URL = 'https://somiklinikken.no'
 
@@ -32,6 +35,9 @@ const BEHANDLING_SLUGS = [
   'vippeloft-sandnes',
 ]
 
+// Planlagte blogginnlegg blir synlige uten at noen lagrer: oppdater sitemap minst hver time.
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route}`,
@@ -39,11 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1 : 0.7,
   }))
 
-  const behandlingEntries: MetadataRoute.Sitemap = BEHANDLING_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/behandlinger/${slug}`,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }))
+  let behandlingSlugs = [...BEHANDLING_SLUGS]
 
   let pageEntries: MetadataRoute.Sitemap = []
   let postEntries: MetadataRoute.Sitemap = []
@@ -51,9 +53,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const payload = await getPayload({ config })
 
+    // Utkast/arkiverte behandlinger ut, publiserte CMS-only behandlinger inn.
+    const hidden = await getHiddenTreatmentSlugs(payload)
+    const cmsOnly = await getCmsOnlyTreatments(payload, Object.keys(behandlingerData))
+    behandlingSlugs = [
+      ...BEHANDLING_SLUGS.filter((s) => !hidden.has(s)),
+      ...cmsOnly.map((t) => t.slug).filter((s) => !BEHANDLING_SLUGS.includes(s)),
+    ]
+
     const [pagesResult, postsResult] = await Promise.all([
       payload.find({ collection: 'pages', limit: 200, depth: 0 }),
-      payload.find({ collection: 'posts', where: { published: { not_equals: false } }, limit: 200, depth: 0 }),
+      payload.find({ collection: 'posts', where: visiblePostsWhere(), limit: 200, depth: 0 }),
     ])
 
     // 'home' er duplikat av forsiden, og resten av de statiske rutene har egne
@@ -80,6 +90,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     // Payload utilgjengelig ved build – gå videre med statiske ruter
   }
+
+  const behandlingEntries: MetadataRoute.Sitemap = behandlingSlugs.map((slug) => ({
+    url: `${BASE_URL}/behandlinger/${slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }))
 
   return [...staticEntries, ...behandlingEntries, ...pageEntries, ...postEntries]
 }

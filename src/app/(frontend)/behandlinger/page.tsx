@@ -4,7 +4,7 @@ import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { getCmsExcerpts } from '@/lib/somi/treatments'
+import { getCmsExcerpts, getCmsOnlyTreatments, getHiddenTreatmentSlugs } from '@/lib/somi/treatments'
 
 export const revalidate = 300
 
@@ -113,7 +113,22 @@ const categories: TreatmentCategory[] = [
 ]
 
 export default async function BehandlingerPage() {
-  const excerpts = await getCmsExcerpts(await getPayload({ config }))
+  const payload = await getPayload({ config })
+  const excerpts = await getCmsExcerpts(payload)
+  // Skjul utkast/arkiverte, og vis publiserte behandlinger som bare finnes i CMS.
+  const hidden = await getHiddenTreatmentSlugs(payload)
+  const cmsOnly = await getCmsOnlyTreatments(payload, categories.map((c) => c.slug))
+  const visible: TreatmentCategory[] = [
+    ...categories.filter((c) => !hidden.has(c.slug)),
+    ...cmsOnly
+      .filter((t) => t.editable.title)
+      .map((t) => ({
+        slug: t.slug,
+        title: t.editable.title as string,
+        desc: t.editable.excerpt || t.editable.heroDesc || '',
+        icon: '✨',
+      })),
+  ]
   return (
     <main style={{ paddingTop: 48, paddingBottom: 64 }}>
       <div className="container">
@@ -137,7 +152,7 @@ export default async function BehandlingerPage() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
           gap: 16,
         }}>
-          {categories.map((cat) => {
+          {visible.map((cat) => {
             const cardStyle = {
               display: 'grid',
               gap: 10,

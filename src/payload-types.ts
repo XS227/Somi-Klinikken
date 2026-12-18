@@ -81,6 +81,8 @@ export interface Config {
     'somi-tasks': SomiTask;
     'somi-calendar': SomiCalendar;
     'somi-faq': SomiFaq;
+    'somi-case-messages': SomiCaseMessage;
+    'somi-notifications': SomiNotification;
     'somi-audit': SomiAudit;
     'somi-oauth': SomiOauth;
     'somi-content-changes': SomiContentChange;
@@ -107,6 +109,8 @@ export interface Config {
     'somi-tasks': SomiTasksSelect<false> | SomiTasksSelect<true>;
     'somi-calendar': SomiCalendarSelect<false> | SomiCalendarSelect<true>;
     'somi-faq': SomiFaqSelect<false> | SomiFaqSelect<true>;
+    'somi-case-messages': SomiCaseMessagesSelect<false> | SomiCaseMessagesSelect<true>;
+    'somi-notifications': SomiNotificationsSelect<false> | SomiNotificationsSelect<true>;
     'somi-audit': SomiAuditSelect<false> | SomiAuditSelect<true>;
     'somi-oauth': SomiOauthSelect<false> | SomiOauthSelect<true>;
     'somi-content-changes': SomiContentChangesSelect<false> | SomiContentChangesSelect<true>;
@@ -210,6 +214,7 @@ export interface Media {
    * Kun en referanse. Ingen automatisk synkronisering eller opplasting.
    */
   sourceDriveUrl?: string | null;
+  archived?: boolean | null;
   rightsConfirmed?: boolean | null;
   showInResults?: boolean | null;
   resultLabel?: string | null;
@@ -310,6 +315,10 @@ export interface Post {
  */
 export interface Behandlinger {
   id: string;
+  /**
+   * Eksisterende, indekserte behandlingssider endrer synlighet bare SETAEI. Nye sider starter som utkast.
+   */
+  status?: ('published' | 'draft' | 'archived') | null;
   title: string;
   excerpt?: string | null;
   tagline?: string | null;
@@ -525,7 +534,7 @@ export interface SomiTask {
   id: string;
   title: string;
   details?: string | null;
-  status?: ('planned' | 'in_progress' | 'waiting' | 'done') | null;
+  status?: ('planned' | 'in_progress' | 'waiting' | 'done' | 'archived') | null;
   dueAt?: string | null;
   assignedTo?: (string | null) | User;
   module?: ('content' | 'marketing' | 'seo' | 'operations') | null;
@@ -561,8 +570,47 @@ export interface SomiFaq {
   question: string;
   answer: string;
   category?: ('clinic' | 'booking' | 'treatments' | 'aftercare' | 'marketing' | 'internal') | null;
-  status: 'draft' | 'approved';
+  status: 'draft' | 'approved' | 'archived';
   sourceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-case-messages".
+ */
+export interface SomiCaseMessage {
+  id: string;
+  case: string | SomiCase;
+  body: string;
+  /**
+   * Interne notater og svarutkast. Ingenting herfra sendes til kunden automatisk. Kundemail krever Khabats godkjenning.
+   */
+  kind?: ('internal' | 'reply_draft') | null;
+  author?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notifications".
+ */
+export interface SomiNotification {
+  id: string;
+  title: string;
+  body?: string | null;
+  recipient: string | User;
+  sender?: (string | null) | User;
+  sendAt: string;
+  readAt?: string | null;
+  /**
+   * Varsler vises i SOMI-panelet og i agentens innboks. Push til telefon krever eget SETAEI-godkjent oppsett.
+   */
+  status?: ('scheduled' | 'cancelled') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -774,6 +822,14 @@ export interface PayloadLockedDocument {
         value: string | SomiFaq;
       } | null)
     | ({
+        relationTo: 'somi-case-messages';
+        value: string | SomiCaseMessage;
+      } | null)
+    | ({
+        relationTo: 'somi-notifications';
+        value: string | SomiNotification;
+      } | null)
+    | ({
         relationTo: 'somi-audit';
         value: string | SomiAudit;
       } | null)
@@ -872,6 +928,7 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   usage?: T;
   sourceDriveUrl?: T;
+  archived?: T;
   rightsConfirmed?: T;
   showInResults?: T;
   resultLabel?: T;
@@ -934,6 +991,7 @@ export interface PostsSelect<T extends boolean = true> {
  * via the `definition` "behandlinger_select".
  */
 export interface BehandlingerSelect<T extends boolean = true> {
+  status?: T;
   title?: T;
   excerpt?: T;
   tagline?: T;
@@ -1130,6 +1188,33 @@ export interface SomiFaqSelect<T extends boolean = true> {
   category?: T;
   status?: T;
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-case-messages_select".
+ */
+export interface SomiCaseMessagesSelect<T extends boolean = true> {
+  case?: T;
+  body?: T;
+  kind?: T;
+  author?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notifications_select".
+ */
+export interface SomiNotificationsSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  recipient?: T;
+  sender?: T;
+  sendAt?: T;
+  readAt?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }

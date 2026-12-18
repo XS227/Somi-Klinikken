@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "somi:grant-owner": "tsx scripts/somi-grant-owner.ts",
-    "test:somi": "vitest run tests/int/somi-panel.int.spec.ts tests/int/somi-oauth.int.spec.ts tests/int/newsletter-render.int.spec.ts tests/int/somi-content.int.spec.ts",
+    "test:somi": "vitest run tests/int/somi-panel.int.spec.ts tests/int/somi-oauth.int.spec.ts tests/int/newsletter-render.int.spec.ts tests/int/somi-content.int.spec.ts tests/int/somi-planning.int.spec.ts tests/int/somi-lifecycle.int.spec.ts tests/int/somi-inbox.int.spec.ts tests/int/somi-receptionist.int.spec.ts tests/int/somi-manifest.int.spec.ts",
     "typecheck": "tsc --noEmit",
     "test:somi:browser": "node tests/somi-browser.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=1536\" next build --webpack",
@@ -21,7 +21,8 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "somi:seed-treatments": "tsx scripts/somi-seed-treatments.ts",
-    "somi:github-sync": "tsx scripts/somi-github-sync.ts"
+    "somi:github-sync": "tsx scripts/somi-github-sync.ts",
+    "test:somi:widget": "node tests/somi-widget-browser.mjs"
   },
   "dependencies": {
     "@measured/puck": "^0.20.2",

@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { behandlingerData, customMetaTitles, peelingSammenligning, type BehandlingData } from '@/lib/content/behandlinger'
-import { getCmsTreatment } from '@/lib/somi/treatments'
+import { getCmsTreatmentDoc, cmsOnlyToPage } from '@/lib/somi/treatments'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -21,11 +21,16 @@ export function generateStaticParams() {
 /** Standardtekst fra koden, overstyrt av utfylte felt i CMS (redigeres i SOMI-panelet eller via SOMI). */
 async function getTreatment(slug: string): Promise<(BehandlingData & { metaTitle?: string; metaDescription?: string }) | null> {
   const base = behandlingerData[slug]
-  if (!base) return null
   const payload = await getPayload({ config })
-  const cms = await getCmsTreatment(payload, slug)
+  const cms = await getCmsTreatmentDoc(payload, slug)
+  // Utkast og arkiverte behandlinger er ikke offentlige.
+  if (cms && cms.status !== 'published') return null
+  if (!base) {
+    // Behandling som bare finnes i CMS (opprettet via SOMI/panelet).
+    return cms && cms.editable.title && cms.editable.heroDesc ? cmsOnlyToPage(cms.editable) : null
+  }
   if (!cms) return base
-  const { excerpt: _excerpt, ...fields } = cms
+  const { excerpt: _excerpt, ...fields } = cms.editable
   return { ...base, ...fields }
 }
 

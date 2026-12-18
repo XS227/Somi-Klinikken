@@ -29,6 +29,7 @@ export const modules: PanelModule[] = [
       { label: 'Kunderegister', href: '/admin/collections/somi-customers' },
       { label: 'Henvendelser', href: '/admin/collections/somi-cases' },
       { label: 'Kundenotater', href: '/admin/collections/somi-notes' },
+      { label: 'Saksmeldinger og svarutkast', href: '/admin/collections/somi-case-messages' },
     ],
   },
   {
@@ -79,6 +80,7 @@ export const modules: PanelModule[] = [
       { label: 'Arbeidsliste', href: '/admin/collections/somi-tasks' },
       { label: 'Kalender og møter', href: '/admin/collections/somi-calendar' },
       { label: 'Kunnskapsbase', href: '/admin/collections/somi-faq' },
+      { label: 'Interne varsler', href: '/admin/collections/somi-notifications' },
     ],
   },
   {

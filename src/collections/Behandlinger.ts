@@ -50,6 +50,23 @@ export const Behandlinger: CollectionConfig = {
   hooks: { beforeValidate: [protectTechnicalContent], afterChange: [revalidate] },
   fields: [
     {
+      name: 'status',
+      type: 'select',
+      label: 'Synlighet',
+      defaultValue: 'published',
+      index: true,
+      options: [
+        { value: 'published', label: 'Publisert' },
+        { value: 'draft', label: 'Utkast (ikke offentlig)' },
+        { value: 'archived', label: 'Arkivert (ikke offentlig, kan gjenopprettes)' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Eksisterende, indekserte behandlingssider endrer synlighet bare SETAEI. Nye sider starter som utkast.',
+      },
+    },
+    {
       type: 'tabs',
       tabs: [
         {
