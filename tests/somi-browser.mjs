@@ -153,8 +153,40 @@ try {
     data: { jsonrpc: '2.0', id: 8, method: 'tools/list' },
   })
   assert.equal(revoked.status(), 401)
+  // Replay: reusing an authorization code must fail and revoke what it already issued.
+  const replayVerifier = crypto.randomBytes(32).toString('base64url')
+  const replayQuery = new URLSearchParams(query)
+  replayQuery.set(
+    'code_challenge',
+    crypto.createHash('sha256').update(replayVerifier).digest('base64url'),
+  )
+  callback = ''
+  await page.goto(`${base}/api/somi/authorize?${replayQuery}`)
+  await page.getByRole('button', { name: 'Godkjenn tilkobling', exact: true }).click()
+  await page.waitForURL('https://chatgpt.com/connector_platform_oauth_redirect**')
+  const replayCode = new URL(callback).searchParams.get('code')
+  assert.ok(replayCode)
+  const first = await context.request.post(`${base}/api/somi/token`, {
+    form: { grant_type: 'authorization_code', code: replayCode, code_verifier: replayVerifier },
+  })
+  assert.equal(first.status(), 200, await first.text())
+  const firstTokens = await first.json()
+  const live = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${firstTokens.access_token}` },
+    data: { jsonrpc: '2.0', id: 9, method: 'tools/list' },
+  })
+  assert.equal(live.status(), 200)
+  const second = await context.request.post(`${base}/api/somi/token`, {
+    form: { grant_type: 'authorization_code', code: replayCode, code_verifier: replayVerifier },
+  })
+  assert.equal(second.status(), 400)
+  const afterReplay = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${firstTokens.access_token}` },
+    data: { jsonrpc: '2.0', id: 10, method: 'tools/list' },
+  })
+  assert.equal(afterReplay.status(), 401, 'Code replay revokes the tokens it issued')
   assert.deepEqual(errors, [])
-  console.log('PASS consent, PKCE exchange, MCP call, refresh and revocation')
+  console.log('PASS consent, PKCE exchange, MCP call, refresh, revocation and code replay')
 } finally {
   await browser.close()
 }
