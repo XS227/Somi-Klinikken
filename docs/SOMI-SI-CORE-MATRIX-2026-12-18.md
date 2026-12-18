@@ -1,0 +1,47 @@
+# SOMI × SI Core v1.9 – funksjonsmatrise (utkast)
+
+Grunnlag: issue #174, kode på `nextjs-app` (c667d0a), og Sten-verktøyene slik de er tilgjengelige i klienten 2026-12-18.
+Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt annet er plan.
+
+## Dagens SOMI
+- Serveren registrerer 23 verktøy i `src/lib/somi/agent.ts`. Issue #174 observerte 16 i den aktive klienten. Forskjellen er ikke forklart ennå (rollefiltrering via `toolsFor` er en mulig årsak, utdatert klientkatalog en annen). Må verifiseres mot `tools/list` med hver rolle.
+- Aktive: panel_overview, acknowledge_welcome, faq_search, search_treatments, seo_overview, list_treatments, treatment_details, treatment_update, price_catalog, price_update, list_posts, post_details, post_update, list_media, content_changes, undo_content_change, request_change, list_change_requests, list_calendar, find_customer, get_customer, add_customer_note, add_calendar_entry.
+- Eksisterende sikkerhet som skal bevares: OAuth, personlige roller, SETAEI-godkjenning for SEO/teknikk/integrasjoner, preview + confirm_token, request_id-idempotens, audit.
+
+## Matrise
+| Sten-funksjon | SOMI-ekvivalent | Status | Fase |
+|---|---|---|---|
+| panel_overview, faq_search, find/get_customer, add_customer_note, list/add_calendar | samme navn | Aktiv | – |
+| request_change, list_change_requests | samme | Aktiv | – |
+| storefront_changes, undo_storefront_change | content_changes, undo_content_change | Aktiv | – |
+| product_details/update, search_products | treatment_details/update, search_treatments | Aktiv (kun redigering) | – |
+| calendar_entry_update / _delete | calendar_entry_update / _delete | Mangler | 1 |
+| project_plan_get / _update (oppgaver) | project_plan_get / _update (somi-tasks) | Mangler | 1 |
+| product_create / publish / unpublish / delete | treatment_create / publish / unpublish / archive / restore | Mangler. Medisinske påstander krever faglig godkjenning | 1 |
+| product_image, product_photo_link | treatment_image, media_photo_link (rettigheter + samtykke) | Mangler | 1 |
+| media_bank | media_bank (galleri, hovedbilde, før/etter) | Delvis (list_media) | 1 |
+| blog_manage | blog_manage (opprett, planlegg, publiser, avpubliser) | Delvis (post_update) | 1 |
+| faq_manage / faq_update | faq_manage | Mangler | 1 |
+| category_list / category_manage | price_category_manage | Mangler (price_update dekker pris) | 1 |
+| menu_list / menu_update / menu_changes | nav_list / nav_update | Mangler | 2 |
+| team_inbox, my_activity | team_inbox, my_activity | Mangler | 2 |
+| case_list, case_update, read_case, read_conversation | samme (somi-cases) | Mangler | 2 |
+| reply_case, reply_customer | samme, krever eksplisitt ja pr svar. Ingen kundemail uten Khabats godkjenning | Mangler | 2 |
+| list/preview/send/schedule/cancel_notification, mark_notification_read, list_notification_recipients | samme (kun interne varsler) | Mangler. Push krever SETAEI-godkjent oppsett | 2 |
+| seo_overview, seo_search_terms | samme (lesing) | Delvis | 3 |
+| seo_meta, seo_redirect | **forblir request_change** (SETAEI-godkjenning) | Bevisst ikke direkte | – |
+| home_campaign | forside/kampanje med preview, ikke utsendelse | Mangler | 3 |
+| Offentlig resepsjonist (widget) | publisert-data-oppslag, ingen kundedata | Mangler | 3 |
+| product_variants, stock_*, order_manage, shipping_manage, payment_audit, quote_manage | Ikke relevant for klinikk (booking er eksternt) | Ikke relevant | – |
+
+## Faser
+1. **Innholdslivssyklus og plan** – alt merket «1». Lavest risiko, størst nytte for Katarina.
+2. **Innboks, saker og interne varsler.**
+3. **SEO-lesing, forside/kampanje og offentlig resepsjonist.**
+4. **Kontrakt og bevis:** versjonsmanifest (core_version, adapter_version, commit, tool count, schema hash), E2E fra ChatGPT og Claude med syntetiske data, CI-oppdatering.
+
+## Forutsetninger som må avklares
+- Produksjonsgren: repoet har default `nextjs-app`. Deploy-metoden i prosjektminnet (egen worktree, bytte `.next`, restart) må brukes. Verifiseres før hver deploy.
+- Hvem godkjenner faglige medisinske tekster før publisering?
+- Skal «slette» være ekte sletting eller arkivering med gjenoppretting? Forslag: arkivering.
+- E2E mot faktiske ChatGPT/Claude-klienter krever at Khabat kobler testklienter.
