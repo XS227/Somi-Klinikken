@@ -21,7 +21,8 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "somi:seed-treatments": "tsx scripts/somi-seed-treatments.ts",
-    "somi:github-sync": "tsx scripts/somi-github-sync.ts"
+    "somi:github-sync": "tsx scripts/somi-github-sync.ts",
+    "test:somi:widget": "node tests/somi-widget-browser.mjs"
   },
   "dependencies": {
     "@measured/puck": "^0.20.2",

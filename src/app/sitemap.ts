@@ -35,6 +35,9 @@ const BEHANDLING_SLUGS = [
   'vippeloft-sandnes',
 ]
 
+// Planlagte blogginnlegg blir synlige uten at noen lagrer: oppdater sitemap minst hver time.
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route}`,

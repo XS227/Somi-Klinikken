@@ -104,3 +104,11 @@ Implementert:
 2. MongoDB-integrasjonstest og nettleser-/Playwright-test av widgeten.
 3. Kontrakttest og E2E-sjekkliste med resultater, og deretter oppdatering av `VERIFICATION` med dato og commit.
 4. Beslutning om språkmodell for resepsjonisten, og om push/e-post skal godkjennes.
+
+## Status MongoDB- og nettlesertest (2026-12-18)
+Kjørt lokalt mot en disponibel MongoDB 7.0 (replica set, egen port, tom database) og en produksjonsbygget Next-server på egen port. Ikke kjørt mot produksjon eller kundedata.
+- `tests/int/somi-db-phases.int.spec.ts` (6 tester, ekte database): plan/kalender/FAQ, behandlingens livssyklus inkl. eierregel for indeksert side, innboks og varsler med planlegging, saker (ingen sending til kunde), mediebank og planlagt blogg (synlighetsfilter i ekte spørringer), forsidetekster/SEO-lesing/manifest/resepsjonist-kontekst. Sammen med `somi-db.int.spec.ts`: 17/17 på to friske databaser.
+- `npm run build` fullført. `tests/somi-browser.mjs` (admin, MCP, OAuth): 3/3 PASS.
+- `tests/somi-widget-browser.mjs` (nytt, Chromium): 12 sjekker PASS – boble ca. 5 s uten autoåpning eller forespørsel, ikke gjentatt i økta, trykkflater ≥ 44 px, tastatur (Enter, fokus, Esc, fokus tilbake, Tab), svar uten personopplysninger i forespørsel, medisinsk spørsmål gir overføring, ingen kundedata ved instruksjonsangrep, ingen overflyt/panel innenfor skjerm ved 344/390/673/884/1440 px (Z Fold-bredder), tilgjengelige navn og aria-live, nettverksfeil, reduced motion, 404 for ukjent behandling.
+- CMS-only behandling: publisert gir 200, utkast og arkivert gir 404.
+- **Fortsatt ikke gjort:** test på ekte Z Fold-enhet, skjermleser (VoiceOver/TalkBack), ChatGPT/Claude-E2E. `VERIFICATION` i manifestet er derfor uendret (`mongodb_integration` og `browser_widget` settes først etter at CI har kjørt grønt på PR-en).

@@ -39,7 +39,7 @@ jobs:
           SOMI_TEST_PASSWORD_LOGIN: 'true'
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
-          npx vitest run tests/int/somi-db.int.spec.ts
+          npx vitest run tests/int/somi-db.int.spec.ts tests/int/somi-db-phases.int.spec.ts
           npm run build
           npx playwright install --with-deps chromium
           node --import=tsx tests/helpers/somi-browser-seed.ts
@@ -48,3 +48,5 @@ jobs:
           trap 'kill "$somi_server_pid"' EXIT
           node --input-type=module -e 'for (let n=0;n<100;n++) { try { const r=await fetch("http://localhost:3002/admin/login"); if(r.ok) process.exit(0) } catch {} await new Promise(r=>setTimeout(r,500)) } process.exit(1)'
           npm run test:somi:browser
+          node --import=tsx tests/helpers/somi-cms-only-seed.ts
+          SOMI_CMS_ONLY_SEEDED=true npm run test:somi:widget
