@@ -1,3 +1,4 @@
+import { visiblePostsWhere } from '@/lib/somi/schedule'
 import React from 'react'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
@@ -34,7 +35,7 @@ export default async function BloggPage() {
     const payload = await getPayload({ config })
     const result = await payload.find({
       collection: 'posts',
-      where: { published: { not_equals: false } },
+      where: visiblePostsWhere(),
       limit: 24,
       sort: '-publishedDate',
       depth: 1,

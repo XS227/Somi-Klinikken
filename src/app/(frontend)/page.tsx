@@ -1,3 +1,4 @@
+import { visiblePostsWhere } from '@/lib/somi/schedule'
 import React from 'react'
 import type { Metadata } from 'next'
 import { PRIORITY_TREATMENTS, TREATMENT_LINKS } from '@/lib/internalLinks'
@@ -79,7 +80,7 @@ export default async function HomePage() {
   try {
     const payload = await getPayload({ config })
     const [postsResult, homepageGlobal] = await Promise.all([
-      payload.find({ collection: 'posts', where: { published: { not_equals: false } }, limit: 6, sort: '-publishedDate', depth: 1 }),
+      payload.find({ collection: 'posts', where: visiblePostsWhere(), limit: 6, sort: '-publishedDate', depth: 1 }),
       payload.findGlobal({ slug: 'homepage', depth: 0 }).catch(() => null),
     ])
     blogPosts = postsResult.docs as typeof blogPosts

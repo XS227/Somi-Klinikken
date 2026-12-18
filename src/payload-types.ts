@@ -210,6 +210,7 @@ export interface Media {
    * Kun en referanse. Ingen automatisk synkronisering eller opplasting.
    */
   sourceDriveUrl?: string | null;
+  archived?: boolean | null;
   rightsConfirmed?: boolean | null;
   showInResults?: boolean | null;
   resultLabel?: string | null;
@@ -310,6 +311,10 @@ export interface Post {
  */
 export interface Behandlinger {
   id: string;
+  /**
+   * Eksisterende, indekserte behandlingssider endrer synlighet bare SETAEI. Nye sider starter som utkast.
+   */
+  status?: ('published' | 'draft' | 'archived') | null;
   title: string;
   excerpt?: string | null;
   tagline?: string | null;
@@ -872,6 +877,7 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   usage?: T;
   sourceDriveUrl?: T;
+  archived?: T;
   rightsConfirmed?: T;
   showInResults?: T;
   resultLabel?: T;
@@ -934,6 +940,7 @@ export interface PostsSelect<T extends boolean = true> {
  * via the `definition` "behandlinger_select".
  */
 export interface BehandlingerSelect<T extends boolean = true> {
+  status?: T;
   title?: T;
   excerpt?: T;
   tagline?: T;

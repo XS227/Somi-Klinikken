@@ -17,10 +17,10 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | product_details/update, search_products | treatment_details/update, search_treatments | Aktiv (kun redigering) | – |
 | calendar_entry_update / _delete | calendar_entry_update / calendar_entry_archive (avlys, kan gjenopprettes) | **Implementert i PR, ikke deployet** | 1a |
 | project_plan_get / _update (oppgaver) | project_plan_get + task_manage (opprett, endre, arkiver, gjenopprett) | **Implementert i PR, ikke deployet** | 1a |
-| product_create / publish / unpublish / delete | treatment_create / publish / unpublish / archive / restore | Mangler. Medisinske påstander krever faglig godkjenning | 1 |
-| product_image, product_photo_link | treatment_image, media_photo_link (rettigheter + samtykke) | Mangler | 1 |
-| media_bank | media_bank (galleri, hovedbilde, før/etter) | Delvis (list_media) | 1 |
-| blog_manage | blog_manage (opprett, planlegg, publiser, avpubliser) | Delvis (post_update) | 1 |
+| product_create / publish / unpublish / delete | treatment_create (utkast) + treatment_status (publish/unpublish/archive/restore) | **Implementert i PR, ikke deployet** | 1b |
+| product_image, product_photo_link | media_upload (https-lenke, bruksrett påkrevd) + media_photo_link. Bilder inne i behandlingssider styres fortsatt i kode | **Implementert i PR, ikke deployet** | 1b |
+| media_bank | media_bank (list, update, archive, restore; resultatgalleri krever bruksrett) | **Implementert i PR, ikke deployet** | 1b |
+| blog_manage | post_update (opprett/endre/publiser/avpubliser) + post_schedule (planlegg/avbryt) | **Implementert i PR, ikke deployet** | 1b |
 | faq_manage / faq_update | faq_manage (list, opprett, endre, arkiver, gjenopprett; nye starter som utkast) | **Implementert i PR, ikke deployet** | 1a |
 | category_list / category_manage | price_category_manage | Mangler (price_update dekker pris) | 1 |
 | menu_list / menu_update / menu_changes | nav_list / nav_update | Mangler | 2 |
@@ -53,3 +53,18 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 ## Status fase 1a
 Implementert i `src/lib/somi/planning.ts`: project_plan_get, task_manage, calendar_entry_update, calendar_entry_archive, faq_manage. Preview + confirm_token, versjonskontroll på updatedAt, enkeltbruk av bekreftelseskode, audit via collection-hooks. Testet med minnebasert Payload-erstatning (8 tester) og typecheck; **ikke** testet mot MongoDB, ChatGPT eller Claude, og **ikke** deployet.
 Gjenstår i fase 1: behandlingens livssyklus (opprett/publiser/avpubliser/arkiver), bilder fra chat, mediebank, blogg planlegg/publiser, kategorier.
+
+## Status fase 1b
+Implementert: `lifecycle.ts` (treatment_create, treatment_status), `assets.ts` (media_upload, media_photo_link, media_bank, post_schedule), `schedule.ts`.
+- Behandling har nytt felt `status` (published/draft/archived). Manglende status = publisert, så eksisterende sider er uendret. Utkast og arkiverte gir 404, forsvinner fra oversikt og sitemap.
+- Nye behandlingssider (bare i CMS) vises med en enkel mal uten bilder, video og før/etter, og kommer i oversikt og sitemap når de er publisert. Bilder legges inn av utvikler (request_change).
+- Eksisterende, indekserte sider endrer synlighet bare administrator (SETAEI). Redaktører styrer nye sider.
+- Publisering oppretter oppgave «Faglig gjennomgang» (medisinske tekster godkjennes etterpå av riktig ansatt).
+- Bildeopplasting henter bare https (port 443, offentlig domene), kontrollerer adressen ved tilkobling, følger ikke omdirigeringer, maks 8 MB, gjenkjenner JPEG/PNG/WebP fra innholdet, og krever bekreftet bruksrett.
+- Blogg: planlagt innlegg = publisert + fremtidig publishedDate. Skjules i oversikt, forside, relaterte, sitemap og direkte side til tidspunktet er nådd.
+
+### Ikke verifisert
+- Frontend-endringene (behandlingsside, oversikt, sitemap, blogg) er typekontrollert, men ikke kjørt i nettleser eller bygget mot MongoDB.
+- Bildehenting mot reell https-server og kontrollert URL etter publisering er ikke testet (tester dekker adressekontroll, filtype, flyt og avvisning).
+- Ingen test fra ChatGPT eller Claude.
+- Kategorier (price_category_manage) gjenstår i fase 1.

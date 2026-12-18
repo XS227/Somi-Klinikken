@@ -94,7 +94,13 @@ export async function callEditorialTool(
   const auth = { user, overrideAccess: false as const, depth: 0 }
   requireCapability(ctx, 'content')
   if (name === 'list_media') {
-    const docs = await payload.find({ ...auth, collection: 'media', limit: 30, sort: '-createdAt' })
+    const docs = await payload.find({
+      ...auth,
+      collection: 'media',
+      where: { archived: { not_equals: true } },
+      limit: 30,
+      sort: '-createdAt',
+    })
     return docs.docs.map(({ id, alt, url, usage, rightsConfirmed }) => ({
       id,
       alt,
