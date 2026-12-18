@@ -105,6 +105,15 @@ try {
     resource: `${base}/api/somi/mcp`,
     scope: 'somi:panel',
   })
+  const guest = await anonymous.newPage()
+  await guest.goto(`${base}/api/somi/authorize?${query}`)
+  await guest.waitForURL((url) => url.pathname === '/admin/login')
+  await guest.locator('a[href="/api/vipps/start"]').first().waitFor()
+  assert.equal(await guest.getByRole('button', { name: 'Godkjenn tilkobling' }).count(), 0)
+  const pendingCookies = await anonymous.cookies(`${base}/api/vipps/callback`)
+  assert.ok(pendingCookies.some((cookie) => cookie.name === 'somi-oauth-pending'))
+  await guest.close()
+
   await page.goto(`${base}/api/somi/authorize?${query}`)
   await page.getByRole('heading', { name: 'SOMI i ChatGPT' }).waitFor()
   let callback = ''

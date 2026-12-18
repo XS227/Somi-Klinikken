@@ -1,11 +1,13 @@
 import React from 'react'
 import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import type { AdminViewServerProps } from 'payload'
 import { clientKind, enabled, openPending, pendingCookie } from '@/lib/somi/oauth'
 import { ConsentActions } from './ConsentActions'
 
 export async function AgentConsent(props: AdminViewServerProps) {
   const { req } = props.initPageResult
+  if (!req.user) redirect('/admin/login?redirect=%2Fadmin%2Fsomi-connect')
   const pending = openPending((await cookies()).get(pendingCookie)?.value)
   return (
     <main className="somi-panel">
@@ -15,7 +17,7 @@ export async function AgentConsent(props: AdminViewServerProps) {
         {pending && enabled() ? (
           <>
             <p>
-              Du kobler til som {req.user?.name || req.user?.email}. SOMI får tilgang til
+              Du kobler til som {req.user.name || req.user.email}. SOMI får tilgang til
               oversikten, godkjent kunnskapsbase og intern kalender med dine rettigheter. Har du
               kundetilgang, kan SOMI også hente kundekort og lagre administrative notater på dine
               vegne.
