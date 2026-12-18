@@ -22,8 +22,9 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | media_bank | media_bank (list, update, archive, restore; resultatgalleri krever bruksrett) | **Implementert i PR, ikke deployet** | 1b |
 | blog_manage | post_update (opprett/endre/publiser/avpubliser) + post_schedule (planlegg/avbryt) | **Implementert i PR, ikke deployet** | 1b |
 | faq_manage / faq_update | faq_manage (list, opprett, endre, arkiver, gjenopprett; nye starter som utkast) | **Implementert i PR, ikke deployet** | 1a |
-| category_list / category_manage | price_category_manage | Mangler (price_update dekker pris) | 1 |
+| category_list / category_manage | price_catalog (liste) + price_update (opprett/endre kategori ved å oppgi hele kategorien) | **Delvis.** Arkivering/fjerning av kategori støttes ikke: prislisten er en global uten status, og fjerning gjøres i panelet (Versjoner finnes) | 1 |
 | menu_list / menu_update / menu_changes | — | **Ikke implementert (bevisst):** navigasjon og URL-struktur er teknisk SEO og forvaltes av SETAEI via request_change | – |
+| (SI Core-manifest) | si_manifest (versjon, commit, skjema-hash, verktøy for deg, ikke verifisert) | **Implementert i PR, ikke deployet** | 4 |
 | team_inbox, my_activity | team_inbox, my_activity | **Implementert i PR, ikke deployet** | 2 |
 | case_list, case_update, read_case, read_conversation | case_list, case_update, read_case (inkluderer tråden) | **Implementert i PR, ikke deployet.** Krever kundetilgang | 2 |
 | reply_case, reply_customer | reply_case lagrer internt notat/svarutkast. reply_customer finnes ikke | reply_case: **implementert i PR.** reply_customer: **Blokkert** til Khabat godkjenner kundemail | 2 |
@@ -88,3 +89,18 @@ Implementert: `receptionist.ts`, `app/api/somi/receptionist/route.ts`, `componen
 
 ### Ikke verifisert (fase 3)
 Widgeten er ikke kjørt i nettleser (Z Fold, tastatur, skjermleser, reduced motion må testes manuelt eller med Playwright). Svarene er testet mot syntetiske data, ikke mot produksjonsinnhold. Rate limit bak nginx forutsetter at `x-real-ip` settes av proxyen.
+
+## Status fase 4 (kontrakt og bevis)
+Implementert:
+- `src/lib/somi/manifest.ts` og verktøyet `si_manifest`: core_version, adapter_version, commit (fra `SOMI_COMMIT`/`GIT_COMMIT`, ellers «unknown»), antall verktøy på server og for innlogget bruker, skjema-hash (server og bruker), capabilities og hva som ikke er verifisert. MCP `initialize` rapporterer samme adapterversjon.
+- `VERIFICATION` i manifestet er `null` for e2e_chatgpt, e2e_claude, mongodb_integration og browser_widget. **Så lenge noen er `null` er status `unverified`, og SOMI skal ikke omtales som v1.9-godkjent.**
+- `tests/e2e/somi-mcp-contract.mjs`: protokolltest mot kjørende endpoint (401 + WWW-Authenticate, verktøyliste og manifest per rolle, rolleisolasjon, uautoriserte kall, feilinput, preview/confirm, engangs bekreftelse, retry med samme request_id, opprydding, resepsjonist). Bruker bare syntetiske data. **Ikke kjørt** (krever staging og tokens). CI sjekker bare syntaks.
+- `docs/SOMI-E2E-CHECKLIST.md`: 15 scenarier som må kjøres manuelt i faktiske ChatGPT- og Claude-klienter, med resultattabell.
+- `tests/int/somi-manifest.int.spec.ts`: manifestet er deterministisk, hash endres når skjema endres, tilgang speiler rolle, og **hvert registrerte verktøy må stå i denne matrisen** (CI feiler ellers).
+- Panelmodulene lenker til nye samlinger (saksmeldinger, interne varsler).
+
+### Hva «ferdig» krever (ikke gjort)
+1. Merge etter gjennomgang av SETAEI, deploy etter verifisert produksjonsgren (default er `nextjs-app`).
+2. MongoDB-integrasjonstest og nettleser-/Playwright-test av widgeten.
+3. Kontrakttest og E2E-sjekkliste med resultater, og deretter oppdatering av `VERIFICATION` med dato og commit.
+4. Beslutning om språkmodell for resepsjonisten, og om push/e-post skal godkjennes.

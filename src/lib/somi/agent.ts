@@ -8,6 +8,7 @@ import { callLifecycleTool, lifecycleToolNames } from './lifecycle'
 import { callAssetTool, assetToolNames } from './assets'
 import { callInboxTool, inboxToolNames } from './inbox'
 import { callSiteTool, siteToolNames } from './site'
+import { buildManifest } from './manifest'
 import { PanelError, requireCapability, type StaffContext } from './server'
 import type { Where } from 'payload'
 
@@ -417,6 +418,13 @@ export const agentTools: Tool[] = [
     write: true,
     inputSchema: schema({ action: { type: 'string', enum: ['get', 'update'] }, changes: { type: 'object' }, confirm_token: string }),
   },
+  {
+    name: 'si_manifest',
+    description:
+      'Versjonsmanifest: SI Core-versjon, adapterversjon, commit, antall verktøy, skjema-hash, hvilke verktøy DU har tilgang til og hva som ikke er verifisert ennå. Bruk den hvis noen spør om versjon eller hva SOMI kan.',
+    capability: 'panel',
+    inputSchema: schema(),
+  },
 ]
 export function toolsFor(user: StaffContext['user']) {
   return agentTools
@@ -457,6 +465,7 @@ export async function callTool(
   const { payload, user } = ctx
   const auth = { user, overrideAccess: false as const, depth: 0 }
   if (name === 'panel_overview') return panelOverview(ctx)
+  if (name === 'si_manifest') return buildManifest(user)
   if (name === 'acknowledge_welcome') return acknowledgeWelcome(payload, user, args.welcome_id)
   if (name === 'list_calendar') return (await panelOverview(ctx)).calendar
   if (name === 'seo_overview') return seoSummary()

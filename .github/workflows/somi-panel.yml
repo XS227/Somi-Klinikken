@@ -19,6 +19,8 @@ jobs:
       - run: git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'
       - run: npm run typecheck
       - run: npm run test:somi
+      - name: MCP contract script syntax
+        run: node --check tests/e2e/somi-mcp-contract.mjs
       - name: Start disposable MongoDB replica set
         run: |
           docker run -d --name somi-test-mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
