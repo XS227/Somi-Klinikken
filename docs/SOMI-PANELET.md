@@ -64,3 +64,15 @@ Kjør også `SOMI_DATABASE_TESTS=true npx vitest run tests/int/somi-db.int.spec.
 Nettlesertesten kan kjøres mot en lokal testserver med `SOMI_EXTERNAL_AGENT_ENABLED=true`: klargjør syntetiske brukere med `SOMI_DATABASE_TESTS=true node --import=tsx tests/helpers/somi-browser-seed.ts`, installer Chromium med `npx playwright install chromium`, og kjør `SOMI_DATABASE_TESTS=true npm run test:somi:browser`. Serverens `PAYLOAD_URL` må stemme med `SOMI_E2E_BASE_URL` (standard `http://localhost:3002`). Testen kontrollerer desktop, 360/390/768 px, CMS-lagring, SOMI-søk og hele samtykke → PKCE → MCP → refresh → tilbakekalling-flyten. Ekstern callback avskjæres lokalt. Ingen eksterne kontoer kontaktes.
 
 Ingen produksjon er oppdatert av denne leveransen. Miljøverdier i `.env.example` er plassholdere. Ingen nøkler, mottakerlister eller kundedata skal til GitHub.
+
+## Medarbeiderforvaltning via SOMI (bare administrator)
+
+Verktøyene `list_employees`, `employee_details`, `employee_create`, `employee_update` og `employee_set_active` krever `settings` (administrator) og vises ikke for andre roller. Serveren kontrollerer rollen ved hvert kall.
+
+- Opprettelse og endring følger samme mønster som innhold: første kall gir forhåndsvisning (før → etter, med tilganger som gis eller fjernes) og `confirm_token`; lagring skjer først med kun `confirm_token`, innen 30 minutter, av samme administrator. Endrede data siden forhåndsvisningen avviser bekreftelsen (409).
+- Via SOMI kan rollene `editor`, `staff`, `viewer` og `pending` settes. **Administrator-rollen gis og fjernes bare i panelet.** Ingen kan endre, deaktivere eller nedgradere egen konto, og administratorkontoer kan ikke endres via SOMI.
+- Lesetilgang (`viewer`) kan ikke ha kundedata.
+- Telefonnummer vises maskert og bare i `employee_details`. Passord, tokens og Vipps-identifikator returneres aldri.
+- Deaktivering stenger alle SOMI-tilkoblinger permanent (eksisterende hook). Reaktivering gjenoppretter dem ikke. Ventende forhåndsvisninger for kontoen slettes ved nedgradering og deaktivering.
+- En ny medarbeider opprettes med norsk mobilnummer og et ubrukelig passord. Ved første Vipps-innlogging kobles kontoen til Vipps-identiteten via det verifiserte nummeret (`/api/vipps/callback`). **Nummeret må fortsatt stå på SETAEIs innloggingsliste (`PHONE_WHITELIST`) for at innloggingen skal slippe inn**; det er en bevisst, separat grense som ikke endres av verktøyene.
+- Endringer loggføres i den eksisterende `somi-audit`-loggen (hvem, handling, ressurs).

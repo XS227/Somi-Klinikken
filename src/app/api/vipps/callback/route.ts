@@ -3,6 +3,7 @@ import { SignJWT } from 'jose'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import crypto from 'crypto'
+import { normalizePhone } from '@/lib/somi/phone'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,17 +17,6 @@ const PHONE_WHITELIST = ['+4741227175', '+4745219525']
 
 // Derive public base URL from the redirect URI so redirects work behind NGINX
 const SITE_ORIGIN = new URL(process.env.VIPPS_REDIRECT_URI || process.env.PAYLOAD_URL || 'https://somiklinikken.no').origin
-
-// Normalise any phone format to E.164 (+47XXXXXXXX)
-function normalizePhone(raw: string | undefined | null): string {
-  if (!raw) return ''
-  const digits = raw.replace(/\D/g, '')
-  if (digits.length === 8) return `+47${digits}`                              // 41227175
-  if (digits.length === 10 && digits.startsWith('47')) return `+${digits}`    // 4741227175
-  if (digits.length === 12 && digits.startsWith('0047')) return `+${digits.slice(2)}` // 004741227175
-  if (raw.startsWith('+')) return raw.replace(/\s/g, '')                      // already E.164
-  return raw.replace(/\s/g, '')
-}
 
 function clearAuthCookies(res: NextResponse): void {
   res.cookies.set('vipps_pkce', '', { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 0 })
@@ -173,7 +163,27 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     limit: 1,
   })
 
-  if (existing.docs.length > 0) {
+  // En medarbeider opprettet i panelet/SOMI har telefonnummer men ingen Vipps-kobling ennå.
+  // Nummeret er verifisert av Vipps og står på listen over, så kontoen kobles til denne identiteten.
+  const preRegistered =
+    existing.docs.length === 0
+      ? await payload.find({
+          collection: 'users',
+          where: { and: [{ phone: { equals: phone } }, { vippsSub: { exists: false } }] },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        })
+      : null
+  if (preRegistered?.docs[0]) {
+    userId = String(preRegistered.docs[0].id)
+    await payload.update({
+      collection: 'users',
+      id: userId,
+      data: { vippsSub: sub, ...(vippsName ? { name: vippsName } : {}) },
+      overrideAccess: true,
+    })
+  } else if (existing.docs.length > 0) {
     userId = String(existing.docs[0].id)
     // Keep phone in sync
     await payload.update({

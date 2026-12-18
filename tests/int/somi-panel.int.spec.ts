@@ -50,6 +50,26 @@ describe('SOMI role boundaries', () => {
     )
     expect(toolsFor(ctx.user).some((t) => t.name === 'find_customer')).toBe(false)
   })
+  it('offers employee tools to the administrator only', async () => {
+    const names = [
+      'list_employees',
+      'employee_details',
+      'employee_create',
+      'employee_update',
+      'employee_set_active',
+    ]
+    for (const role of ['editor', 'staff', 'viewer'] as const)
+      expect(toolsFor(identity(role) as never).some((t) => names.includes(t.name))).toBe(false)
+    expect(names.every((n) => toolsFor(identity('owner') as never).some((t) => t.name === n))).toBe(
+      true,
+    )
+    const ctx = context('editor')
+    for (const n of names)
+      await expect(
+        callTool(ctx, n, { user_id: '507f191e810c19729de860ea', confirm_token: 'x' }),
+      ).rejects.toMatchObject({ status: 403 })
+    expect(ctx.payload.create).not.toHaveBeenCalled()
+  })
   it('rejects direct unauthorized customer reads and writes before touching the database', async () => {
     const ctx = context('editor')
     await expect(
