@@ -25,7 +25,6 @@ export default function Receptionist() {
 
   // Kontekstuell boble: kort, uten gjentakelse, aldri når panelet er åpent.
   useEffect(() => {
-    setBubble(false)
     if (!slug || open) return
     const key = `somi-bubble:${slug}`
     try {
@@ -41,6 +40,7 @@ export default function Receptionist() {
     return () => {
       window.clearTimeout(show)
       window.clearTimeout(hide)
+      setBubble(false)
     }
   }, [slug, open])
 
