@@ -4,6 +4,7 @@ import { modulesFor } from '@/lib/somi/modules'
 import { callTool, toolsFor } from '@/lib/somi/agent'
 import { checkOrigin, readBody, type StaffContext } from '@/lib/somi/server'
 import { SomiCalendar, SomiNotes } from '@/collections/Somi'
+import { bootstrapPhones, loginAllowed } from '@/lib/somi/loginGate'
 
 const identity = (role: Role, extra = {}) => ({
   id: '507f1f77bcf86cd799439011',
@@ -50,6 +51,26 @@ describe('SOMI role boundaries', () => {
     )
     expect(toolsFor(ctx.user).some((t) => t.name === 'find_customer')).toBe(false)
   })
+  it('offers employee tools to the administrator only', async () => {
+    const names = [
+      'list_employees',
+      'employee_details',
+      'employee_create',
+      'employee_update',
+      'employee_set_active',
+    ]
+    for (const role of ['editor', 'staff', 'viewer'] as const)
+      expect(toolsFor(identity(role) as never).some((t) => names.includes(t.name))).toBe(false)
+    expect(names.every((n) => toolsFor(identity('owner') as never).some((t) => t.name === n))).toBe(
+      true,
+    )
+    const ctx = context('editor')
+    for (const n of names)
+      await expect(
+        callTool(ctx, n, { user_id: '507f191e810c19729de860ea', confirm_token: 'x' }),
+      ).rejects.toMatchObject({ status: 403 })
+    expect(ctx.payload.create).not.toHaveBeenCalled()
+  })
   it('rejects direct unauthorized customer reads and writes before touching the database', async () => {
     const ctx = context('editor')
     await expect(
@@ -60,6 +81,32 @@ describe('SOMI role boundaries', () => {
     ).rejects.toMatchObject({ status: 403 })
     expect(ctx.payload.findByID).not.toHaveBeenCalled()
     expect(ctx.payload.create).not.toHaveBeenCalled()
+  })
+})
+
+describe('Vipps login gate', () => {
+  const none = { existing: null, preRegistered: null, bootstrap: ['+4741227175'] }
+  it('lets registered active employees in, by Vipps identity or verified phone', () => {
+    expect(loginAllowed({ ...none, phone: '+4790000000', existing: { active: true } })).toBe(true)
+    expect(loginAllowed({ ...none, phone: '+4790000000', preRegistered: { active: true } })).toBe(
+      true,
+    )
+    expect(loginAllowed({ ...none, phone: '', existing: { active: null } })).toBe(true)
+  })
+  it('refuses deactivated employees before any token is issued', () => {
+    expect(loginAllowed({ ...none, phone: '+4741227175', existing: { active: false } })).toBe(false)
+    expect(loginAllowed({ ...none, phone: '+4790000000', preRegistered: { active: false } })).toBe(
+      false,
+    )
+  })
+  it('refuses unknown numbers and keeps the bootstrap numbers working', () => {
+    expect(loginAllowed({ ...none, phone: '+4790000000' })).toBe(false)
+    expect(loginAllowed({ ...none, phone: '' })).toBe(false)
+    expect(loginAllowed({ ...none, phone: '+4741227175' })).toBe(true)
+  })
+  it('reads bootstrap numbers from the environment and normalises them', () => {
+    expect(bootstrapPhones('41227175, +47 45 21 95 25')).toEqual(['+4741227175', '+4745219525'])
+    expect(bootstrapPhones(undefined)).toContain('+4741227175')
   })
 })
 
