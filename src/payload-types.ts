@@ -525,7 +525,7 @@ export interface SomiTask {
   id: string;
   title: string;
   details?: string | null;
-  status?: ('planned' | 'in_progress' | 'waiting' | 'done') | null;
+  status?: ('planned' | 'in_progress' | 'waiting' | 'done' | 'archived') | null;
   dueAt?: string | null;
   assignedTo?: (string | null) | User;
   module?: ('content' | 'marketing' | 'seo' | 'operations') | null;
@@ -561,7 +561,7 @@ export interface SomiFaq {
   question: string;
   answer: string;
   category?: ('clinic' | 'booking' | 'treatments' | 'aftercare' | 'marketing' | 'internal') | null;
-  status: 'draft' | 'approved';
+  status: 'draft' | 'approved' | 'archived';
   sourceUrl?: string | null;
   updatedAt: string;
   createdAt: string;

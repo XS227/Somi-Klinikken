@@ -15,13 +15,13 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | request_change, list_change_requests | samme | Aktiv | – |
 | storefront_changes, undo_storefront_change | content_changes, undo_content_change | Aktiv | – |
 | product_details/update, search_products | treatment_details/update, search_treatments | Aktiv (kun redigering) | – |
-| calendar_entry_update / _delete | calendar_entry_update / _delete | Mangler | 1 |
-| project_plan_get / _update (oppgaver) | project_plan_get / _update (somi-tasks) | Mangler | 1 |
+| calendar_entry_update / _delete | calendar_entry_update / calendar_entry_archive (avlys, kan gjenopprettes) | **Implementert i PR, ikke deployet** | 1a |
+| project_plan_get / _update (oppgaver) | project_plan_get + task_manage (opprett, endre, arkiver, gjenopprett) | **Implementert i PR, ikke deployet** | 1a |
 | product_create / publish / unpublish / delete | treatment_create / publish / unpublish / archive / restore | Mangler. Medisinske påstander krever faglig godkjenning | 1 |
 | product_image, product_photo_link | treatment_image, media_photo_link (rettigheter + samtykke) | Mangler | 1 |
 | media_bank | media_bank (galleri, hovedbilde, før/etter) | Delvis (list_media) | 1 |
 | blog_manage | blog_manage (opprett, planlegg, publiser, avpubliser) | Delvis (post_update) | 1 |
-| faq_manage / faq_update | faq_manage | Mangler | 1 |
+| faq_manage / faq_update | faq_manage (list, opprett, endre, arkiver, gjenopprett; nye starter som utkast) | **Implementert i PR, ikke deployet** | 1a |
 | category_list / category_manage | price_category_manage | Mangler (price_update dekker pris) | 1 |
 | menu_list / menu_update / menu_changes | nav_list / nav_update | Mangler | 2 |
 | team_inbox, my_activity | team_inbox, my_activity | Mangler | 2 |
@@ -45,3 +45,11 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 - Hvem godkjenner faglige medisinske tekster før publisering?
 - Skal «slette» være ekte sletting eller arkivering med gjenoppretting? Forslag: arkivering.
 - E2E mot faktiske ChatGPT/Claude-klienter krever at Khabat kobler testklienter.
+
+## Beslutninger 2026-12-18
+- «Slett» = arkivering som kan gjenopprettes (oppgave/FAQ: status `archived`, kalender: `cancelled`).
+- Medisinske tekster godkjennes faglig av riktig ansatt etter publisering. Nye FAQ starter likevel som utkast.
+
+## Status fase 1a
+Implementert i `src/lib/somi/planning.ts`: project_plan_get, task_manage, calendar_entry_update, calendar_entry_archive, faq_manage. Preview + confirm_token, versjonskontroll på updatedAt, enkeltbruk av bekreftelseskode, audit via collection-hooks. Testet med minnebasert Payload-erstatning (8 tester) og typecheck; **ikke** testet mot MongoDB, ChatGPT eller Claude, og **ikke** deployet.
+Gjenstår i fase 1: behandlingens livssyklus (opprett/publiser/avpubliser/arkiver), bilder fra chat, mediebank, blogg planlegg/publiser, kategorier.
