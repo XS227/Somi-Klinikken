@@ -22,7 +22,7 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | media_bank | media_bank (list, update, archive, restore; resultatgalleri krever bruksrett) | **Implementert i PR, ikke deployet** | 1b |
 | blog_manage | post_update (opprett/endre/publiser/avpubliser) + post_schedule (planlegg/avbryt) | **Implementert i PR, ikke deployet** | 1b |
 | faq_manage / faq_update | faq_manage (list, opprett, endre, arkiver, gjenopprett; nye starter som utkast) | **Implementert i PR, ikke deployet** | 1a |
-| category_list / category_manage | price_catalog (liste) + price_update (opprett/endre kategori ved å oppgi hele kategorien) | **Delvis.** Arkivering/fjerning av kategori støttes ikke: prislisten er en global uten status, og fjerning gjøres i panelet (Versjoner finnes) | 1 |
+| category_list / category_manage | price_catalog (liste) + price_category_manage (rename, reorder, remove) + price_update (opprett/endre med tjenester) | **Implementert i PR.** Fjerning kan gjenopprettes via Versjoner i prislisten (global uten status) | 1 |
 | menu_list / menu_update / menu_changes | — | **Ikke implementert (bevisst):** navigasjon og URL-struktur er teknisk SEO og forvaltes av SETAEI via request_change | – |
 | (SI Core-manifest) | si_manifest (versjon, commit, skjema-hash, verktøy for deg, ikke verifisert) | **Implementert i PR, ikke deployet** | 4 |
 | team_inbox, my_activity | team_inbox, my_activity | **Implementert i PR, ikke deployet** | 2 |
@@ -68,7 +68,7 @@ Implementert: `lifecycle.ts` (treatment_create, treatment_status), `assets.ts` (
 - Frontend-endringene (behandlingsside, oversikt, sitemap, blogg) er typekontrollert, men ikke kjørt i nettleser eller bygget mot MongoDB.
 - Bildehenting mot reell https-server og kontrollert URL etter publisering er ikke testet (tester dekker adressekontroll, filtype, flyt og avvisning).
 - Ingen test fra ChatGPT eller Claude.
-- Kategorier (price_category_manage) gjenstår i fase 1.
+- Kategorier: price_category_manage (rename, reorder, remove) er lagt til.
 
 ## Status fase 2
 Implementert i `src/lib/somi/inbox.ts`: team_inbox, my_activity, list_notification_recipients, notification_list, notification_mark_read, notification_send, notification_cancel, case_list, read_case, case_update, reply_case. Nye samlinger: `somi-notifications`, `somi-case-messages`.

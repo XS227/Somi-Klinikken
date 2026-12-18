@@ -284,6 +284,67 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI faser mot ekte
     expect((await payload.findByID({ collection: 'posts', id: sched.id })).published).toBe(false)
   })
 
+  it('priskategorier: rename, reorder og remove med forhåndsvisning, ekte global og gjenoppretting', async () => {
+    const seed = {
+      title: `Test ${sfx}`,
+      desc: 'a',
+      items: [{ id: 'x', name: 'Tjeneste X', price: '100 kr' }],
+    }
+    const idA = `a-${sfx}`
+    const idB = `b-${sfx}`
+    await confirm(editor, 'price_update', { category_id: idA, category: seed })
+    await confirm(editor, 'price_update', {
+      category_id: idB,
+      category: { ...seed, title: `B ${sfx}`, items: [] },
+    })
+    const cats = async () => (await run(editor, 'price_catalog')).categories.map((c: any) => c.id)
+
+    const r = await confirm(editor, 'price_category_manage', {
+      action: 'rename',
+      category_id: idA,
+      title: `Nytt navn ${sfx}`,
+    })
+    expect(r.prev.preview.summary).toMatch(/endret/)
+    const afterRename = (await run(editor, 'price_catalog')).categories.find(
+      (c: any) => c.id === idA,
+    )
+    expect(afterRename.title).toBe(`Nytt navn ${sfx}`)
+    expect(afterRename.items).toHaveLength(1) // tjenester urørt
+
+    const order = await cats()
+    const rev = [...order].reverse()
+    await confirm(editor, 'price_category_manage', { action: 'reorder', order: rev })
+    expect(await cats()).toEqual(rev)
+    await expect(
+      run(editor, 'price_category_manage', { action: 'reorder', order: order.slice(1) }),
+    ).rejects.toThrow(/order/)
+
+    // remove: kategori med tjenester krever eksplisitt flagg
+    await expect(
+      run(editor, 'price_category_manage', { action: 'remove', category_id: idA }),
+    ).rejects.toThrow(/remove_services_too/)
+    const rm = await confirm(editor, 'price_category_manage', {
+      action: 'remove',
+      category_id: idA,
+      remove_services_too: true,
+    })
+    expect(rm.prev.preview.removed.services).toEqual(['Tjeneste X'])
+    expect(await cats()).not.toContain(idA)
+    await confirm(editor, 'price_category_manage', { action: 'remove', category_id: idB })
+
+    // utdatert bekreftelse og rolle
+    const stale = await run(editor, 'price_category_manage', {
+      action: 'rename',
+      category_id: idB,
+      title: 'x',
+    }).catch((e) => e)
+    expect(stale).toBeInstanceOf(Error) // idB er borte
+    await expect(
+      run(viewer, 'price_category_manage', { action: 'reorder', order: [] }),
+    ).rejects.toThrow()
+    expect(owner.id).toBeTruthy()
+  })
+
   it('forsidetekster, SEO-lesing, manifest og resepsjonist mot ekte data', async () => {
     const before = await run(editor, 'home_campaign', {})
     expect(before.fields.heroTitle).toBeTruthy()

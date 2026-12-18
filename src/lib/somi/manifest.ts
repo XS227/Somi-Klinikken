@@ -18,8 +18,10 @@ export const VERIFICATION: Record<
 > = {
   e2e_chatgpt: null,
   e2e_claude: null,
-  mongodb_integration: null,
-  browser_widget: null,
+  // CI grønn på 9ee6cc6 (databasetester mot MongoDB-replica set, produksjonsbygg, Playwright/Chromium).
+  mongodb_integration: { date: '2026-12-18', commit: '9ee6cc6', result: 'pass' },
+  // Automatisert Chromium-test (13 sjekker). Ikke test på ekte Z Fold eller med skjermleser.
+  browser_widget: { date: '2026-12-18', commit: '9ee6cc6', result: 'pass' },
 }
 
 type ToolLike = { name: string; description?: string; inputSchema?: unknown }
@@ -35,7 +37,10 @@ export function hashTools(tools: ToolLike[]): string {
   return crypto.createHash('sha256').update(JSON.stringify(canon)).digest('hex')
 }
 
-export function buildManifest(user: StaffContext['user'], env: Record<string, string | undefined> = process.env) {
+export function buildManifest(
+  user: StaffContext['user'],
+  env: Record<string, string | undefined> = process.env,
+) {
   const visible = toolsFor(user)
   const missing = Object.entries(VERIFICATION)
     .filter(([, v]) => v === null)

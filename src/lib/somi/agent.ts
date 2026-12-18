@@ -101,6 +101,22 @@ export const agentTools: Tool[] = [
     }),
   },
   {
+    name: 'price_category_manage',
+    description:
+      'Administrer priskategorier på nettsiden uten å skrive om tjenestene: action=rename (category_id, title og/eller desc), reorder (order = alle kategori-ID-er i ny rekkefølge) eller remove (category_id; kategorier med tjenester krever remove_services_too: true og at medarbeideren har sett hvilke tjenester som forsvinner). Forhåndsvisning først, lagre med confirm_token etter tydelig ja. Kan gjenopprettes via Versjoner i prislisten. Bookingsystemet påvirkes ikke. Opprett eller endre tjenester med price_update.',
+    capability: 'content',
+    write: true,
+    inputSchema: schema({
+      action: string,
+      category_id: string,
+      title: string,
+      desc: string,
+      order: { type: 'array', items: { type: 'string' } },
+      remove_services_too: { type: 'boolean' },
+      confirm_token: string,
+    }),
+  },
+  {
     name: 'list_posts',
     description: 'Vis blogginnlegg og arrangementer med eksakte ID-er.',
     capability: 'content',
@@ -331,7 +347,8 @@ export const agentTools: Tool[] = [
   },
   {
     name: 'my_activity',
-    description: 'Dine egne siste handlinger (innholdsendringer og antall kundenotater, uten notatinnhold).',
+    description:
+      'Dine egne siste handlinger (innholdsendringer og antall kundenotater, uten notatinnhold).',
     capability: 'panel',
     inputSchema: schema(),
   },
@@ -343,7 +360,8 @@ export const agentTools: Tool[] = [
   },
   {
     name: 'notification_list',
-    description: 'Dine leverte interne varsler. sent: true viser varsler du selv har sendt eller planlagt.',
+    description:
+      'Dine leverte interne varsler. sent: true viser varsler du selv har sendt eller planlagt.',
     capability: 'panel',
     inputSchema: schema({ sent: { type: 'boolean' } }),
   },
@@ -370,20 +388,25 @@ export const agentTools: Tool[] = [
   },
   {
     name: 'notification_cancel',
-    description: 'Avbryt et planlagt varsel du selv har sendt, før det vises. Forhåndsvisning først, deretter confirm_token.',
+    description:
+      'Avbryt et planlagt varsel du selv har sendt, før det vises. Forhåndsvisning først, deretter confirm_token.',
     capability: 'calendar',
     write: true,
     inputSchema: schema({ id: string, confirm_token: string }),
   },
   {
     name: 'case_list',
-    description: 'Saker/henvendelser. Standard: ikke løste. status: new|in_progress|waiting|resolved.',
+    description:
+      'Saker/henvendelser. Standard: ikke løste. status: new|in_progress|waiting|resolved.',
     capability: 'customers',
-    inputSchema: schema({ status: { type: 'string', enum: ['new', 'in_progress', 'waiting', 'resolved'] } }),
+    inputSchema: schema({
+      status: { type: 'string', enum: ['new', 'in_progress', 'waiting', 'resolved'] },
+    }),
   },
   {
     name: 'read_case',
-    description: 'Les en sak med interne notater og svarutkast (tråd). Ingen helseopplysninger skal registreres.',
+    description:
+      'Les en sak med interne notater og svarutkast (tråd). Ingen helseopplysninger skal registreres.',
     capability: 'customers',
     inputSchema: schema({ id: string }, ['id']),
   },
@@ -401,7 +424,12 @@ export const agentTools: Tool[] = [
       'Lagre et internt notat eller svarutkast (kind: internal|reply_draft) i en sak. SENDER ALDRI til kunden; kundemail krever Khabats godkjenning. Forhåndsvisning først, deretter confirm_token.',
     capability: 'customers',
     write: true,
-    inputSchema: schema({ id: string, body: string, kind: { type: 'string', enum: ['internal', 'reply_draft'] }, confirm_token: string }),
+    inputSchema: schema({
+      id: string,
+      body: string,
+      kind: { type: 'string', enum: ['internal', 'reply_draft'] },
+      confirm_token: string,
+    }),
   },
   {
     name: 'seo_search_terms',
@@ -416,7 +444,11 @@ export const agentTools: Tool[] = [
       'Les eller endre tekstene på forsiden (hero, seksjonstitler). Uten action: viser nåværende tekster. action: update + changes: forhåndsvisning først, deretter confirm_token. Sender ingenting til kunder; kampanjebannere og sporing styres av SETAEI.',
     capability: 'content',
     write: true,
-    inputSchema: schema({ action: { type: 'string', enum: ['get', 'update'] }, changes: { type: 'object' }, confirm_token: string }),
+    inputSchema: schema({
+      action: { type: 'string', enum: ['get', 'update'] },
+      changes: { type: 'object' },
+      confirm_token: string,
+    }),
   },
   {
     name: 'si_manifest',
