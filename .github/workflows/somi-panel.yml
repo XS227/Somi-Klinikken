@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [nextjs-app]
   push:
-    branches: [nextjs-app, feature/somi-panelet-20261128]
+    branches: [feature/somi-panelet-20261128]
 jobs:
   check:
     # Playwright 1.58 supports Ubuntu 24.04; ubuntu-latest currently resolves to 26.04.
