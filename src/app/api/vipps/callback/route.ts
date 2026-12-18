@@ -4,6 +4,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import crypto from 'crypto'
 import { normalizePhone } from '@/lib/somi/phone'
+import { loginAllowed } from '@/lib/somi/loginGate'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,9 +12,6 @@ const WELL_KNOWN_PROD =
   'https://api.vipps.no/access-management-1.0/access/.well-known/openid-configuration'
 const WELL_KNOWN_TEST =
   'https://apitest.vipps.no/access-management-1.0/access/.well-known/openid-configuration'
-
-// Only these phone numbers may log in (E.164 format)
-const PHONE_WHITELIST = ['+4741227175', '+4745219525']
 
 // Derive public base URL from the redirect URI so redirects work behind NGINX
 const SITE_ORIGIN = new URL(process.env.VIPPS_REDIRECT_URI || process.env.PAYLOAD_URL || 'https://somiklinikken.no').origin
@@ -143,15 +141,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const name: string = vippsName ?? 'Vipps User'
   const email: string = userInfo.email ?? `${sub}@vipps.user`
 
-  // Whitelist check
   console.log('[vipps/callback] phone raw:', userInfo.phone_number ?? userInfo.phoneNumber, '→ normalized:', phone)
-  if (!PHONE_WHITELIST.includes(phone)) {
-    const denied = NextResponse.redirect(
-      new URL('/admin/login?error=not_authorized', SITE_ORIGIN),
-    )
-    clearAuthCookies(denied)
-    return denied
-  }
 
   // Find or create user in Payload
   const payload = await getPayload({ config: configPromise })
@@ -161,12 +151,13 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     collection: 'users',
     where: { vippsSub: { equals: sub } },
     limit: 1,
+    depth: 0,
+    overrideAccess: true,
   })
-
   // En medarbeider opprettet i panelet/SOMI har telefonnummer men ingen Vipps-kobling ennå.
-  // Nummeret er verifisert av Vipps og står på listen over, så kontoen kobles til denne identiteten.
+  // Nummeret er verifisert av Vipps, så kontoen kobles til denne identiteten ved første innlogging.
   const preRegistered =
-    existing.docs.length === 0
+    existing.docs.length === 0 && phone
       ? await payload.find({
           collection: 'users',
           where: { and: [{ phone: { equals: phone } }, { vippsSub: { exists: false } }] },
@@ -175,6 +166,19 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
           overrideAccess: true,
         })
       : null
+  if (
+    !loginAllowed({
+      phone,
+      existing: existing.docs[0],
+      preRegistered: preRegistered?.docs[0],
+    })
+  ) {
+    console.warn('[vipps/callback] login refused: not a registered active employee')
+    const denied = NextResponse.redirect(new URL('/admin/login?error=not_authorized', SITE_ORIGIN))
+    clearAuthCookies(denied)
+    return denied
+  }
+
   if (preRegistered?.docs[0]) {
     userId = String(preRegistered.docs[0].id)
     await payload.update({
@@ -190,7 +194,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       collection: 'users',
       id: userId,
       // Behold navnet som er satt i panelet hvis Vipps ikke sender navn.
-      data: vippsName ? { phone, name: vippsName } : { phone },
+      data: { ...(phone ? { phone } : {}), ...(vippsName ? { name: vippsName } : {}) },
       overrideAccess: true,
     })
   } else {
