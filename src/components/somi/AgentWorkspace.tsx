@@ -66,7 +66,8 @@ export function AgentWorkspace({ customerAccess }: { customerAccess: boolean }) 
     <section className="somi-agent" id="somi-agent" aria-labelledby="somi-agent-title">
       <div className="somi-agent-intro">
         <span className="somi-agent-mark" aria-hidden>
-          S
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/branding/logo/logo-transparent-450px.png" alt="" width={36} height={36} />
         </span>
         <p className="somi-eyebrow">DIN INTERNE ASSISTENT</p>
         <h2 id="somi-agent-title">Hei, jeg er SOMI.</h2>

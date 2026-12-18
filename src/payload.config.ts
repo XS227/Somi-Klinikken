@@ -68,7 +68,7 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: '· SOMI-panelet',
-      icons: { icon: '/img/brand/somi-klinikken-logo-horizontal.png' },
+      icons: { icon: '/branding/logo/logo-transparent-450px.png' },
     },
   },
   collections: (
