@@ -8,11 +8,26 @@ export function fakeCtx(
   const db: Record<string, Record<string, Record<string, unknown>>> = structuredClone(seed)
   let n = 0
   const col = (c: string) => (db[c] ??= {})
-  const matches = (d: Record<string, unknown>, where?: Record<string, any>) =>
-    Object.entries(where ?? {}).every(([k, cond]) => {
-      if (k === 'and' || k === 'or') return true
-      if (cond && typeof cond === 'object' && 'equals' in cond) return d[k] === cond.equals
+  const cmp = (v: any, cond: any): boolean => {
+    if (cond === null || typeof cond !== 'object') return v === cond
+    return Object.entries(cond).every(([op, x]: [string, any]) => {
+      const val = v && typeof v === 'object' && 'id' in v ? v.id : v
+      if (op === 'equals') return val === x
+      if (op === 'not_equals') return val !== x
+      if (op === 'in') return (x as unknown[]).includes(val)
+      if (op === 'not_in') return !(x as unknown[]).includes(val)
+      if (op === 'exists') return (val !== undefined && val !== null) === x
+      if (op === 'less_than_equal') return val !== undefined && String(val) <= String(x)
+      if (op === 'greater_than_equal') return val !== undefined && String(val) >= String(x)
+      if (op === 'greater_than') return val !== undefined && String(val) > String(x)
       return true
+    })
+  }
+  const matches = (d: Record<string, unknown>, where?: Record<string, any>): boolean =>
+    Object.entries(where ?? {}).every(([k, cond]) => {
+      if (k === 'and') return (cond as any[]).every((w) => matches(d, w))
+      if (k === 'or') return (cond as any[]).some((w) => matches(d, w))
+      return cmp(d[k], cond)
     })
   const payload = {
     async find({ collection, where }: { collection: string; where?: Record<string, any> }) {
@@ -48,7 +63,7 @@ export function fakeCtx(
   }
   const ctx = {
     payload,
-    user: { id: 'u1', role, name: 'Test' },
+    user: { id: 'u1', role, name: 'Test', customerAccess: true },
   } as unknown as StaffContext
   return { ctx, db }
 }

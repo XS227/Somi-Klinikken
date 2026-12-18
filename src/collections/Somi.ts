@@ -229,6 +229,76 @@ for (const collection of [SomiNotes, SomiCalendar]) {
   if (collection.slug === 'somi-notes') collection.access!.update = () => false
 }
 
+export const SomiCaseMessages = internal(
+  'somi-case-messages',
+  'Saksmeldinger',
+  [
+    {
+      name: 'case',
+      type: 'relationship',
+      relationTo: 'somi-cases',
+      required: true,
+      index: true,
+    },
+    { name: 'body', type: 'textarea', required: true, maxLength: 2000, label: 'Melding' },
+    {
+      name: 'kind',
+      type: 'select',
+      defaultValue: 'internal',
+      options: choices(['internal', 'reply_draft']),
+      admin: {
+        description:
+          'Interne notater og svarutkast. Ingenting herfra sendes til kunden automatisk. Kundemail krever Khabats godkjenning.',
+      },
+    },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: { readOnly: true },
+    },
+  ],
+  'customers',
+)
+
+export const SomiNotifications = internal(
+  'somi-notifications',
+  'Interne varsler',
+  [
+    { name: 'title', type: 'text', required: true, maxLength: 120, label: 'Tittel' },
+    { name: 'body', type: 'textarea', maxLength: 1000, label: 'Tekst' },
+    {
+      name: 'recipient',
+      type: 'relationship',
+      relationTo: 'users',
+      required: true,
+      index: true,
+    },
+    { name: 'sender', type: 'relationship', relationTo: 'users', admin: { readOnly: true } },
+    {
+      name: 'sendAt',
+      type: 'date',
+      required: true,
+      index: true,
+      label: 'Vises fra',
+      admin: { date: { pickerAppearance: 'dayAndTime' } },
+    },
+    { name: 'readAt', type: 'date', label: 'Lest' },
+    {
+      name: 'status',
+      type: 'select',
+      defaultValue: 'scheduled',
+      options: choices(['scheduled', 'cancelled']),
+      admin: {
+        description:
+          'Varsler vises i SOMI-panelet og i agentens innboks. Push til telefon krever eget SETAEI-godkjent oppsett.',
+      },
+    },
+  ],
+  'calendar',
+  'panel',
+)
+
 export const SomiAudit: CollectionConfig = {
   slug: 'somi-audit',
   labels: { singular: 'Endringslogg', plural: 'Endringslogg' },
@@ -257,5 +327,7 @@ export const somiCollections = [
   SomiTasks,
   SomiCalendar,
   SomiFAQ,
+  SomiCaseMessages,
+  SomiNotifications,
   SomiAudit,
 ]

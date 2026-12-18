@@ -23,11 +23,11 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | blog_manage | post_update (opprett/endre/publiser/avpubliser) + post_schedule (planlegg/avbryt) | **Implementert i PR, ikke deployet** | 1b |
 | faq_manage / faq_update | faq_manage (list, opprett, endre, arkiver, gjenopprett; nye starter som utkast) | **Implementert i PR, ikke deployet** | 1a |
 | category_list / category_manage | price_category_manage | Mangler (price_update dekker pris) | 1 |
-| menu_list / menu_update / menu_changes | nav_list / nav_update | Mangler | 2 |
-| team_inbox, my_activity | team_inbox, my_activity | Mangler | 2 |
-| case_list, case_update, read_case, read_conversation | samme (somi-cases) | Mangler | 2 |
-| reply_case, reply_customer | samme, krever eksplisitt ja pr svar. Ingen kundemail uten Khabats godkjenning | Mangler | 2 |
-| list/preview/send/schedule/cancel_notification, mark_notification_read, list_notification_recipients | samme (kun interne varsler) | Mangler. Push krever SETAEI-godkjent oppsett | 2 |
+| menu_list / menu_update / menu_changes | — | **Ikke implementert (bevisst):** navigasjon og URL-struktur er teknisk SEO og forvaltes av SETAEI via request_change | – |
+| team_inbox, my_activity | team_inbox, my_activity | **Implementert i PR, ikke deployet** | 2 |
+| case_list, case_update, read_case, read_conversation | case_list, case_update, read_case (inkluderer tråden) | **Implementert i PR, ikke deployet.** Krever kundetilgang | 2 |
+| reply_case, reply_customer | reply_case lagrer internt notat/svarutkast. reply_customer finnes ikke | reply_case: **implementert i PR.** reply_customer: **Blokkert** til Khabat godkjenner kundemail | 2 |
+| list/preview/send/schedule/cancel_notification, mark_notification_read, list_notification_recipients | notification_list/send (med send_at)/cancel/mark_read, list_notification_recipients. Forhåndsvisning er innebygd i send | **Implementert i PR (kun interne varsler i panel/innboks).** Push/e-post: **Blokkert** til SETAEI har godkjent oppsett | 2 |
 | seo_overview, seo_search_terms | samme (lesing) | Delvis | 3 |
 | seo_meta, seo_redirect | **forblir request_change** (SETAEI-godkjenning) | Bevisst ikke direkte | – |
 | home_campaign | forside/kampanje med preview, ikke utsendelse | Mangler | 3 |
@@ -68,3 +68,11 @@ Implementert: `lifecycle.ts` (treatment_create, treatment_status), `assets.ts` (
 - Bildehenting mot reell https-server og kontrollert URL etter publisering er ikke testet (tester dekker adressekontroll, filtype, flyt og avvisning).
 - Ingen test fra ChatGPT eller Claude.
 - Kategorier (price_category_manage) gjenstår i fase 1.
+
+## Status fase 2
+Implementert i `src/lib/somi/inbox.ts`: team_inbox, my_activity, list_notification_recipients, notification_list, notification_mark_read, notification_send, notification_cancel, case_list, read_case, case_update, reply_case. Nye samlinger: `somi-notifications`, `somi-case-messages`.
+- Varsler er interne og vises fra `sendAt` (ingen planlegger/cron; levering = tidspunktet er nådd). Ingen push, e-post eller SMS.
+- Saker: tilgang krever `customerAccess`. Notat/svarutkast lagres internt; ingenting sendes til kunde. `reply_customer` er ikke laget.
+- Medarbeidere ser bare egne varsler og egen aktivitet. Notatinnhold vises ikke i my_activity.
+- Testet med minnebasert Payload-erstatning (13 nye tester). Ikke testet mot MongoDB eller fra ChatGPT/Claude, og ikke deployet.
+- Adminpanelet viser ikke automatisk nye samlinger i modul-oversikten (modules.ts er ikke endret).

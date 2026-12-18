@@ -81,6 +81,8 @@ export interface Config {
     'somi-tasks': SomiTask;
     'somi-calendar': SomiCalendar;
     'somi-faq': SomiFaq;
+    'somi-case-messages': SomiCaseMessage;
+    'somi-notifications': SomiNotification;
     'somi-audit': SomiAudit;
     'somi-oauth': SomiOauth;
     'somi-content-changes': SomiContentChange;
@@ -107,6 +109,8 @@ export interface Config {
     'somi-tasks': SomiTasksSelect<false> | SomiTasksSelect<true>;
     'somi-calendar': SomiCalendarSelect<false> | SomiCalendarSelect<true>;
     'somi-faq': SomiFaqSelect<false> | SomiFaqSelect<true>;
+    'somi-case-messages': SomiCaseMessagesSelect<false> | SomiCaseMessagesSelect<true>;
+    'somi-notifications': SomiNotificationsSelect<false> | SomiNotificationsSelect<true>;
     'somi-audit': SomiAuditSelect<false> | SomiAuditSelect<true>;
     'somi-oauth': SomiOauthSelect<false> | SomiOauthSelect<true>;
     'somi-content-changes': SomiContentChangesSelect<false> | SomiContentChangesSelect<true>;
@@ -572,6 +576,45 @@ export interface SomiFaq {
   createdAt: string;
 }
 /**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-case-messages".
+ */
+export interface SomiCaseMessage {
+  id: string;
+  case: string | SomiCase;
+  body: string;
+  /**
+   * Interne notater og svarutkast. Ingenting herfra sendes til kunden automatisk. Kundemail krever Khabats godkjenning.
+   */
+  kind?: ('internal' | 'reply_draft') | null;
+  author?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Intern arbeidsflate. Ikke registrer helseopplysninger eller pasientjournal her.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notifications".
+ */
+export interface SomiNotification {
+  id: string;
+  title: string;
+  body?: string | null;
+  recipient: string | User;
+  sender?: (string | null) | User;
+  sendAt: string;
+  readAt?: string | null;
+  /**
+   * Varsler vises i SOMI-panelet og i agentens innboks. Push til telefon krever eget SETAEI-godkjent oppsett.
+   */
+  status?: ('scheduled' | 'cancelled') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "somi-audit".
  */
@@ -777,6 +820,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'somi-faq';
         value: string | SomiFaq;
+      } | null)
+    | ({
+        relationTo: 'somi-case-messages';
+        value: string | SomiCaseMessage;
+      } | null)
+    | ({
+        relationTo: 'somi-notifications';
+        value: string | SomiNotification;
       } | null)
     | ({
         relationTo: 'somi-audit';
@@ -1137,6 +1188,33 @@ export interface SomiFaqSelect<T extends boolean = true> {
   category?: T;
   status?: T;
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-case-messages_select".
+ */
+export interface SomiCaseMessagesSelect<T extends boolean = true> {
+  case?: T;
+  body?: T;
+  kind?: T;
+  author?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "somi-notifications_select".
+ */
+export interface SomiNotificationsSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  recipient?: T;
+  sender?: T;
+  sendAt?: T;
+  readAt?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
