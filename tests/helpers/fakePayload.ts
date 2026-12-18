@@ -56,6 +56,17 @@ export function fakeCtx(
       Object.assign(col(collection)[id], data, { updatedAt: new Date(2e12 + ++n).toISOString() })
       return col(collection)[id]
     },
+    async findGlobal({ slug }: { slug: string }) {
+      return col('__globals')[slug] ?? { id: slug }
+    },
+    async updateGlobal({ slug, data }: { slug: string; data: Record<string, unknown> }) {
+      col('__globals')[slug] = {
+        ...(col('__globals')[slug] ?? {}),
+        ...data,
+        updatedAt: new Date(3e12 + ++n).toISOString(),
+      }
+      return col('__globals')[slug]
+    },
     async delete({ collection, id }: { collection: string; id?: string }) {
       if (id) delete col(collection)[id]
       return {}

@@ -28,10 +28,10 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | case_list, case_update, read_case, read_conversation | case_list, case_update, read_case (inkluderer tråden) | **Implementert i PR, ikke deployet.** Krever kundetilgang | 2 |
 | reply_case, reply_customer | reply_case lagrer internt notat/svarutkast. reply_customer finnes ikke | reply_case: **implementert i PR.** reply_customer: **Blokkert** til Khabat godkjenner kundemail | 2 |
 | list/preview/send/schedule/cancel_notification, mark_notification_read, list_notification_recipients | notification_list/send (med send_at)/cancel/mark_read, list_notification_recipients. Forhåndsvisning er innebygd i send | **Implementert i PR (kun interne varsler i panel/innboks).** Push/e-post: **Blokkert** til SETAEI har godkjent oppsett | 2 |
-| seo_overview, seo_search_terms | samme (lesing) | Delvis | 3 |
+| seo_overview, seo_search_terms | samme (lesing fra Search Console-snapshot) | **Implementert i PR, ikke deployet** | 3 |
 | seo_meta, seo_redirect | **forblir request_change** (SETAEI-godkjenning) | Bevisst ikke direkte | – |
-| home_campaign | forside/kampanje med preview, ikke utsendelse | Mangler | 3 |
-| Offentlig resepsjonist (widget) | publisert-data-oppslag, ingen kundedata | Mangler | 3 |
+| home_campaign | home_campaign: forsidetekster med forhåndsvisning (kampanjebannere og sporing forblir hos SETAEI; ingen utsendelse) | **Implementert i PR, ikke deployet** | 3 |
+| Offentlig resepsjonist (widget) | `POST /api/somi/receptionist` + `Receptionist.tsx`. Regelbasert (ingen KI-modell), svarer bare fra publisert innhold | **Implementert i PR, ikke deployet** | 3 |
 | product_variants, stock_*, order_manage, shipping_manage, payment_audit, quote_manage | Ikke relevant for klinikk (booking er eksternt) | Ikke relevant | – |
 
 ## Faser
@@ -76,3 +76,15 @@ Implementert i `src/lib/somi/inbox.ts`: team_inbox, my_activity, list_notificati
 - Medarbeidere ser bare egne varsler og egen aktivitet. Notatinnhold vises ikke i my_activity.
 - Testet med minnebasert Payload-erstatning (13 nye tester). Ikke testet mot MongoDB eller fra ChatGPT/Claude, og ikke deployet.
 - Adminpanelet viser ikke automatisk nye samlinger i modul-oversikten (modules.ts er ikke endret).
+
+## Status fase 3
+Implementert: `receptionist.ts`, `app/api/somi/receptionist/route.ts`, `components/Receptionist.tsx` (montert i frontend-layout), `site.ts` (seo_search_terms, home_campaign).
+- Resepsjonisten er **regelbasert**, ikke en språkmodell: den svarer på pris, varighet, forberedelser, etterbehandling, forløp, hvem som passer, sidens FAQ, booking og kontakt, utelukkende fra publisert innhold (kode + CMS, prisliste, footer). Utkast/arkiverte behandlinger gir ingen kontekst. Ingen kundedata, ingen innlogging, ingenting lagres eller logges.
+- Individuelle/medisinske spørsmål besvares ikke; kunden henvises til gratis konsultasjon og kontaktinfo. Kontaktinfo kommer fra footer-innstillingene og oppgis bare hvis den finnes.
+- Booking: lenke til bookingsystemet (`somi.bestille.no`). Ingen påstand om integrasjon eller ledige tider.
+- Widget: nederst til høyre, åpner aldri av seg selv; kort boble (ca. 5 s) på behandlingssider, én gang per behandling per økt; sender sidetype, slug og canonical URL, oppdateres ved navigasjon; Esc lukker; fokus flyttes; ≥44 px trykkflater; 16 px inputfont; reduced motion respektert i CSS; bredde tilpasset smale skjermer.
+- Sikkerhet: opprinnelseskontroll, 20 spørsmål/min og 100/time per IP (i minnet, nullstilles ved restart), maks 500 tegn, slug og canonical valideres.
+- Mulig senere: språkmodell for friere spørsmål (krever Anthropic-kreditt og egen vurdering).
+
+### Ikke verifisert (fase 3)
+Widgeten er ikke kjørt i nettleser (Z Fold, tastatur, skjermleser, reduced motion må testes manuelt eller med Playwright). Svarene er testet mot syntetiske data, ikke mot produksjonsinnhold. Rate limit bak nginx forutsetter at `x-real-ip` settes av proxyen.
