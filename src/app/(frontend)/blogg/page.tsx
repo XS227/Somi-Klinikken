@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import Image from 'next/image'
+import { fallbackPostImage } from '@/lib/content/postImage'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { PRIORITY_TREATMENTS, TREATMENT_LINKS } from '@/lib/internalLinks'
 
@@ -29,7 +30,7 @@ function formatDate(dateStr: string | null | undefined) {
 }
 
 export default async function BloggPage() {
-  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; reelId?: string | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
+  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; reelId?: string | null; category?: string | null; relatedTreatments?: string[] | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
 
   try {
     const payload = await getPayload({ config })
@@ -93,11 +94,14 @@ export default async function BloggPage() {
                       />
                     </div>
                   ) : (
-                    <div style={{
-                      height: 140, background: 'linear-gradient(135deg,#ede5dd,#ddb3b3)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      <span style={{ fontFamily: 'Georgia,serif', fontSize: 32, color: '#fff', opacity: 0.7 }}>S</span>
+                    <div style={{ height: 200, overflow: 'hidden' }}>
+                      <Image
+                        src={fallbackPostImage(post)}
+                        alt=""
+                        width={600}
+                        height={400}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
                     </div>
                   )}
                   <div style={{ padding: '18px 20px', display: 'grid', gap: 8 }}>
