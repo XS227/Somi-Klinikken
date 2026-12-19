@@ -150,9 +150,10 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid; grid-template-columns: auto 1fr auto;
   align-items: center; gap: 22px; min-height: 72px;
 }
+/* Logoen har bleke bokstaver og ligger på en charcoal-flis med avrundede hjørner (ikke sirkel). */
 .site-header .brand {
-  display: grid; place-items: center; justify-self: start;
-  width: 58px; height: 58px; border-radius: 50%; background: #96918c;
+  display: inline-flex; align-items: center; justify-content: center; justify-self: start; width: fit-content;
+  background: #383838; border-radius: 12px; padding: 6px 8px;
 }
 .brand:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
 .brand__logo { height: 45px; width: auto; display: block; }
