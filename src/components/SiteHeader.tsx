@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import { TreatmentNavItem } from '@/components/TreatmentNavItem'
 
 export type NavLink = { label: string; url: string; id?: string }
 
@@ -9,30 +10,6 @@ export type HeaderData = {
   bookingLabel?: string | null
   bookingUrl?: string | null
 }
-
-/** Kategorier i nedtrekksmenyen under «Behandlinger». */
-export const TREATMENT_MENU: { title: string; items: { label: string; href: string }[] }[] = [
-  { title: 'Hudpleie', items: [
-    { label: 'Medisinsk hudpleie', href: '/behandlinger/medisinsk-hudpleie' },
-    { label: 'Ansiktsbehandling med Dermalogica', href: '/behandlinger/klassisk-hudpleie' },
-    { label: 'BioRePeel CL3', href: '/behandlinger/biorepeel-cl3' },
-    { label: 'PRX-T33', href: '/behandlinger/prx-t33' },
-  ] },
-  { title: 'Bryn, vipper og PMU', items: [
-    { label: 'Permanent makeup', href: '/behandlinger/permanent-makeup' },
-    { label: 'Vippeløft og brynstyling', href: '/behandlinger/vippeloft-sandnes' },
-    { label: 'Fjerning av permanent makeup', href: '/behandlinger/fjerning-permanent-makeup' },
-  ] },
-  { title: 'Laser', items: [
-    { label: 'Laser hårfjerning', href: '/behandlinger/laser-harfjerning' },
-    { label: 'Laser tatoveringsfjerning', href: '/behandlinger/laser-tattoo-removal' },
-  ] },
-  { title: 'Injeksjoner og hår', items: [
-    { label: 'Rynkebehandling og filler', href: '/behandlinger/injeksjonsbehandlinger' },
-    { label: 'Voksing og elektrolyse', href: '/behandlinger/harfjerning-voks-elektrolyse' },
-    { label: 'Gratis konsultasjon', href: '/behandlinger/gratis-konsultasjon' },
-  ] },
-]
 
 const DEFAULT_NAV: NavLink[] = [
   { label: 'Om',           url: '/om'           },
@@ -73,25 +50,7 @@ export function SiteHeader({ data, phone, instagram }: { data?: HeaderData; phon
           <nav className="nav" aria-label="Hovedmeny">
             {links.map((link) =>
               link.url === '/behandlinger' ? (
-                <div key={link.url} className="nav__item">
-                  <a href={link.url} aria-haspopup="true">
-                    {link.label}
-                    <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" style={{ marginLeft: 6 }}><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
-                  </a>
-                  <div className="nav__panel" role="group" aria-label="Behandlinger">
-                    <div className="nav__panel-grid">
-                      {TREATMENT_MENU.map((g) => (
-                        <div key={g.title}>
-                          <div className="nav__panel-title">{g.title}</div>
-                          <ul>
-                            {g.items.map((it) => <li key={it.href}><a href={it.href}>{it.label}</a></li>)}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                    <a className="nav__panel-all" href="/behandlinger">Se alle behandlinger →</a>
-                  </div>
-                </div>
+                <TreatmentNavItem key={link.url} href={link.url} label={link.label} />
               ) : (
                 <a key={link.url} href={link.url}>{link.label}</a>
               ),
@@ -147,16 +106,6 @@ export function SiteHeader({ data, phone, instagram }: { data?: HeaderData; phon
                       <path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.3" />
                     </svg>
                   </a>
-                  {link.url === '/behandlinger' && (
-                    <div className="somi-menu__sub">
-                      {TREATMENT_MENU.map((g) => (
-                        <div key={g.title}>
-                          <span>{g.title}</span>
-                          {g.items.map((it) => <a key={it.href} href={it.href}>{it.label}</a>)}
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </React.Fragment>
               ))}
             </nav>

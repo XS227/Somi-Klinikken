@@ -172,7 +172,7 @@ export default async function BehandlingPage({ params }: Props) {
               <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
               <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
-              <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />
+              <TreatmentVideos videos={d.videos.slice(0, 1)} />
             </div>
           ) : (
             <>
@@ -185,7 +185,7 @@ export default async function BehandlingPage({ params }: Props) {
               <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
               )}
-              {d.videos && <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />}
+              {d.videos && <TreatmentVideos videos={d.videos.slice(0, 1)} />}
             </>
           )}
 
@@ -292,6 +292,8 @@ export default async function BehandlingPage({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          {d.videos && d.videos.length > 1 && <TreatmentVideos videos={d.videos.slice(1)} />}
 
           {/* Før / Under / Etter */}
           <section style={{ marginBottom: 48 }}>
