@@ -249,6 +249,12 @@ export const behandlingerData: Record<string, BehandlingData> = {
     },
     videos: [
       {
+        src: '/v/behandling/soprano-ice-3-bolgelengder.mp4',
+        poster: '/img/video/soprano-ice-3-bolgelengder.webp',
+        heading: 'Soprano ICE og tre bølgelengder',
+        caption: 'Slik fungerer laser hårfjerning med Soprano ICE. Vi velger innstillinger etter hud- og hårtype på konsultasjonen.',
+      },
+      {
         src: '/v/behandling/laser-harfjerning.mp4',
         poster: '/img/video/laser-harfjerning.webp',
         heading: 'Laser hårfjerning',
