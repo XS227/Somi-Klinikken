@@ -47,6 +47,10 @@ export default function BookingPage() {
           <p style={{ fontSize: 'clamp(16px,2vw,18px)', color: 'rgba(56,56,56,0.72)', maxWidth: '52ch', lineHeight: 1.7 }}>
             Velg behandling og tidspunkt som passer deg. Booking er enkel og trygg – direkte i kalenderen vår.
           </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 18 }}>
+            <a href="/min-side"><u>Min side med Vipps</u></a>
+            <a href="/circle"><u>Om SOMI Circle</u></a>
+          </div>
           <div style={{ marginTop: 20, display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 14, color: 'rgba(56,56,56,0.65)' }}>
             <span>📍 Langgata 31, 4306 Sandnes</span>
             <span>📞 +47 929 39 171</span>

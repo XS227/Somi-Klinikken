@@ -8,7 +8,8 @@ const WELL_KNOWN_PROD =
 const WELL_KNOWN_TEST =
   'https://apitest.vipps.no/access-management-1.0/access/.well-known/openid-configuration'
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const customer = new URL(request.url).searchParams.get('for') === 'customer'
   const env = process.env.VIPPS_ENV === 'prod' ? 'prod' : 'test'
   const wellKnownUrl = env === 'prod' ? WELL_KNOWN_PROD : WELL_KNOWN_TEST
 
@@ -36,13 +37,13 @@ export async function GET(): Promise<NextResponse> {
   const challenge = crypto.createHash('sha256').update(verifier).digest('base64url')
 
   // CSRF state
-  const csrf = crypto.randomBytes(16).toString('hex')
+  const csrf = (customer ? 'customer.' : '') + crypto.randomBytes(24).toString('hex')
   const state = Buffer.from(JSON.stringify({ csrf, t: Date.now() })).toString('base64url')
 
   const params = new URLSearchParams({
     client_id: process.env.VIPPS_CLIENT_ID!,
     response_type: 'code',
-    scope: 'openid profile phoneNumber',
+    scope: customer ? 'openid phoneNumber' : 'openid profile phoneNumber',
     redirect_uri: process.env.VIPPS_REDIRECT_URI!,
     state,
     code_challenge: challenge,
@@ -53,6 +54,7 @@ export async function GET(): Promise<NextResponse> {
 
   const response = NextResponse.redirect(authUrl)
   const cookieOpts = { httpOnly: true, secure: true, sameSite: 'lax' as const, path: '/', maxAge: 1800 }
+  response.headers.set('Cache-Control', 'no-store')
   response.cookies.set('vipps_pkce', verifier, cookieOpts)
   response.cookies.set('vipps_csrf', csrf, cookieOpts)
   return response

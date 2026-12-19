@@ -1,0 +1,94 @@
+.page {
+  width: min(100%, 680px);
+  margin: auto;
+  padding: clamp(32px, 6vw, 84px) clamp(20px, 4vw, 48px);
+  color: #383838;
+}
+.page h1,
+.page h2 {
+  font:
+    400 clamp(38px, 5vw, 64px)/1.12 Georgia,
+    serif;
+  margin: 18px 0;
+}
+.page h2 {
+  font-size: 29px;
+  margin-top: 36px;
+}
+.page p {
+  margin: 12px 0 22px;
+  font-size: 17px;
+}
+.page a:not(:global(.btn)),
+.logout {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+.logout {
+  border: none;
+  background: none;
+  padding: 10px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.split {
+  display: grid;
+  background: #faf8f6;
+}
+.photo {
+  position: relative;
+  min-height: 32vh;
+}
+.card {
+  background: #f6f3ef;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 20px;
+}
+.card p {
+  font-size: 15px;
+}
+.card label {
+  display: block;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.card input {
+  accent-color: #383838;
+  vertical-align: middle;
+}
+.card input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0 7px 0 0;
+}
+.card input[type='email'] {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  padding: 11px;
+  border: 1px solid #827974;
+  border-radius: 8px;
+}
+.card fieldset {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid #c9c3bd;
+  padding: 14px 0;
+  margin: 0;
+}
+.card legend {
+  font-weight: 600;
+  padding: 0 8px 0 0;
+}
+@media (min-width: 800px) {
+  .split {
+    grid-template-columns: 44% 1fr;
+    min-height: 78vh;
+  }
+}
