@@ -66,16 +66,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .btn:hover { transform: translateY(-1px); border-color: rgba(56, 56, 56, 0.18); }
 .btn:active { transform: translateY(0); }
-.btn--primary { background: rgba(92, 92, 92, 0.95); border-color: rgba(56, 56, 56, 0.25); color: #fff; }
+.btn--primary { background: #383838; border-color: #383838; color: #fff; }
 .btn--primary:hover { border-color: rgba(56, 56, 56, 0.36); }
 .btn--outline { background: transparent; border-color: rgba(56, 56, 56, 0.4); box-shadow: none; }
 .btn--outline:hover { border-color: rgba(56, 56, 56, 0.7); }
 /* Rosa aksent-knapp (brand book) */
-.btn--accent { background: #DDB3B3; border-color: rgba(221,179,179,0.45); color: #383838; font-weight: 600; box-shadow: 0 8px 22px rgba(221,179,179,0.30); }
-.btn--accent:hover { background: #c9a0a0; border-color: rgba(221,179,179,0.65); }
+/* Primærknapp: charcoal (nøytral og kjønnsnøytral). Dusty rose brukes som aksent (fokus, detaljer), ikke som knappeflate. */
+.btn--accent { background: #383838; border-color: #383838; color: #fff; font-weight: 600; box-shadow: 0 8px 22px rgba(56,56,56,0.22); }
+.btn--accent:hover { background: #4a4a4a; border-color: #4a4a4a; }
+.btn--accent:focus-visible, .btn--primary:focus-visible, .btn--booking:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
 /* Booking-knapp i header */
-.btn--booking { background: #DDB3B3; border-color: rgba(221,179,179,0.4); color: #ffffff; font-weight: 600; box-shadow: 0 6px 18px rgba(221,179,179,0.25); border-radius: 24px; padding: 10px 20px; }
-.btn--booking:hover { background: #c9a0a0; border-color: rgba(221,179,179,0.6); transform: translateY(-1px); }
+.btn--booking { background: #383838; border-color: #383838; color: #fff; font-weight: 600; box-shadow: 0 6px 18px rgba(56,56,56,0.22); border-radius: 24px; padding: 10px 20px; }
+.btn--booking:hover { background: #4a4a4a; border-color: #4a4a4a; transform: translateY(-1px); }
 /* Ghost (hvit/transparent, brukes på mørk bakgrunn) */
 .btn--ghost { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.55); color: #fff; backdrop-filter: blur(4px); }
 .btn--ghost:hover { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.75); }
@@ -614,3 +616,7 @@ html, body { overflow-x: clip; }
   .cat-grid { opacity: 1; transform: none; transition: none; }
   .cat-media, .cat-name, .cat-btn, .cat-overlay { transition: none; }
 }
+
+/* Primærknapp på mørk bakgrunn (hero): hvit flate, charcoal tekst */
+.hero-video-content .btn--accent { background: #fff; border-color: #fff; color: #383838; box-shadow: 0 8px 22px rgba(0,0,0,0.25); }
+.hero-video-content .btn--accent:hover { background: #f3ece6; border-color: #f3ece6; }

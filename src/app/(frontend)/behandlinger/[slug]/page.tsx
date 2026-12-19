@@ -137,7 +137,7 @@ export default async function BehandlingPage({ params }: Props) {
             <div className="cta-row" style={{ marginTop: 28 }}>
               <a href="/booking" style={{
                 display: 'inline-flex', alignItems: 'center', padding: '12px 22px',
-                borderRadius: 999, background: '#6B7B8D', color: '#fff',
+                borderRadius: 999, background: '#383838', color: '#fff',
                 border: 'none', fontWeight: 600, textDecoration: 'none', fontSize: 15,
               }}>
                 Book gratis konsultasjon
@@ -155,7 +155,7 @@ export default async function BehandlingPage({ params }: Props) {
               <h2 id="laser-konsultasjon" className="h2" style={{ marginTop: 8, marginBottom: 14 }}>Gratis konsultasjon og testskudd</h2>
               <p style={{ fontSize: 17, lineHeight: 1.75 }}>Vi vurderer huden og pigmentet sammen med deg. Hvis du ønsker, kan du få et gratis testskudd under konsultasjonen, etter behandlerens vurdering.</p>
               <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
-              <Link href="/booking" className="btn" style={{ marginTop: 18, background: '#DDB3B3', color: '#383838', borderRadius: 999 }}>Book gratis konsultasjon</Link>
+              <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
           )}
 
@@ -255,7 +255,7 @@ export default async function BehandlingPage({ params }: Props) {
                 <li key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
                   <span style={{
                     flexShrink: 0, width: 32, height: 32, borderRadius: '50%',
-                    background: '#6B7B8D', color: '#fff', display: 'flex',
+                    background: '#383838', color: '#fff', display: 'flex',
                     alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700,
                   }}>{i + 1}</span>
                   <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, paddingTop: 4 }}>{step}</p>
@@ -400,7 +400,7 @@ export default async function BehandlingPage({ params }: Props) {
             <div className="cta-row" style={{ marginTop: 6 }}>
               <a href="/booking" style={{
                 display: 'inline-flex', alignItems: 'center', padding: '12px 22px',
-                borderRadius: 999, background: '#6B7B8D', color: '#fff',
+                borderRadius: 999, background: '#383838', color: '#fff',
                 border: 'none', fontWeight: 600, textDecoration: 'none', fontSize: 15,
               }}>
                 Book time nå
