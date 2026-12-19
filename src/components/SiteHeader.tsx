@@ -22,7 +22,7 @@ const DEFAULT_NAV: NavLink[] = [
 ]
 
 export function SiteHeader({ data }: { data?: HeaderData }) {
-  const logoUrl      = data?.logo?.url ?? '/img/brand/somi-klinikken-logo-horizontal.png'
+  const logoUrl      = data?.logo?.url ?? '/img/brand/somi-logo-mark.png'
   const logoAlt      = data?.logo?.alt ?? 'SOMI Klinikken'
   const links        = data?.navLinks?.length ? data.navLinks : DEFAULT_NAV
   const bookingLabel = data?.bookingLabel ?? 'Book time'
@@ -38,11 +38,10 @@ export function SiteHeader({ data }: { data?: HeaderData }) {
             <Image
               src={logoUrl}
               alt={logoAlt}
-              width={160}
-              height={46}
+              width={309}
+              height={320}
               className="brand__logo"
               priority
-              style={{ height: 46, width: 'auto' }}
             />
           </a>
 
