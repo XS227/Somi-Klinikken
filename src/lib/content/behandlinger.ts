@@ -247,6 +247,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
       heading: 'Se hvordan behandlingen foregår',
       caption: 'Et lite glimt av hvordan du blir tatt imot og hvordan en laserbehandling foregår hos SOMI Klinikken.',
     },
+    videos: [
+      {
+        src: '/v/behandling/laser-harfjerning.mp4',
+        poster: '/img/video/laser-harfjerning.webp',
+        heading: 'Laser hårfjerning',
+        caption: 'Et kort klipp fra en laser hårfjerning-behandling hos SOMI.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Arianna vurderer hudtype og hårtype og lager en behandlingsplan.',
       'Huden forberedes og laser kalibreres etter din hudtype.',
@@ -287,6 +295,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
       heading: 'Resultat etter kun 2 behandlinger',
       caption: 'Bildet viser resultatet etter kun to laserbehandlinger, hvor tatoveringen allerede har blitt betydelig svakere. Hos SOMI er hudens helse alltid førsteprioritet. Vi legger vekt på en trygg, skånsom og individuelt tilpasset behandling, og gir deg realistisk informasjon om hva du kan forvente gjennom hele prosessen.',
     },
+    videos: [
+      {
+        src: '/v/behandling/laser-tattoo-removal.mp4',
+        poster: '/img/video/laser-tattoo-removal.webp',
+        heading: 'Laser tatoveringsfjerning',
+        caption: 'Slik kan en laserbehandling for tatoveringsfjerning se ut. Antall behandlinger og resultat varierer, og vi går gjennom det på konsultasjonen.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Vi vurderer tatoveringen, huden og forventet behandlingsforløp. Du kan få et gratis testskudd hvis du ønsker og behandleren vurderer det som egnet.',
       'Huden forberedes og behandlingsparametere settes.',
@@ -417,6 +433,13 @@ export const behandlingerData: Record<string, BehandlingData> = {
     hvaSer: 'Medisinsk hudpleie bruker aktive ingredienser og avanserte teknikker med dokumentert effekt på hudens struktur, pigmentering og aldring. Vi tilbyr PRX-T33, microneedling, kjemisk peel og mer.',
     hvemPasser: 'Medisinsk hudpleie passer for deg med rosacea, hyperpigmentering, akne, arr eller tegn på aldring. Emma vurderer din hud og anbefaler riktig behandling.',
     videos: [
+      {
+        src: '/v/behandling/dyprens.mp4',
+        poster: '/img/video/dyprens.webp',
+        heading: 'Dyprens hos SOMI',
+        caption: 'Et glimt fra en dyprens-behandling. Vi vurderer huden din på en gratis konsultasjon før vi anbefaler behandling.',
+      },
+
       {
         src: '/v/behandling/microneedling-season-is-up.mp4',
         poster: '/img/video/microneedling-season-is-up.webp',

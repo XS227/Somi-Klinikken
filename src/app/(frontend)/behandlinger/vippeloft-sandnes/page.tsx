@@ -17,8 +17,10 @@ const choices = [
 ]
 
 const videos: TreatmentVideo[] = [
+  { src: '/v/behandling/vippeloft.mp4', poster: '/img/video/vippeloft.webp', heading: 'Vippeløft', caption: 'Slik kan et vippeløft se ut hos SOMI. Resultatet avhenger av dine egne vipper.' },
   { src: '/v/behandling/vippeloft-og-brynstyling.mp4', poster: '/img/video/vippeloft-og-brynstyling.webp', heading: 'Vippeløft og brynstyling', caption: 'Vippeløft kombinert med brynstyling. Se kombinasjonene og prisene under.' },
   { src: '/v/behandling/lashlift-farge-lashfiller.mp4', poster: '/img/video/lashlift-farge-lashfiller.webp', heading: 'Vippeløft med farge og lashfiller', caption: 'Slik kan vippeløft med farge og lashfiller se ut. Resultatet avhenger av dine egne vipper.' },
+  { src: '/v/behandling/brynstyling.mp4', poster: '/img/video/brynstyling.webp', heading: 'Brynstyling', caption: 'Brynstyling er en egen behandling for form og farge, og er noe annet enn permanent makeup. Du kan kombinere den med vippeløft.' },
 ]
 
 export default function VippeloftSandnes() {
