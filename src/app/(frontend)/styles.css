@@ -151,6 +151,7 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid; grid-template-columns: auto 1fr auto;
   align-items: center; gap: 22px; min-height: 72px;
 }
+/* Logo på samme lysegrå bakgrunn som toppmenyen (#210). */
 .site-header .brand {
   display: grid; place-items: center; justify-self: start;
   width: 58px; height: 58px; background: transparent;
