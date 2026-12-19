@@ -50,7 +50,7 @@ async function refresh(){
  try{
   const result=await available({service:service().id,staff:staff().id,month})
   if(serial!==request)return
-  slots=result.filter(s=>s.date>now)
+  slots=result.filter(s=>s.date>now&&!booked.has(s.id))
  }catch{
   if(serial===request)el('date').textContent='Kunne ikke hente tider. Prøv igjen.'
   return
@@ -76,30 +76,103 @@ el('prev').onclick=()=>{offset--;refresh()}
 el('next').onclick=()=>{offset++;refresh()}
 treatment.onchange=change
 person.onchange=refresh
-go.onclick=()=>{
- if(!slot)return
- done=false
- el('heading').textContent='Se over timen'
- el('details').textContent=[service().name+' med '+staff().name,short(day)+' kl. '+slot.time+' · '+service().minutes+' min','Langgata 31, Sandnes'].join('\n')
- el('notice').textContent='Du prøver en demo. Ingen opplysninger sendes til klinikken.'
- el('confirm').textContent='Fullfør demo'
- el('back').hidden=false
- dialog.showModal()
+// In-memory sample account only. No device storage, analytics or Vipps requests.
+let signed=false, signingForSlot=false, history=false
+let consent={club:false,email:false,sms:false}
+const booked=new Map()
+const past=[
+ {name:'Klassisk hudpleie',person:'Emma',image:'emma.webp',when:'12. oktober 2026 · 60 min'},
+ {name:'Konsultasjon',person:'Arianna',image:'arianna.webp',when:'8. september 2026 · 30 min'}
+]
+function options(root){
+ root.innerHTML='<label class="choice"><input type="checkbox" name="club">Jeg vil være medlem av SOMI Circle.</label><div class="channels"><p>Jeg vil motta nyheter og markedsføring fra SOMI Klinikken via</p><label class="choice"><input type="checkbox" name="email">E-post</label><label class="choice"><input type="checkbox" name="sms">SMS</label><p>Alle tre valg er frivillige. Du kan trekke dem tilbake på Min side. Timehistorikken brukes ikke til markedsføring.</p></div>'
+ for(const input of root.querySelectorAll('input'))input.checked=consent[input.name]
 }
+function save(root){
+ for(const input of root.querySelectorAll('input'))consent[input.name]=input.checked
+ el('badge').textContent=consent.club?'Medlem av SOMI Circle':'Uten medlemskap'
+}
+function showList(previous){
+ history=previous
+ el('history').setAttribute('aria-pressed',String(previous))
+ el('upcoming').setAttribute('aria-pressed',String(!previous))
+ const list=el('visits')
+ list.replaceChildren()
+ const items=previous?past:[...booked.values()].sort((a,b)=>a.start.localeCompare(b.start))
+ if(!items.length)list.textContent='Du har ingen kommende demotimer.'
+ for(const item of items){
+  const row=document.createElement('article')
+  row.className='appointment'
+  row.innerHTML='<img alt=""><div><strong></strong><p></p><p></p></div>'
+  row.querySelector('img').src=item.image
+  row.querySelector('strong').textContent=item.name
+  row.querySelector('p').textContent=item.when
+  row.querySelector('p:last-child').textContent=item.person+' · '+(previous?'Gjennomført':'Demotime')
+  list.append(row)
+ }
+}
+function account(){
+ dialog.close();el('account').hidden=false;el('book').hidden=true
+ el('mine').textContent='Bestill time'
+ options(el('settings'));el('saved').textContent=''
+ el('badge').textContent=consent.club?'Medlem av SOMI Circle':'Uten medlemskap'
+ showList(false);el('accountTitle').focus();window.scrollTo(0,0)
+}
+function calendar(){
+ el('mine').textContent='Min side';el('account').hidden=true;el('book').hidden=false
+ window.scrollTo(0,0)
+}
+function openStep(login){
+ done=false
+ el('login').hidden=!login;el('review').hidden=login
+ el('guest').hidden=!signingForSlot
+ el('heading').textContent=login?'Logg inn eller fortsett':'Se over timen'
+ if(!signingForSlot)el('heading').textContent='Min side'
+ el('details').hidden=!signingForSlot
+ if(signingForSlot)el('details').textContent=[service().name+' med '+staff().name,short(day)+' '+day.slice(0,4)+' kl. '+slot.time+' · '+service().minutes+' min','Langgata 31, Sandnes'].join('\n')
+ if(!login){
+  el('identity').textContent=signed?'Nora Eksempel · nora@example.com · +47 4•• •• 123':'Du fortsetter som gjest.'
+  el('optin').hidden=!signed
+  if(signed)options(el('optin'))
+  el('notice').textContent='Ingen time registreres hos klinikken.'
+  el('confirm').textContent='Fullfør demo';el('back').hidden=false
+ }
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0;el('heading').focus()
+}
+go.onclick=()=>{if(slot){signingForSlot=true;openStep(!signed)}}
+el('mine').onclick=()=>{
+ if(!el('account').hidden)return calendar()
+ if(signed)return account()
+ signingForSlot=false;openStep(true)
+}
+el('vipps').onclick=()=>{signed=true;if(signingForSlot)openStep(false);else account()}
+el('guest').onclick=()=>openStep(false)
 el('close').onclick=el('back').onclick=()=>dialog.close()
+el('save').onclick=()=>{save(el('settings'));el('saved').textContent='Valgene er lagret for denne demoøkten. Ingen meldinger sendes.'}
+el('settings').onchange=()=>{el('saved').textContent='Du har ulagrede endringer.'}
+el('upcoming').onclick=()=>showList(false)
+el('history').onclick=()=>showList(true)
+el('another').onclick=()=>{calendar();refresh()}
+el('logout').onclick=()=>{signed=false;booked.clear();consent={club:false,email:false,sms:false};el('visits').replaceChildren();el('settings').replaceChildren();el('optin').replaceChildren();el('identity').textContent='';calendar();offset=0;treatment.selectedIndex=0;change()}
 el('confirm').onclick=async()=>{
- if(done){dialog.close();offset=0;treatment.selectedIndex=0;change();treatment.focus();return}
+ if(done){if(signed)return account();dialog.close();return}
  el('confirm').disabled=true
  try{
   const receipt=await finish(slot.id)
   if(receipt.demo!==true)throw Error()
+  if(signed){
+   save(el('optin'))
+   booked.set(slot.id,{name:service().name,person:staff().name,image:staff().image,start:day+slot.time,when:short(day)+' '+day.slice(0,4)+' kl. '+slot.time})
+  }
   done=true
   el('heading').textContent='Demoen er fullført'
-  el('notice').textContent='Ingen time er bestilt. Bruk «Bestill hos SOMI» for å se reelle ledige tider.'
-  el('confirm').textContent='Start på nytt'
-  el('back').hidden=true
+  el('notice').textContent='Ingen reell time er bestilt. Bruk «Bestill hos SOMI» for å se ledige tider.'
+  el('confirm').textContent=signed?'Se Min side':'Tilbake til kalenderen'
+  el('optin').hidden=true;el('back').hidden=true;dialog.scrollTop=0
  }catch{el('notice').textContent='Kunne ikke fullføre demoen. Prøv igjen.'}
  finally{el('confirm').disabled=false}
 }
+dialog.onclose=()=>{if(done)refresh()}
 try{services=await catalog();choices(treatment,services);change()}
 catch{el('summary').textContent='Kunne ikke hente behandlinger.'}

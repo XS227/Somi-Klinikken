@@ -4,9 +4,9 @@
 <body>
 <header><div class="wrap"><a href="https://somiklinikken.no/" aria-label="SOMI Klinikken"><img src="/img/brand/somi-klinikken-logo-horizontal.png" alt="SOMI"></a>
 <nav><a href="https://somiklinikken.no/behandlinger">Behandlinger</a><a href="https://somiklinikken.no/team">Team</a><a href="https://somiklinikken.no/priser">Priser</a><a href="https://somiklinikken.no/kontakt">Kontakt</a></nav>
-<a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div></header>
+<button id="mine">Min side</button><a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div></header>
 <main class="wrap">
-<div class="intro"><small>SOMI Klinikken · Sandnes</small><h1>Bestill time</h1><p>Dette er en demo med eksempeltider. Ingen time blir bestilt.</p></div>
+<div id="book"><div class="intro"><small>SOMI Klinikken · Sandnes</small><h1>Bestill time</h1><p>Dette er en demo med eksempeltider. Ingen time blir bestilt.</p></div>
 <div class="layout">
 <section class="visit"><h2>Ditt besøk</h2>
 <label for="treatment">Behandling</label><select id="treatment"></select>
@@ -22,6 +22,19 @@
 </div>
 <div class="bottom"><div id="summary" aria-live="polite">Velg et klokkeslett</div><button class="primary" id="continue" disabled>Gå videre <span>→</span></button></div>
 </section></div>
+</div>
+<section id="account" hidden>
+ <div class="accountTop"><div><small>SOMI Circle · Demo</small><h1 tabindex="-1" id="accountTitle">Min side</h1></div><button id="logout">Logg ut</button></div>
+ <div class="profile"><div><h2>Nora Eksempel</h2><p>nora@example.com · +47 4•• •• 123</p></div><span id="badge"></span></div>
+ <p class="hint">Fiktiv profil og eksempeltimer. Alt nullstilles når siden lastes på nytt.</p>
+ <div class="columns"><div><h2>Mine timer</h2><div class="tabs"><button id="upcoming" aria-pressed="true">Kommende</button><button id="history" aria-pressed="false">Historikk</button></div><div id="visits" aria-live="polite"></div><button class="primary" id="another">Velg ny time →</button></div>
+ <div class="preferences"><small>Kundeklubben</small><h2>SOMI Circle</h2><p>Velg om du vil bli medlem og hvordan du vil høre fra oss. Du kan endre valgene når som helst.</p>
+ <div id="settings"></div><button id="save" class="primary">Lagre valg</button><p role="status" id="saved"></p></div></div>
+</section>
 <footer><span>Har du spørsmål? <a href="tel:+4792939171">92 93 91 71</a></span><span>Timebestilling fra SiPress</span></footer></main>
-<dialog aria-labelledby="heading"><button id="close" aria-label="Lukk">×</button><small>SOMI · Demo</small><h2 id="heading">Se over timen</h2><div id="details"></div><p id="notice">Du prøver en demo. Ingen opplysninger sendes til klinikken.</p><button id="confirm" class="primary">Fullfør demo</button><button id="back">Endre valget</button></dialog>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Lukk">×</button>
+<small>SOMI Circle · Demo</small><h2 id="heading" tabindex="-1">Logg inn</h2><div id="details"></div>
+<div id="login"><p>Prøv Min side med en fiktiv Vipps-profil. Du får oversikt over timene dine og kan velge om du vil bli med i SOMI Circle.</p>
+<button id="vipps">Prøv Vipps-innlogging</button><p class="hint">Demoen åpner ikke Vipps og henter ingen personopplysninger.</p><button id="guest">Fortsett som gjest</button></div>
+<div id="review" hidden><p id="identity"></p><div id="optin"></div><p id="notice"></p><button id="confirm" class="primary">Fullfør demo</button><button id="back">Endre valget</button></div></dialog>
 <script type="module" src="booking.js"></script></body></html>

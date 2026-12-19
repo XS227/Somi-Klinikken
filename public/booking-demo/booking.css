@@ -23,3 +23,23 @@ footer{margin:24px 0 40px;gap:12px;flex-wrap:wrap}dialog{border:0;border-radius:
 @media(max-width:840px){.layout{display:block}.visit{margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}.visit h2{grid-column:1/-1}.visit label{grid-row:2;margin:10px 0 0}.person{border:0;padding:0;margin:0}.info{margin:6px 0}.intro{padding:25px}nav{display:none}}
 @media(max-width:610px){header .wrap{height:68px}header img{height:48px}.live{font-size:13px;padding:7px 13px}.intro{margin:4px 0 14px;padding:20px;background-size:100%,63% auto;background-image:linear-gradient(90deg,#f6f0eb 34%,#f6f0ebed 56%,transparent 95%),url(/img/klinikk/somi-klinikken-interior-sandnes.webp)}.intro p{max-width:72%;font-size:14px}small,label{font-size:11px}.visit{display:block}h2{font-size:25px}.visit label{margin:16px 0 6px}.person{margin-bottom:12px}.info{font-size:14px}section{padding:18px}.schedule{display:block}.right{border:0;border-top:1px solid #eee8e5;margin-top:14px;padding:12px 0 0}#times{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}.bottom{flex-direction:column;align-items:stretch;text-align:center}#summary{min-height:23px}dialog{padding:24px}.month strong,h3{font-size:18px}.week{margin-top:7px}footer{font-size:13px}}
 [hidden]{display:none!important}label{font-size:14px}small{font-size:12px}#date{text-transform:none}#date::first-letter{text-transform:uppercase}
+#mine,#logout,#guest,#back{text-decoration:underline;text-underline-offset:5px;min-height:44px;border-radius:18px;padding:0 9px}
+#mine{margin-left:auto;margin-right:18px}nav{margin-left:9%}
+dialog{max-height:92dvh;width:min(490px,94%);overscroll-behavior:contain}
+#vipps{border-radius:32px;color:white;background:#ad3915;font-weight:bold}
+#vipps:hover{background:#903014}
+.hint,#notice,#identity,#saved{font-size:14px;color:#645751}
+#heading:focus,#accountTitle:focus{outline:0}
+.choice{display:flex;gap:11px;align-items:flex-start;font-size:15px;text-transform:none;letter-spacing:0;font-weight:400;margin:0;padding:12px 0;cursor:pointer}
+.choice input{accent-color:#70484b;flex:none;width:19px;height:19px;margin:2px 0}
+.channels{border-top:1px solid #d9ccc6}.channels p{font-size:14px;margin:12px 0 2px}.channels .choice{padding:8px 0}
+.accountTop,.profile,.appointment{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#account{padding:3% 0;border:0}.profile{background:#f5ece7;padding:24px 28px;border-radius:15px;margin-top:15px}
+.profile p,.appointment p{margin:5px 0 0}.profile p{overflow-wrap:anywhere}.profile h2{font-size:25px}
+#badge{background:#fff;padding:8px 14px;font-size:14px;border-radius:25px}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;margin:36px 0}.tabs{margin:18px 0 2px;display:flex;gap:8px}
+.tabs button{padding:10px 13px;border-radius:24px}.tabs [aria-pressed=true]{background:#ebceca}.appointment{padding:18px 0;border-bottom:1px solid #e8e6e4}
+.appointment img{width:52px;height:58px;object-fit:cover;object-position:center 20%;border-radius:28px 28px 6px 6px}.appointment div{flex:1}
+.appointment p{font-size:14px}.appointment strong{font:20px Georgia,serif}
+.preferences{padding:26px;background:#faf7f5;border-radius:14px}.preferences h2{margin-top:10px}#another,#save{margin-top:18px}
+@media(max-width:930px){nav{margin-left:2%;gap:13px}}
+@media(max-width:760px){.columns{display:block}.preferences{margin-top:30px;padding:20px}#mine{margin-right:4px;font-size:14px}.profile{padding:18px}.live{padding:6px 9px}.live span{padding-left:2px}#account{margin-top:20px}dialog{padding:22px}}
