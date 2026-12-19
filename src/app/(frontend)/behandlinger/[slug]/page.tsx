@@ -188,7 +188,7 @@ export default async function BehandlingPage({ params }: Props) {
               <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
               )}
-              {d.videos && <TreatmentVideos videos={d.videos.slice(0, 1)} />}
+              {d.videos && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(0, 1)} />}
             </>
           )}
 
@@ -300,7 +300,7 @@ export default async function BehandlingPage({ params }: Props) {
             </ol>
           </section>
 
-          {d.videos && d.videos.length > 1 && <TreatmentVideos videos={d.videos.slice(1)} />}
+          {d.videos && d.videos.length > 1 && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(1)} />}
 
           {/* Før / Under / Etter */}
           <section style={{ marginBottom: 48 }}>
