@@ -1,4 +1,5 @@
 import styles from '@/components/ClinicPhotos.module.css'
+import circle from '../circle/circle.module.css'
 import Image from 'next/image'
 import React from 'react'
 import type { Metadata } from 'next'
@@ -47,10 +48,14 @@ export default function BookingPage() {
           <p style={{ fontSize: 'clamp(16px,2vw,18px)', color: 'rgba(56,56,56,0.72)', maxWidth: '52ch', lineHeight: 1.7 }}>
             Velg behandling og tidspunkt som passer deg. Booking er enkel og trygg – direkte i kalenderen vår.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 18 }}>
-            <a href="/min-side"><u>Min side med Vipps</u></a>
-            <a href="/circle"><u>Om SOMI Circle</u></a>
-          </div>
+          <aside className={circle.invite} aria-labelledby="circle-invite">
+            <h2 id="circle-invite">Bli med i SOMI Circle</h2>
+            <p>
+              Kundeklubben vår i Sandnes. Logg inn med Vipps og velg selv om du vil ha nyheter og
+              invitasjoner fra klinikken. Du trenger ikke være medlem for å bestille time.
+            </p>
+            <a className="btn btn--booking" href="/circle">Bli med i Circle</a>
+          </aside>
           <div style={{ marginTop: 20, display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 14, color: 'rgba(56,56,56,0.65)' }}>
             <span>📍 Langgata 31, 4306 Sandnes</span>
             <span>📞 +47 929 39 171</span>
