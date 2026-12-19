@@ -1,3 +1,4 @@
+import Receptionist from '@/components/Receptionist'
 import React from 'react'
 import { fallbackPostImage } from '@/lib/content/postImage'
 import type { Metadata } from 'next'
@@ -576,6 +577,7 @@ export default async function HomePage() {
         </section>
 
       </main>
+      <Receptionist />
 
       <script dangerouslySetInnerHTML={{ __html: pageScript }} />
     </>
