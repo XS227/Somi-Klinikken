@@ -9,7 +9,7 @@ import type { FooterData } from '@/components/SiteFooter'
 import './styles.css'
 
 export const metadata = {
-  icons: { icon: '/img/brand/somi-o.png', apple: '/img/brand/somi-o.png' },
+  icons: { icon: '/img/brand/somi-o.png?v=2', apple: '/img/brand/somi-o.png?v=2' },
   metadataBase: new URL('https://somiklinikken.no'),
   title: 'SOMI Klinikken',
   description: 'SOMI Klinikken i Sandnes tilbyr microblading, permanent makeup, hudpleie og laser.',
