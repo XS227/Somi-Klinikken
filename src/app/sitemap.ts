@@ -2,6 +2,9 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+// Oppdateres hver time slik at nye/publiserte innlegg kommer med uten ny deploy.
+export const revalidate = 3600
+
 const BASE_URL = 'https://somiklinikken.no'
 
 const STATIC_ROUTES = [
