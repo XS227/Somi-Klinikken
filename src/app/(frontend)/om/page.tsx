@@ -1,3 +1,4 @@
+import styles from '@/components/ClinicPhotos.module.css'
 import { TreatmentVideos } from '@/components/TreatmentVideos'
 import React from 'react'
 import type { Metadata } from 'next'
@@ -68,6 +69,12 @@ export default function OmPage() {
               <a className="btn" href="/team">Møt teamet</a>
             </div>
           </div>
+        </div>
+
+        <div className={styles.gallery}>
+          <Image src="/img/somi/resepsjon.webp" alt="Resepsjonen hos SOMI Klinikken i Sandnes" width={1066} height={1600} sizes="(max-width: 660px) 100vw, 40vw" />
+          <Image src="/img/somi/venteomrade.webp" alt="Venteområdet med rosa lenestoler og et buet speil" width={1066} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
+          <Image src="/img/somi/skulpturer.webp" alt="To skulpturer i en belyst nisje i klinikken" width={1200} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
         </div>
 
         {/* 4. Statistikk */}

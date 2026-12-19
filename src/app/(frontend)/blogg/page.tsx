@@ -1,3 +1,4 @@
+import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
@@ -48,12 +49,15 @@ export default async function BloggPage() {
     <main style={{ paddingTop: 48, paddingBottom: 64 }}>
       <div className="container">
 
-        <header style={{ marginBottom: 40 }}>
-          <div className="kicker">Blogg</div>
-          <h1 className="h1" style={{ marginTop: 8 }}>Faglige artikler og råd</h1>
-          <p className="muted" style={{ marginTop: 12, maxWidth: '60ch' }}>
-            Les om behandlinger, råd og tips fra teamet hos SOMI Klinikken i Sandnes.
-          </p>
+        <header className={styles.pair} style={{ marginBottom: 40 }}>
+          <div>
+            <div className="kicker">Blogg</div>
+            <h1 className="h1" style={{ marginTop: 8 }}>Faglige artikler og råd</h1>
+            <p className="muted" style={{ marginTop: 12, maxWidth: '60ch' }}>
+              Les om behandlinger, råd og tips fra teamet hos SOMI Klinikken i Sandnes.
+            </p>
+          </div>
+          <Image src="/img/somi/solsikker.webp" alt="Solsikker på disken hos SOMI Klinikken" width={900} height={1599} sizes="(max-width: 660px) 100vw, 30vw" />
         </header>
 
         {posts.length === 0 ? (

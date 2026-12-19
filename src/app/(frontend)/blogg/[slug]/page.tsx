@@ -1,3 +1,4 @@
+import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -217,15 +218,20 @@ export default async function BloggPostPage({ params }: Props) {
         <div className="container" style={{ maxWidth: 780 }}>
 
           {/* Header */}
-          <header style={{ marginTop: 40, marginBottom: 32 }}>
-            <div className="kicker">
-              {post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
+          <header className={post.slug === 'permanent-makeup-naturlige-bryn' ? styles.pair : undefined} style={{ marginTop: 40, marginBottom: 32 }}>
+            <div>
+              <div className="kicker">
+                {post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
+              </div>
+              <h1 className="h1" style={{ marginTop: 10 }}>{post.title}</h1>
+              {post.excerpt && (
+                <p style={{ marginTop: 16, fontSize: 19, color: 'rgba(56,56,56,0.72)', lineHeight: 1.65 }}>
+                  {post.excerpt}
+                </p>
+              )}
             </div>
-            <h1 className="h1" style={{ marginTop: 10 }}>{post.title}</h1>
-            {post.excerpt && (
-              <p style={{ marginTop: 16, fontSize: 19, color: 'rgba(56,56,56,0.72)', lineHeight: 1.65 }}>
-                {post.excerpt}
-              </p>
+            {post.slug === 'permanent-makeup-naturlige-bryn' && (
+              <Image src="/img/somi/bryn-detalj.webp" alt="Nærbilde av arbeid med øyenbryn hos SOMI" width={680} height={1020} sizes="(max-width: 660px) 100vw, 230px" />
             )}
           </header>
 
