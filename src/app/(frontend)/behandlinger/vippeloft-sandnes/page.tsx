@@ -43,7 +43,7 @@ export default function VippeloftSandnes() {
           </div>)}
         </div>
       </section>
-      <div style={{marginTop:44}}><TreatmentVideos videos={videos} heading="Se fra klinikken" /></div>
+      <div style={{marginTop:44}}><TreatmentVideos videos={videos} /></div>
       <section style={{marginTop:44,padding:25,background:'#f4e3dc',borderRadius:18}}>
         <h2 className="h2" style={{marginTop:0}}>Spørsmål før du bestiller?</h2>
         <p style={{lineHeight:1.7}}>Velg behandlingen i kalenderen, eller kontakt SOMI hvis du ønsker hjelp til å finne riktig kombinasjon. Resultat og egnethet avhenger av dine egne vipper og behov.</p>

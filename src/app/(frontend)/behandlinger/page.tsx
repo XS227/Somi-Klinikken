@@ -4,6 +4,7 @@ import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { TreatmentSearch } from '@/components/TreatmentSearch'
 import { getCmsExcerpts } from '@/lib/somi/treatments'
 
 export const revalidate = 300
@@ -132,6 +133,8 @@ export default async function BehandlingerPage() {
           </div>
         </header>
 
+        <TreatmentSearch />
+
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
@@ -183,14 +186,14 @@ export default async function BehandlingerPage() {
 
             if (cat.comingSoon) {
               return (
-                <div key={cat.slug} style={{ ...cardStyle, opacity: 0.92 }}>
+                <div key={cat.slug} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={{ ...cardStyle, opacity: 0.92 }}>
                   {cardContent}
                 </div>
               )
             }
 
             return (
-              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} style={cardStyle}>
+              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={cardStyle}>
                 {cardContent}
               </a>
             )
