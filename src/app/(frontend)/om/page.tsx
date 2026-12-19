@@ -1,5 +1,6 @@
 import styles from '@/components/ClinicPhotos.module.css'
-import { TreatmentVideos } from '@/components/TreatmentVideos'
+import { SomiVideoPlayer } from '@/components/SomiVideoPlayer'
+import { SOMI_VIDEOS } from '@/lib/content/videos'
 import React from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -83,9 +84,9 @@ export default function OmPage() {
           style={{
             marginBottom: 64,
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
             gap: 16,
-            maxWidth: 720,
+            maxWidth: 900,
             margin: '0 auto 64px',
             textAlign: 'center',
           }}
@@ -110,14 +111,12 @@ export default function OmPage() {
           ))}
         </div>
 
-        {/* Fra klinikken – videoer */}
-        <div className="reveal" style={{ marginBottom: 64, maxWidth: 560 }}>
-          <TreatmentVideos
-            heading="Fra klinikken"
-            videos={[
-              { src: '/v/behandling/open-somi-with-katarina.mp4', poster: '/img/video/open-somi-with-katarina.webp', heading: 'Åpne SOMI med Katarina', caption: 'Et glimt fra SOMI Klinikken i Sandnes.' },
-              { src: '/v/behandling/lev-livet-saktere.mp4', poster: '/img/video/lev-livet-saktere.webp', heading: 'Lev litt saktere', caption: 'Fra SOMI Klinikken i Sandnes.' },
-            ]}
+        {/* SOMI-video – egen spiller med alle klippene */}
+        <div className="reveal" style={{ marginBottom: 64 }}>
+          <SomiVideoPlayer
+            videos={SOMI_VIDEOS}
+            heading="SOMI i bevegelse"
+            intro="Se klinikken og behandlingene våre. Trykk på et klipp i listen, så spilles det av med lyd når du velger det."
           />
         </div>
 
