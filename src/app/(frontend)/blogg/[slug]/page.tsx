@@ -71,7 +71,7 @@ function RichTextRenderer({ content }: { content: unknown }) {
       }
       if (n.type === 'link') {
         const url = n.fields?.url ?? '#'
-        return <a key={i} href={url} target={n.fields?.newTab ? '_blank' : undefined} rel="noopener" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>{renderNodes(n.children ?? [])}</a>
+        return <a key={i} href={url} target={n.fields?.newTab ? '_blank' : undefined} rel="noopener" style={{ color: '#383838', textDecoration: 'underline' }}>{renderNodes(n.children ?? [])}</a>
       }
       if (n.type === 'upload' && n.value?.url) {
         return (
@@ -262,7 +262,7 @@ export default async function BloggPostPage({ params }: Props) {
             <h2 className="h2" style={{ marginBottom: 16 }}>Behandlinger omtalt i artikkelen</h2>
             <InternalLinkList links={treatmentLinks} />
             <p className="muted" style={{ marginTop: 14, fontSize: 14 }}>
-              Se også <a href="/behandlinger" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>alle behandlinger hos SOMI Klinikken</a>.
+              Se også <a href="/behandlinger" style={{ color: '#383838', textDecoration: 'underline' }}>alle behandlinger hos SOMI Klinikken</a>.
             </p>
           </section>
 
@@ -309,7 +309,7 @@ export default async function BloggPostPage({ params }: Props) {
                           {rel.excerpt.slice(0, 90)}…
                         </p>
                       )}
-                      <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600 }}>Les mer →</span>
+                      <span style={{ fontSize: 13, color: '#383838', fontWeight: 600 }}>Les mer →</span>
                     </article>
                   </a>
                 ))}

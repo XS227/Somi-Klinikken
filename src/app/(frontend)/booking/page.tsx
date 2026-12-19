@@ -86,8 +86,8 @@ export default function BookingPage() {
             />
           </div>
 
-          <p style={{marginTop:18,fontSize:14,color:'#61595c'}}>
-            Vises ikke kalenderen? <a href="https://somi.bestille.no/OnCust2/#!/" target="_blank" rel="noopener noreferrer" style={{color:'#7c4e5c',fontWeight:700,textDecoration:'underline'}}>Åpne timebestillingen i eget vindu</a>.
+          <p style={{marginTop:18,fontSize:14,color:'rgba(56,56,56,0.72)'}}>
+            Vises ikke kalenderen? <a href="https://somi.bestille.no/OnCust2/#!/" target="_blank" rel="noopener noreferrer" style={{color:'#383838',fontWeight:700,textDecoration:'underline'}}>Åpne timebestillingen i eget vindu</a>.
           </p>
           {/* Fallback contact */}
           <div className={styles.help}>
