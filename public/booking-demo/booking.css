@@ -47,11 +47,11 @@ dialog{max-height:92dvh;width:min(490px,94%);overscroll-behavior:contain}
 /* SOMI Circle – merkevare: ring-emblem, rolig tone, charcoal og dusty rose */
 .circleHead{display:flex;align-items:center;gap:14px;margin-bottom:6px}.circleHead h2{margin-top:2px}.circleHead small{margin:0}
 .emblem{width:48px;height:48px;flex:none}
-.tagline{font:italic 16px Georgia,serif;color:#73534f;margin:4px 0 12px}
+.tagline{font:normal 17px Georgia,serif;color:#383838;margin:4px 0 12px}
 .perks{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:10px}
-.perks li{display:block;font-size:15px;line-height:1.45;padding:12px 14px 12px 16px;background:#fff;border:1px solid #eadfd9;border-left:3px solid #ddb3b3;border-radius:10px}
+.perks li{display:block;font-size:15px;line-height:1.45;padding:12px 14px 12px 16px;background:#fff;border:1px solid #eadfd9;border-left:3px solid #383838;border-radius:10px}
 .perks b{display:block;font:normal 17px Georgia,serif;margin-bottom:2px}
 #badge{display:inline-flex;align-items:center;gap:8px;min-height:36px}
 #badge::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid #ddb3b3;box-sizing:border-box}
-#badge.member::before{background:#ddb3b3;border-color:#383838}
+#badge.member::before{background:#383838;border-color:#ddb3b3}
 .preferences #save{background:#383838}
