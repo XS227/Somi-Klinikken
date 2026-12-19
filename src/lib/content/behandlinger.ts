@@ -186,7 +186,7 @@ export const behandlingerData: Record<string, BehandlingData> = {
     sammenligningLink: { slug: 'prx-t33', title: 'PRX-T33 – Biorevitalisering uten nåler' },
   },
   'permanent-makeup': {
-    title: 'Permanent Makeup',
+    title: 'Microblading og permanent makeup',
     tagline: 'Naturlige bryn og liner – skreddersydd for deg',
     heroDesc: 'Hos SOMI Klinikken er målet at du skal oppnå et resultat du er fornøyd med – med teknikk tilpasset din hudtype og ditt ansikt.',
     hvaSer: 'Permanent makeup er en kosmetisk behandling der pigment festes i hudens øvre lag for å etterligne naturlig sminke. Vi tilbyr Microblading (hårstrek-metoden), Powder Brows (pudder-look) og Lipblush.',
@@ -507,9 +507,9 @@ export const behandlingerData: Record<string, BehandlingData> = {
     ],
   },
   'harfjerning-voks-elektrolyse': {
-    title: 'Hårfjerning – voks og elektrolyse',
+    title: 'Brasiliansk voksing og annen hårfjerning',
     tagline: 'Rask og skånsom behandling',
-    heroDesc: 'SOMI Klinikken tilbyr voksbehandling og elektrolyse for effektiv hårfjerning i Sandnes.',
+    heroDesc: 'Hos SOMI i Sandnes kan du bestille brasiliansk voksing alene eller sammen med voksing av armhuler og legger. Vi tilbyr også voksing av andre områder og elektrolyse.',
     hvaSer: 'Voksbehandling fjerner hår ved roten for glatt hud i 3–6 uker. Elektrolyse er en permanent metode som ødelegger hårfollikelens vekstceller med elektrisk strøm.',
     hvemPasser: 'Voks passer for de fleste som ønsker raskere og lengre holdbarhet enn barbering. Elektrolyse passer for deg som ønsker permanent hårfjerning på mindre områder.',
     steps: [
@@ -566,6 +566,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
 }
 
 export const customMetaTitles: Record<string, { title: string; description: string }> = {
+  'permanent-makeup': {
+    title: 'Microblading i Sandnes | Permanent makeup hos SOMI',
+    description: 'Se pris og varighet for microblading hos SOMI Klinikken i Sandnes. Sammenlign hårstråteknikk og powder brows, og bestill gratis konsultasjon.',
+  },
+  'harfjerning-voks-elektrolyse': {
+    title: 'Brasiliansk voksing i Sandnes | Voks og elektrolyse | SOMI',
+    description: 'Se priser og varighet for brasiliansk voksing hos SOMI i Langgata 31 i Sandnes. Velg ett område eller kombiner med armhuler og legger.',
+  },
   'prx-t33': {
     title: 'PRX-T33 i Sandnes | Biorevitalisering uten nåler | SOMI Klinikken',
     description:
