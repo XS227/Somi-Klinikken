@@ -1,4 +1,5 @@
 import React from 'react'
+import { fallbackPostImage } from '@/lib/content/postImage'
 import type { Metadata } from 'next'
 import { PRIORITY_TREATMENTS, TREATMENT_LINKS } from '@/lib/internalLinks'
 import Image from 'next/image'
@@ -108,7 +109,7 @@ function formatDate(dateStr: string | null | undefined) {
 
 export default async function HomePage() {
   // Fetch blog posts and homepage global from Payload
-  let blogPosts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; featuredImage?: { url?: string | null } | null }[] = []
+  let blogPosts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; featuredImage?: { url?: string | null } | null; category?: string | null; relatedTreatments?: string[] | null }[] = []
   let heroTagline = 'SOMI Klinikken · Langgata 31, Sandnes'
   let heroSubtitle = 'Medisinsk hudpleie, laser, bryn og vipper med presisjon og naturlig uttrykk. Book time online eller start med en gratis konsultasjon.'
   try {
@@ -146,6 +147,7 @@ export default async function HomePage() {
             aria-hidden="true"
           />
           <div className="hero-video-overlay" aria-hidden="true" />
+          <div className="hero-snow" aria-hidden="true" />
           <div className="container hero-portrait-grid">
             <div className="hero-video-content reveal">
               <div className="kicker">{heroTagline}</div>
@@ -231,7 +233,7 @@ export default async function HomePage() {
               <h2 className="h2" style={{ marginTop: 8 }}>Hva kan vi hjelpe deg med?</h2>
             </div>
             <div className="cat-grid" data-cat-grid>
-              {topCategories.map((c, i) => (
+              {topCategories.slice(0, 3).map((c, i) => (
                 <a key={c.href} href={c.href} className="cat-card" style={{ transitionDelay: `${(i % 3) * 120}ms` }}>
                   {c.video ? (
                     <video className="cat-media" src={c.video} poster={c.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
@@ -472,12 +474,8 @@ export default async function HomePage() {
                   blogPosts.map((post) => (
                     <article key={post.id} className="blog-card blog-card--portrait">
                       <a className="blog-card-media" href={`/blogg/${post.slug}`} tabIndex={-1} aria-hidden="true">
-                        {post.featuredImage?.url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={post.featuredImage.url} alt="" loading="lazy" />
-                        ) : (
-                          <span className="blog-card-ph" />
-                        )}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={post.featuredImage?.url ?? fallbackPostImage(post)} alt="" loading="lazy" />
                       </a>
                       <div className="blog-card-body">
                         {post.publishedDate && <p className="blog-card-date">{formatDate(post.publishedDate)}</p>}

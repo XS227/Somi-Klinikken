@@ -633,3 +633,44 @@ html, body { overflow-x: clip; }
 /* Primærknapp på mørk bakgrunn (hero): hvit flate, charcoal tekst */
 .hero-video-content .btn--accent { background: #fff; border-color: #fff; color: #383838; box-shadow: 0 8px 22px rgba(0,0,0,0.25); }
 .hero-video-content .btn--accent:hover { background: #f3ece6; border-color: #f3ece6; }
+
+/* ── Juletema på forsiden (midlertidig, desember) ───────────────────────── */
+.hero-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero-snow::before, .hero-snow::after {
+  content: ''; position: absolute; left: 0; top: -100%; width: 100%; height: 200%;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, rgba(255,255,255,.95), transparent),
+    radial-gradient(2px 2px at 90px 110px, rgba(255,255,255,.85), transparent),
+    radial-gradient(4px 4px at 160px 60px, rgba(255,255,255,.9), transparent),
+    radial-gradient(2px 2px at 230px 170px, rgba(255,255,255,.8), transparent),
+    radial-gradient(3px 3px at 310px 90px, rgba(255,255,255,.9), transparent);
+  background-size: 340px 220px;
+  animation: somi-snow 26s linear infinite;
+}
+.hero-snow::after { background-size: 260px 180px; opacity: .7; animation-duration: 38s; animation-direction: reverse; }
+@keyframes somi-snow { from { transform: translateY(0); } to { transform: translateY(50%); } }
+@media (prefers-reduced-motion: reduce) { .hero-snow::before, .hero-snow::after { animation: none; } }
+
+/* Lysere overlay på mobil: mørkner bare nederst bak teksten */
+.hero--portrait .hero-video-overlay {
+  background: linear-gradient(to top, rgba(56,56,56,.62) 0%, rgba(56,56,56,.28) 45%, rgba(56,56,56,0) 80%);
+}
+@media (min-width: 900px) {
+  .hero--portrait {
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgba(255,255,255,.75), transparent 70%),
+      linear-gradient(135deg, #f8f1ea 0%, #f0dedb 100%);
+  }
+  .hero--portrait .hero-video-overlay { background: none; }
+  .hero--portrait .hero-snow::before, .hero--portrait .hero-snow::after { filter: drop-shadow(0 0 2px rgba(120,80,80,.7)); }
+  .hero--portrait .hero-video-bg { box-shadow: 0 24px 60px rgba(56,56,56,.22); }
+  .hero--portrait .hero-video-content .h1 { color: #383838; }
+  .hero--portrait .hero-video-content .kicker { color: rgba(56,56,56,.72); }
+  .hero--portrait .hero-video-content p { color: rgba(56,56,56,.82); }
+  .hero--portrait .hero-trust { color: rgba(56,56,56,.85); }
+  .hero--portrait .hero-trust li::before { color: #b98a8a; }
+  .hero--portrait .hero-video-content .btn--accent { background: #383838; border-color: #383838; color: #fff; box-shadow: 0 8px 22px rgba(56,56,56,.2); }
+  .hero--portrait .hero-video-content .btn--accent:hover { background: #4a4a4a; border-color: #4a4a4a; }
+  .hero--portrait .hero-video-content .btn--ghost { color: #383838; border-color: rgba(56,56,56,.4); background: transparent; }
+}
