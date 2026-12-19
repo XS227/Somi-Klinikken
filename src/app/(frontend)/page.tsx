@@ -37,11 +37,11 @@ const topCategories: {
   poster?: string
   alt: string
 }[] = [
-  { title: 'hudpleie', desc: 'Medisinsk hudpleie, Dermalogica, PRX-T33 og BioRePeel', href: '/behandlinger/medisinsk-hudpleie', cta: 'se hudpleie', img: '/img/kategorier/hudpleie.webp', alt: 'Hudpleie hos SOMI Klinikken i Sandnes' },
-  { title: 'tatovering', desc: 'Laser tatoveringsfjerning med gratis konsultasjon', href: '/behandlinger/laser-tattoo-removal', cta: 'fjern tatovering', img: '/img/kategorier/tatoveringsfjerning.webp', alt: 'Laser tatoveringsfjerning i Sandnes' },
-  { title: 'laser', desc: 'Varig hårfjerning med laserspesialist', href: '/behandlinger/laser-harfjerning', cta: 'se laser hårfjerning', img: '/img/kategorier/laser-harfjerning.webp', video: '/v/laser-harfjerning-kort.mp4', poster: '/img/kategorier/laser-harfjerning-poster.webp', alt: 'Laser hårfjerning i Sandnes' },
-  { title: 'bryn', desc: 'Microblading, powderbrows og brynstyling', href: '/behandlinger/permanent-makeup', cta: 'se bryn', img: '/img/kategorier/bryn.webp', alt: 'Microblading og powderbrows i Sandnes' },
-  { title: 'vipper', desc: 'Vippeløft og brynlaminering', href: '/behandlinger/vippeloft-sandnes', cta: 'se vippeløft', img: '/img/kategorier/permanent-makeup.webp', alt: 'Vippeløft i Sandnes' },
+  { title: 'hudpleie', desc: 'Medisinsk hudpleie, Dermalogica, PRX-T33 og BioRePeel', href: '/behandlinger/medisinsk-hudpleie', cta: 'se hudpleie', img: '/img/kategorier/hudpleie.webp', video: '/v/kort/hudpleie.mp4', poster: '/img/kategorier/hudpleie-poster.webp', alt: 'Hudpleie hos SOMI Klinikken i Sandnes' },
+  { title: 'tatovering', desc: 'Laser tatoveringsfjerning med gratis konsultasjon', href: '/behandlinger/laser-tattoo-removal', cta: 'fjern tatovering', img: '/img/kategorier/tatoveringsfjerning.webp', video: '/v/kort/tatovering.mp4', poster: '/img/kategorier/tatovering-poster.webp', alt: 'Laser tatoveringsfjerning i Sandnes' },
+  { title: 'laser', desc: 'Varig hårfjerning med laserspesialist', href: '/behandlinger/laser-harfjerning', cta: 'se laser hårfjerning', img: '/img/kategorier/laser-harfjerning.webp', video: '/v/kort/laser.mp4', poster: '/img/kategorier/laser-poster.webp', alt: 'Laser hårfjerning i Sandnes' },
+  { title: 'bryn', desc: 'Microblading, powderbrows og brynstyling', href: '/behandlinger/permanent-makeup', cta: 'se bryn', img: '/img/kategorier/bryn.webp', video: '/v/kort/bryn.mp4', poster: '/img/kategorier/bryn-poster.webp', alt: 'Microblading og powderbrows i Sandnes' },
+  { title: 'vipper', desc: 'Vippeløft og brynlaminering', href: '/behandlinger/vippeloft-sandnes', cta: 'se vippeløft', img: '/img/kategorier/permanent-makeup.webp', video: '/v/kort/vipper.mp4', poster: '/img/kategorier/vipper-poster.webp', alt: 'Vippeløft i Sandnes' },
   { title: 'injeksjoner', desc: 'Rynkebehandling og filler med naturlig uttrykk', href: '/behandlinger/injeksjonsbehandlinger', cta: 'se injeksjoner', img: '/img/kategorier/injeksjoner.webp', alt: 'Injeksjonsbehandlinger i Sandnes' },
 ]
 
