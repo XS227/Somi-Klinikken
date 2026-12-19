@@ -148,8 +148,10 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid; grid-template-columns: auto 1fr auto;
   align-items: center; gap: 22px; min-height: 72px;
 }
-.brand { display: inline-flex; align-items: center; min-width: 96px; }
-.brand__logo { height: 40px; width: auto; display: block; }
+/* Logoen har bleke bokstaver (brandregel: den ligger på en charcoal-flis, ikke direkte på hvitt). */
+.brand { display: inline-flex; align-items: center; justify-content: center; width: fit-content; justify-self: start; background: #383838; border-radius: 12px; padding: 6px 8px; }
+.brand:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
+.brand__logo { height: 44px; width: auto; display: block; }
 .nav { display: flex; justify-content: center; align-items: center; gap: 20px; }
 .nav > a {
   color: #383838; white-space: nowrap; font-size: 14px;
@@ -444,7 +446,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 @media (max-width: 980px) {
   .header__row { grid-template-columns: 1fr auto; gap: 12px; min-height: 68px; }
-  .brand__logo { height: 36px; }
+  .brand__logo { height: 38px; }
   .nav, .header__actions .btn--booking { display: none; }
   .menu-btn { display: inline-flex; }
 }
@@ -481,7 +483,7 @@ img { max-width: 100%; height: auto; display: block; }
   .team-cards-pair { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 420px) {
-  .brand__logo { height: 32px; }
+  .brand__logo { height: 34px; }
   .mobile-panel__inner { padding: 80px 16px 20px; }
 }
 @media (max-width: 720px) {
