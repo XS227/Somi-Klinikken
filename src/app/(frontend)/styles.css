@@ -142,7 +142,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* ── Site Header ───────────────────────────────────────── */
 .site-header {
   position: sticky; top: 0; left: 0; right: 0; z-index: 50;
-  --header-bg: #e7e5e1;
+  --header-bg: var(--c-warm-gray); /* merkevarens varme grå #e8e6e4, samme som logoens bakgrunn */
   background: var(--header-bg); border-bottom: 1px solid var(--header-bg);
   overflow: visible;
 }

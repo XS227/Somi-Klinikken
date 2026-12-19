@@ -25,7 +25,7 @@ const DEFAULT_NAV: NavLink[] = [
 export function SiteHeader({ data, phone, instagram }: { data?: HeaderData; phone: string; instagram: string }) {
   const customLogo = data?.logo?.url
   const useBrandLogo = !customLogo || customLogo.endsWith('/somi-logo-mark.png') || customLogo.endsWith('/somi-klinikken-logo-horizontal.png')
-  const logoUrl = useBrandLogo ? '/img/brand/somi-warm-grey.webp' : customLogo
+  const logoUrl = useBrandLogo ? '/img/brand/somi-warm-grey.webp?v=2' : customLogo
   const logoAlt      = data?.logo?.alt ?? 'SOMI Klinikken'
   const links        = data?.navLinks?.length ? data.navLinks : DEFAULT_NAV
   const bookingLabel = data?.bookingLabel ?? 'Book time'
