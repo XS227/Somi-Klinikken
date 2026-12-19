@@ -27,7 +27,13 @@ export function PanelNav() {
     >
       <div className="nav__scroll" ref={navRef}>
         <Link className="somi-nav-brand" href="/admin">
-          <span>SOMI</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/branding/logo/logo-transparent-450px.png"
+            alt="SOMI Klinikken"
+            width={72}
+            height={72}
+          />
           <small>PANELET</small>
         </Link>
         <nav aria-label="Moduler">

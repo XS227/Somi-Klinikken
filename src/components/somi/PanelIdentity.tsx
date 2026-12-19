@@ -1,22 +1,50 @@
 import React from 'react'
 
+/**
+ * Originale logofiler fra public/branding/logo (kvadratisk merke, gjennomsiktig).
+ * Merket har lys grå SMI og rosa O, så det vises alltid på kull-flate (#383838).
+ */
+const mark = '/branding/logo/logo-transparent-450px.png'
+
+/** Kvadratisk slot: bare det kvadratiske merket, aldri strukket. */
 export function PanelIcon() {
   return (
-    <svg width="100%" height="100%" viewBox="0 0 28 28" fill="none" aria-label="SOMI">
-      <rect width="28" height="28" rx="9" fill="#784c5c" />
-      <path
-        d="M19 8.5C17.5 6 9 6 9 11c0 4 10 1.5 10 6 0 5-8.5 4.5-10 2"
-        stroke="#fff8fa"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span
+      style={{
+        display: 'grid',
+        placeItems: 'center',
+        width: '100%',
+        height: '100%',
+        aspectRatio: '1 / 1',
+        background: '#383838',
+        borderRadius: 9,
+        padding: 3,
+        boxSizing: 'border-box',
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={mark} alt="SOMI" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+    </span>
   )
 }
+
+/** Innloggingsskjermen: merket på kull-flate, med fast størrelse. */
 export function PanelLogo() {
   return (
-    <span style={{ color: '#784c5c', font: '32px Georgia, serif', letterSpacing: '.12em' }}>
-      SOMI
+    <span
+      style={{
+        display: 'inline-grid',
+        placeItems: 'center',
+        width: 112,
+        height: 112,
+        background: '#383838',
+        borderRadius: 20,
+        padding: 18,
+        boxSizing: 'border-box',
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={mark} alt="SOMI Klinikken" width={76} height={76} style={{ display: 'block' }} />
     </span>
   )
 }
