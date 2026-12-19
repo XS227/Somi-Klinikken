@@ -81,16 +81,17 @@ let signed=false, signingForSlot=false, history=false
 let consent={club:false,email:false,sms:false}
 const booked=new Map()
 const past=[
- {name:'Klassisk hudpleie',person:'Emma',image:'emma.webp',when:'12. oktober 2026 · 60 min'},
- {name:'Konsultasjon',person:'Arianna',image:'arianna.webp',when:'8. september 2026 · 30 min'}
+ {name:'Klassisk hudpleie',person:'Emma',image:'/img/team/emma-hudpleier-dermalogica-somi-klinikken.webp',when:'12. oktober 2026 · 60 min'},
+ {name:'Konsultasjon',person:'Arianna',image:'/img/team/arianna-laserspesialist-somi-klinikken.webp',when:'8. september 2026 · 30 min'}
 ]
 function options(root){
  root.innerHTML='<label class="choice"><input type="checkbox" name="club">Jeg vil være medlem av SOMI Circle.</label><div class="channels"><p>Jeg vil motta nyheter og markedsføring fra SOMI Klinikken via</p><label class="choice"><input type="checkbox" name="email">E-post</label><label class="choice"><input type="checkbox" name="sms">SMS</label><p>Alle tre valg er frivillige. Du kan trekke dem tilbake på Min side. Timehistorikken brukes ikke til markedsføring.</p></div>'
  for(const input of root.querySelectorAll('input'))input.checked=consent[input.name]
 }
+function setBadge(){el('badge').textContent=consent.club?'Medlem av SOMI Circle':'Ikke med i Circle ennå';el('badge').classList.toggle('member',consent.club)}
 function save(root){
  for(const input of root.querySelectorAll('input'))consent[input.name]=input.checked
- el('badge').textContent=consent.club?'Medlem av SOMI Circle':'Uten medlemskap'
+ setBadge()
 }
 function showList(previous){
  history=previous
@@ -115,7 +116,7 @@ function account(){
  dialog.close();el('account').hidden=false;el('book').hidden=true
  el('mine').textContent='Bestill time'
  options(el('settings'));el('saved').textContent=''
- el('badge').textContent=consent.club?'Medlem av SOMI Circle':'Uten medlemskap'
+ setBadge()
  showList(false);el('accountTitle').focus();window.scrollTo(0,0)
 }
 function calendar(){
@@ -131,7 +132,7 @@ function openStep(login){
  el('details').hidden=!signingForSlot
  if(signingForSlot)el('details').textContent=[service().name+' med '+staff().name,short(day)+' '+day.slice(0,4)+' kl. '+slot.time+' · '+service().minutes+' min','Langgata 31, Sandnes'].join('\n')
  if(!login){
-  el('identity').textContent=signed?'Nora Eksempel · nora@example.com · +47 4•• •• 123':'Du fortsetter som gjest.'
+  el('identity').textContent=signed?'Nora Eksempel · nora@example.com · +47 4•• •• 123':'Du fortsetter som gjest. Logg inn med Vipps hvis du vil bli med i SOMI Circle.'
   el('optin').hidden=!signed
   if(signed)options(el('optin'))
   el('notice').textContent='Ingen time registreres hos klinikken.'
@@ -149,7 +150,7 @@ el('mine').onclick=()=>{
 el('vipps').onclick=()=>{signed=true;if(signingForSlot)openStep(false);else account()}
 el('guest').onclick=()=>openStep(false)
 el('close').onclick=el('back').onclick=()=>dialog.close()
-el('save').onclick=()=>{save(el('settings'));el('saved').textContent='Valgene er lagret for denne demoøkten. Ingen meldinger sendes.'}
+el('save').onclick=()=>{save(el('settings'));el('saved').textContent=consent.club?'Velkommen til SOMI Circle. Valgene er lagret for denne demoøkten, og ingen meldinger sendes.':'Valgene er lagret for denne demoøkten. Ingen meldinger sendes.'}
 el('settings').onchange=()=>{el('saved').textContent='Du har ulagrede endringer.'}
 el('upcoming').onclick=()=>showList(false)
 el('history').onclick=()=>showList(true)
