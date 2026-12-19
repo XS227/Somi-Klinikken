@@ -201,8 +201,8 @@ export const behandlingerData: Record<string, BehandlingData> = {
       {
         src: '/v/behandling/lipblush-healed-2-years.mp4',
         poster: '/img/video/lipblush-healed-2-years.webp',
-        heading: 'Lipblush – tilhelet resultat',
-        caption: 'Slik kan et tilhelet resultat se ut. Utseendet over tid avhenger av hud, pigment og pleie.',
+        heading: 'Lipblush – resultat etter to år',
+        caption: 'Et tilhelet lipblush-resultat to år etter behandlingen, vist med kundens samtykke. Utseendet over tid avhenger av hud, pigment og pleie.',
       },
     ],
     steps: [
