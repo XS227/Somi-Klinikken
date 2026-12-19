@@ -1,3 +1,4 @@
+import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -182,9 +183,17 @@ export default async function BehandlingPage({ params }: Props) {
           {d.videos && <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />}
 
           {/* Hva er behandlingen */}
-          <section style={{ marginBottom: 48 }}>
-            <h2 className="h2" style={{ marginBottom: 16 }}>Hva er {d.title.split('–')[0].trim().toLowerCase()}?</h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75 }}>{d.hvaSer}</p>
+          <section className={slug === 'permanent-makeup' || slug === 'klassisk-hudpleie' ? styles.pair : undefined} style={{ marginBottom: 48 }}>
+            <div>
+              <h2 className="h2" style={{ marginBottom: 16 }}>Hva er {d.title.split('–')[0].trim().toLowerCase()}?</h2>
+              <p style={{ fontSize: 17, lineHeight: 1.75 }}>{d.hvaSer}</p>
+            </div>
+            {slug === 'permanent-makeup' && (
+              <Image src="/img/somi/brynsbehandling.webp" alt="Behandleren arbeider med kundens bryn hos SOMI" width={1067} height={1600} sizes="(max-width: 660px) 100vw, 250px" />
+            )}
+            {slug === 'klassisk-hudpleie' && (
+              <Image src="/img/somi/hudpleieprodukter.webp" alt="Hudpleieprodukter i klinikkens hyller" width={900} height={1600} sizes="(max-width: 660px) 100vw, 250px" />
+            )}
           </section>
 
           {/* Effektiv mot (valgfritt – vises kun for peeling-behandlinger) */}
