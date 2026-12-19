@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bestill time | SOMI Klinikken – demo</title>
+<link rel="stylesheet" href="booking.css"></head>
+<body>
+<header><div class="wrap"><a href="https://somiklinikken.no/" aria-label="SOMI Klinikken"><img src="/img/brand/somi-klinikken-logo-horizontal.png" alt="SOMI"></a>
+<nav><a href="https://somiklinikken.no/behandlinger">Behandlinger</a><a href="https://somiklinikken.no/team">Team</a><a href="https://somiklinikken.no/priser">Priser</a><a href="https://somiklinikken.no/kontakt">Kontakt</a></nav>
+<a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div></header>
+<main class="wrap">
+<div class="intro"><small>SOMI Klinikken · Sandnes</small><h1>Bestill time</h1><p>Dette er en demo med eksempeltider. Ingen time blir bestilt.</p></div>
+<div class="layout">
+<section class="visit"><h2>Ditt besøk</h2>
+<label for="treatment">Behandling</label><select id="treatment"></select>
+<label for="person">Behandler</label><div class="person"><img id="portrait" alt=""><div><select id="person"></select><span id="specialty"></span></div></div>
+<div class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="duration"></span></div>
+<div class="info"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Langgata 31, Sandnes</span></div>
+</section>
+<section class="planner"><h2>Velg dato og tid</h2><div class="schedule">
+<div><div class="month"><button id="prev" aria-label="Forrige måned">‹</button><strong id="title" aria-live="polite"></strong><button id="next" aria-label="Neste måned">›</button></div>
+<div class="week" aria-hidden="true"><span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span></div>
+<div id="days" aria-label="Datoer"></div></div>
+<div class="right"><h3 id="date" aria-live="polite"></h3><div id="times"></div></div>
+</div>
+<div class="bottom"><div id="summary" aria-live="polite">Velg et klokkeslett</div><button class="primary" id="continue" disabled>Gå videre <span>→</span></button></div>
+</section></div>
+<footer><span>Har du spørsmål? <a href="tel:+4792939171">92 93 91 71</a></span><span>Timebestilling fra SiPress</span></footer></main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Lukk">×</button><small>SOMI · Demo</small><h2 id="heading">Se over timen</h2><div id="details"></div><p id="notice">Du prøver en demo. Ingen opplysninger sendes til klinikken.</p><button id="confirm" class="primary">Fullfør demo</button><button id="back">Endre valget</button></dialog>
+<script type="module" src="booking.js"></script></body></html>
