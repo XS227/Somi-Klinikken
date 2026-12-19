@@ -14,7 +14,7 @@ async function save(form: FormData) {
 async function logout() {
   'use server'
   await logoutCustomer()
-  redirect('/min-side')
+  redirect("/circle")
 }
 
 export default async function Account({
@@ -24,24 +24,18 @@ export default async function Account({
 }) {
   const profile = await preferences()
   const { feil, status } = await searchParams
+  // Utlogget: rett til innloggingssiden (SOMI Circle) i stedet for en egen mellomside.
+  if (!profile) {
+    const q = new URLSearchParams()
+    if (feil) q.set('feil', feil)
+    if (status) q.set('status', status)
+    redirect('/circle' + (q.size ? '?' + q : ''))
+  }
   return (
     <main className={styles.page}>
       <span className={styles.label}>SOMI Klinikken · Sandnes</span>
       <h1>Min side</h1>
-      {!profile ? (
-        <>
-          {(feil || status === 'expired') && (
-            <p role="alert">Innloggingen ble avbrutt eller utløp. Prøv igjen.</p>
-          )}
-          <p>Logg inn for å se og endre medlemskapet ditt. Du kan bestille time som gjest.</p>
-          <a className="btn btn--booking" href="/api/vipps/start?for=customer">
-            Logg inn med Vipps
-          </a>
-          <p>
-            <a href="/circle">Hva er SOMI Circle?</a>
-          </p>
-        </>
-      ) : (
+      {(
         <>
           <form action={logout}>
             <button className={styles.logout}>Logg ut</button>
