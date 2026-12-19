@@ -73,6 +73,20 @@ export default async function BehandlingPage({ params }: Props) {
 
   const imgs = resultaterImages[slug] ?? []
   const related = relatedForTreatment(slug)
+  let nytt: { title: string; href: string }[] = []
+  try {
+    const payload = await getPayload({ config })
+    const res = await payload.find({
+      collection: 'posts',
+      where: { relatedTreatments: { contains: slug }, published: { equals: true } },
+      limit: 4,
+      sort: '-publishedDate',
+      depth: 0,
+    })
+    nytt = res.docs.map((p) => ({ title: String(p.title), href: `/blogg/${p.slug}` }))
+  } catch {
+    // Uten database vises bare de faste lenkene
+  }
   const displayTitle = slug === 'fjerning-permanent-makeup' || d.title.includes('Sandnes') ? d.title : `${d.title} i Sandnes`
 
   const jsonLd = {
@@ -383,6 +397,13 @@ export default async function BehandlingPage({ params }: Props) {
             <section style={{ marginBottom: 40 }}>
               <h2 className="h2" style={{ marginBottom: 16 }}>Les mer i bloggen</h2>
               <InternalLinkList links={related.posts} />
+            </section>
+          )}
+
+          {nytt.length > 0 && (
+            <section style={{ marginBottom: 40 }}>
+              <h2 className="h2" style={{ marginBottom: 16 }}>Nytt fra SOMI</h2>
+              <InternalLinkList links={nytt.map((n) => ({ href: n.href, anchor: n.title, desc: 'Artikkel med video fra SOMI Klinikken' }))} />
             </section>
           )}
 

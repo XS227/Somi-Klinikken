@@ -29,7 +29,7 @@ function formatDate(dateStr: string | null | undefined) {
 }
 
 export default async function BloggPage() {
-  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
+  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; reelId?: string | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
 
   try {
     const payload = await getPayload({ config })
@@ -111,7 +111,7 @@ export default async function BloggPage() {
                     )}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
                       <span style={{ fontSize: 13, color: 'rgba(56,56,56,0.5)' }}>
-                        {post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
+                        {post.reelId ? '▶ Video · ' : ''}{post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
                       </span>
                       <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600 }}>Les mer →</span>
                     </div>
