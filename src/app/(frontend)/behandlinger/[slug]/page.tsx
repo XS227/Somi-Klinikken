@@ -2,6 +2,7 @@ import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { LocalTreatmentInfo } from '@/components/LocalTreatmentInfo'
 import { TreatmentVideos } from '@/components/TreatmentVideos'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { relatedForTreatment } from '@/lib/internalLinks'
@@ -154,14 +155,16 @@ export default async function BehandlingPage({ params }: Props) {
                 borderRadius: 999, background: '#383838', color: '#fff',
                 border: 'none', fontWeight: 600, textDecoration: 'none', fontSize: 15,
               }}>
-                Book gratis konsultasjon
+                {slug === 'harfjerning-voks-elektrolyse' ? 'Bestill time' : 'Book gratis konsultasjon'}
               </a>
-              <a href="/priser" className="btn btn--ghost">Se priser</a>
+              <a href={slug === 'permanent-makeup' ? '#microblading' : slug === 'harfjerning-voks-elektrolyse' ? '#brasiliansk-voksing' : '/priser'} className="btn btn--ghost">Se priser</a>
             </div>
           </div>
         </section>
 
         <div className="container" style={{ maxWidth: 820, marginTop: 56 }}>
+
+          <LocalTreatmentInfo slug={slug} />
 
           {d.laserConsultation && d.videos ? (
             <div className="consult-video">
@@ -185,7 +188,7 @@ export default async function BehandlingPage({ params }: Props) {
               <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
               )}
-              {d.videos && <TreatmentVideos videos={d.videos.slice(0, 1)} />}
+              {d.videos && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(0, 1)} />}
             </>
           )}
 
@@ -214,7 +217,11 @@ export default async function BehandlingPage({ params }: Props) {
           {/* Hva er behandlingen */}
           <section className={slug === 'permanent-makeup' || slug === 'klassisk-hudpleie' ? styles.pair : undefined} style={{ marginBottom: 48 }}>
             <div>
-              <h2 className="h2" style={{ marginBottom: 16 }}>Hva er {d.title.split('–')[0].trim().toLowerCase()}?</h2>
+              <h2 className="h2" style={{ marginBottom: 16 }}>
+                {slug === 'harfjerning-voks-elektrolyse'
+                  ? 'Hva er forskjellen på voksing og elektrolyse?'
+                  : slug === 'permanent-makeup' ? 'Hva er permanent makeup?' : `Hva er ${d.title.split('–')[0].trim().toLowerCase()}?`}
+              </h2>
               <p style={{ fontSize: 17, lineHeight: 1.75 }}>{d.hvaSer}</p>
             </div>
             {slug === 'permanent-makeup' && (
@@ -293,7 +300,7 @@ export default async function BehandlingPage({ params }: Props) {
             </ol>
           </section>
 
-          {d.videos && d.videos.length > 1 && <TreatmentVideos videos={d.videos.slice(1)} />}
+          {d.videos && d.videos.length > 1 && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(1)} />}
 
           {/* Før / Under / Etter */}
           <section style={{ marginBottom: 48 }}>

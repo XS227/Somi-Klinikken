@@ -9,24 +9,35 @@ import config from '@payload-config'
 import './styles.css'
 
 export const metadata: Metadata = {
-  title: 'Hudklinikk i Sandnes: hudpleie, laser og permanent makeup | SOMI',
+  title: 'SOMI Klinikken | Hudklinikk i Sandnes – hudpleie, bryn og laser',
   description:
-    'SOMI Klinikken i Sandnes: medisinsk hudpleie, laser tatoveringsfjerning, laser hårfjerning, bryn og vipper, injeksjoner. Gratis konsultasjon – book time online.',
+    'Besøk SOMI Klinikken i Langgata 31 i Sandnes. Se priser for hudpleie, microblading, brasiliansk voksing og laser, eller bestill en gratis konsultasjon.',
   openGraph: {
     type: 'website',
+    siteName: 'SOMI Klinikken',
+    url: 'https://somiklinikken.no/',
     title: 'SOMI Klinikken – hudklinikk i Sandnes',
     description:
       'Medisinsk hudpleie, laser, bryn og vipper og permanent makeup i Langgata 31, Sandnes. Gratis konsultasjon.',
     images: ['/img/brand/logo.png'],
   },
   alternates: {
-    canonical: 'https://somiklinikken.no',
+    canonical: 'https://somiklinikken.no/',
   },
 }
 
 export const revalidate = 60
 
 const BOOKING_URL = '/booking'
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SOMI Klinikken',
+  alternateName: 'SOMI',
+  url: 'https://somiklinikken.no/',
+  inLanguage: 'nb-NO',
+}
 
 // Mest ettersøkt i Sandnes (Search Console 26.06–25.09.2026) – hver intensjon får én tydelig landingsside.
 const topCategories: {
@@ -131,6 +142,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <main>
 
@@ -250,7 +262,7 @@ export default async function HomePage() {
               ))}
             </div>
             <p style={{ marginTop: 20, fontSize: 14, lineHeight: 1.8, color: 'rgba(56,56,56,.7)', maxWidth: '72ch' }}>
-              Mest etterspurt hos oss i Sandnes:{' '}
+              Se også behandlingene våre i Sandnes:{' '}
               {PRIORITY_TREATMENTS.map((s, i) => (
                 <React.Fragment key={s}>
                   {i > 0 && (i === PRIORITY_TREATMENTS.length - 1 ? ' og ' : ', ')}

@@ -743,3 +743,17 @@ html, body { overflow-x: clip; }
 .consult-video > section { margin-bottom: 0 !important; }
 .consult-video > div { margin-bottom: 0 !important; }
 [data-treatment-card][hidden] { display: none !important; }
+
+/* Portrait Lipblush clips and posters share the same clockwise rotation.
+   Keep the play button upright and the full frame visible. */
+.treatment-video--right .svp__stage { max-width: 760px; }
+.treatment-video--right .svp__frame { width: 100%; max-width: none; max-height: none; aspect-ratio: 16 / 9; }
+.treatment-video--right .svp__frame video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56.25%;
+  height: calc(100% * 16 / 9);
+  transform: translate(-50%, -50%) rotate(90deg);
+  object-fit: contain;
+}

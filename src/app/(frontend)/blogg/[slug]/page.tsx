@@ -235,6 +235,13 @@ export default async function BloggPostPage({ params }: Props) {
                   {post.excerpt}
                 </p>
               )}
+              {post.slug === 'microblading-sandnes' && (
+                <p style={{ marginTop: 16 }}>
+                  <a href="/behandlinger/permanent-makeup#microblading" style={{ textDecoration: 'underline' }}>
+                    Se pris, varighet og konsultasjon for microblading i Sandnes
+                  </a>
+                </p>
+              )}
             </div>
             {post.slug === 'permanent-makeup-naturlige-bryn' && (
               <Image src="/img/somi/bryn-detalj.webp" alt="Nærbilde av arbeid med øyenbryn hos SOMI" width={680} height={1020} sizes="(max-width: 660px) 100vw, 230px" />

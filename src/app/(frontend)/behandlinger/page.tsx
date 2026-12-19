@@ -64,7 +64,7 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'permanent-makeup',
-    title: 'Permanent makeup',
+    title: 'Microblading og permanent makeup',
     desc: 'Microblading, Powder Brows, Lipblush og Eyeliner – naturlige resultater tilpasset deg.',
     icon: '✨',
   },
@@ -107,8 +107,8 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'harfjerning-voks-elektrolyse',
-    title: 'Hårfjerning voks/elektrolyse',
-    desc: 'Rask og skånsom voksbehandling og elektrolyse for alle hudtyper.',
+    title: 'Brasiliansk voksing og annen hårfjerning',
+    desc: 'Se priser for brasiliansk voksing, kombinasjoner med andre områder og informasjon om elektrolyse.',
     icon: '✂️',
   },
 ]
