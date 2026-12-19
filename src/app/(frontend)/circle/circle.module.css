@@ -43,7 +43,10 @@
 }
 .photo {
   position: relative;
-  min-height: 32vh;
+  height: clamp(45vw, 45svh, 80vw);
+}
+.photo img {
+  object-position: center top;
 }
 .card {
   background: #f6f3ef;
@@ -87,6 +90,9 @@
   padding: 0 8px 0 0;
 }
 @media (min-width: 800px) {
+  .photo {
+    height: auto;
+  }
   .split {
     grid-template-columns: 44% 1fr;
     min-height: 78vh;
