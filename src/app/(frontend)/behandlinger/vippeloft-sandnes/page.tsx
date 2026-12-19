@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { TreatmentVideos } from '@/components/TreatmentVideos'
+import type { TreatmentVideo } from '@/lib/content/behandlinger'
 
 export const metadata: Metadata = {
   title: 'Vippeløft i Sandnes – Pris 1 140 kr | SOMI Klinikken',
@@ -12,6 +14,11 @@ const choices = [
   {name:'Vippeløft inkl. farge og lashfiller',duration:'1 time',price:'1 140 kr'},
   {name:'Browlamination + vippeløft, inkl. farge',duration:'1 time 30 min',price:'1 690 kr'},
   {name:'Brynstyling (form, farge, voks) + vippeløft inkl. farge',duration:'1 time 15 min',price:'1 480 kr'},
+]
+
+const videos: TreatmentVideo[] = [
+  { src: '/v/behandling/vippeloft-og-brynstyling.mp4', poster: '/img/video/vippeloft-og-brynstyling.webp', heading: 'Vippeløft og brynstyling', caption: 'Vippeløft kombinert med brynstyling. Se kombinasjonene og prisene under.' },
+  { src: '/v/behandling/lashlift-farge-lashfiller.mp4', poster: '/img/video/lashlift-farge-lashfiller.webp', heading: 'Vippeløft med farge og lashfiller', caption: 'Slik kan vippeløft med farge og lashfiller se ut. Resultatet avhenger av dine egne vipper.' },
 ]
 
 export default function VippeloftSandnes() {
@@ -34,6 +41,7 @@ export default function VippeloftSandnes() {
           </div>)}
         </div>
       </section>
+      <div style={{marginTop:44}}><TreatmentVideos videos={videos} heading="Se fra klinikken" /></div>
       <section style={{marginTop:44,padding:25,background:'#f4e3dc',borderRadius:18}}>
         <h2 className="h2" style={{marginTop:0}}>Spørsmål før du bestiller?</h2>
         <p style={{lineHeight:1.7}}>Velg behandlingen i kalenderen, eller kontakt SOMI hvis du ønsker hjelp til å finne riktig kombinasjon. Resultat og egnethet avhenger av dine egne vipper og behov.</p>

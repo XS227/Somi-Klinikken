@@ -1,6 +1,7 @@
 import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { TreatmentVideos } from '@/components/TreatmentVideos'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { relatedForTreatment } from '@/lib/internalLinks'
 import Image from 'next/image'
@@ -177,6 +178,8 @@ export default async function BehandlingPage({ params }: Props) {
               <p style={{ fontSize: 15, lineHeight: 1.7, color: '#4f4f4f', marginTop: 14, alignSelf: 'flex-start' }}>{d.video.caption}</p>
             </section>
           )}
+
+          {d.videos && <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />}
 
           {/* Hva er behandlingen */}
           <section style={{ marginBottom: 48 }}>

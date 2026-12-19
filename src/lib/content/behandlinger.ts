@@ -21,7 +21,11 @@ export type BehandlingData = {
   sammenligningLink?: { slug: string; title: string }
   beforeAfter?: { src: string; alt: string; heading: string; caption: string }
   video?: { src: string; heading: string; caption: string }
+  /** Flere korte klipp (stående 9:16). Vises under hovedvideoen. */
+  videos?: TreatmentVideo[]
 }
+
+export type TreatmentVideo = { src: string; poster: string; heading: string; caption: string; captions?: string }
 
 export const peelingSammenligning = {
   title: 'Hva er forskjellen på PRX-T33 og BioRePeel CL3?',
@@ -187,6 +191,20 @@ export const behandlingerData: Record<string, BehandlingData> = {
     heroDesc: 'Hos SOMI Klinikken er målet at du skal oppnå et resultat du er fornøyd med – med teknikk tilpasset din hudtype og ditt ansikt.',
     hvaSer: 'Permanent makeup er en kosmetisk behandling der pigment festes i hudens øvre lag for å etterligne naturlig sminke. Vi tilbyr Microblading (hårstrek-metoden), Powder Brows (pudder-look) og Lipblush.',
     hvemPasser: 'Permanent makeup passer for deg som ønsker å spare tid på daglig sminke, har sparse eller ujevne bryn, eller som ønsker en friskere og mer definert look. Microblading passer best for tørr hud, mens Powder Brows passer alle hudtyper.',
+    videos: [
+      {
+        src: '/v/behandling/lipblush.mp4',
+        poster: '/img/video/lipblush.webp',
+        heading: 'Lipblush hos SOMI',
+        caption: 'Et glimt fra en lipblush-behandling. Resultatet varierer fra person til person, og vi vurderer alltid egnethet på en konsultasjon først.',
+      },
+      {
+        src: '/v/behandling/lipblush-healed-2-years.mp4',
+        poster: '/img/video/lipblush-healed-2-years.webp',
+        heading: 'Lipblush – tilhelet resultat',
+        caption: 'Slik kan et tilhelet resultat se ut. Utseendet over tid avhenger av hud, pigment og pleie.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Katarina tegner opp fasong og diskuterer ønsket farge og teknikk.',
       'Numbing-krem påføres i 20–30 minutter.',
@@ -398,6 +416,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
     heroDesc: 'Hos SOMI Klinikken tilbyr vi medisinsk hudpleie med behandlinger som gir dokumentert effekt på hudens struktur og utseende.',
     hvaSer: 'Medisinsk hudpleie bruker aktive ingredienser og avanserte teknikker med dokumentert effekt på hudens struktur, pigmentering og aldring. Vi tilbyr PRX-T33, microneedling, kjemisk peel og mer.',
     hvemPasser: 'Medisinsk hudpleie passer for deg med rosacea, hyperpigmentering, akne, arr eller tegn på aldring. Emma vurderer din hud og anbefaler riktig behandling.',
+    videos: [
+      {
+        src: '/v/behandling/microneedling-season-is-up.mp4',
+        poster: '/img/video/microneedling-season-is-up.webp',
+        heading: 'Microneedling hos SOMI',
+        caption: 'Et kort klipp fra en microneedling-behandling. Book gratis konsultasjon, så ser vi på huden din sammen.',
+      },
+    ],
     steps: [
       'Konsultasjon med Face Mapping-analyse.',
       'Behandlingsplan tilpasset din hudtype.',

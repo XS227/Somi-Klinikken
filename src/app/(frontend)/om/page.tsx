@@ -1,3 +1,4 @@
+import { TreatmentVideos } from '@/components/TreatmentVideos'
 import React from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -100,6 +101,17 @@ export default function OmPage() {
               <div style={{ fontSize: 13, color: 'rgba(56,56,56,0.62)', marginTop: 6, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{label}</div>
             </div>
           ))}
+        </div>
+
+        {/* Fra klinikken – videoer */}
+        <div className="reveal" style={{ marginBottom: 64, maxWidth: 560 }}>
+          <TreatmentVideos
+            heading="Fra klinikken"
+            videos={[
+              { src: '/v/behandling/open-somi-with-katarina.mp4', poster: '/img/video/open-somi-with-katarina.webp', heading: 'Åpne SOMI med Katarina', caption: 'Et glimt fra SOMI Klinikken i Sandnes.' },
+              { src: '/v/behandling/lev-livet-saktere.mp4', poster: '/img/video/lev-livet-saktere.webp', heading: 'Lev litt saktere', caption: 'Fra SOMI Klinikken i Sandnes.' },
+            ]}
+          />
         </div>
 
         {/* 5. CTA */}
