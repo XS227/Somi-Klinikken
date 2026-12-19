@@ -34,10 +34,9 @@ export default async function Circle({ searchParams }: { searchParams: Promise<{
       </div>
       <section className={styles.page}>
         <Image
-          src="/img/brand/somi-o.png"
+          src="/img/brand/somi-o.png?v=2" unoptimized
           width={54}
           height={54}
-          style={{ borderRadius: '50%' }}
           alt=""
         />
         <h1>SOMI Circle</h1>

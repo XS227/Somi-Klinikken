@@ -103,7 +103,7 @@ export default function Receptionist() {
     <div className="somi-rcp" onKeyDown={(e) => e.key === 'Escape' && open && close()}>
       <style>{`
         .somi-rcp{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-        .somi-rcp__btn{width:58px;height:58px;padding:0;flex:none;border-radius:50%;border:2px solid white;background:#a32d43 url('/img/brand/somi-o.png') center/cover;background-blend-mode:luminosity;color:white;font:600 14px system-ui;cursor:pointer;box-shadow:0 4px 18px #38212638}
+        .somi-rcp__btn{width:58px;height:58px;padding:0;flex:none;border-radius:50%;border:2px solid white;background:#fff url('/img/brand/somi-o.png?v=2') center/88% no-repeat;color:white;font:600 14px system-ui;cursor:pointer;box-shadow:0 4px 18px #38212638}
         .somi-rcp__btn[aria-expanded=true]{background:#383838}
         .somi-rcp__shortcuts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-weight:600;text-decoration:underline}
         .somi-rcp__btn:focus-visible,.somi-rcp__send:focus-visible,.somi-rcp__x:focus-visible,.somi-rcp input:focus-visible{outline:3px solid #DDB3B3;outline-offset:2px}
@@ -125,7 +125,7 @@ export default function Receptionist() {
       {open && (
         <div className="somi-rcp__panel" role="dialog" aria-label="Spør SOMI Klinikken">
           <div className="somi-rcp__head">
-            <span>Spør SOMI</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span aria-hidden style={{ width: 26, height: 26, background: "url('/img/brand/somi-o.png?v=2') center/contain no-repeat" }} />Spør SOMI</span>
             <button type="button" className="somi-rcp__x" aria-label="Lukk" onClick={close}>
               ×
             </button>
