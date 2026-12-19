@@ -163,7 +163,8 @@ export default async function BehandlingPage({ params }: Props) {
 
         <div className="container" style={{ maxWidth: 820, marginTop: 56 }}>
 
-          {d.laserConsultation && (
+          {d.laserConsultation && d.videos ? (
+            <div className="consult-video">
             <section aria-labelledby="laser-konsultasjon" style={{ marginBottom: 48, padding: 'clamp(20px,4vw,32px)', borderRadius: 24, background: '#F4E3DC', color: '#383838' }}>
               <div className="kicker">Et godt sted å starte</div>
               <h2 id="laser-konsultasjon" className="h2" style={{ marginTop: 8, marginBottom: 14 }}>Gratis konsultasjon og testskudd</h2>
@@ -171,6 +172,21 @@ export default async function BehandlingPage({ params }: Props) {
               <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
               <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
+              <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />
+            </div>
+          ) : (
+            <>
+              {d.laserConsultation && (
+            <section aria-labelledby="laser-konsultasjon" style={{ marginBottom: 48, padding: 'clamp(20px,4vw,32px)', borderRadius: 24, background: '#F4E3DC', color: '#383838' }}>
+              <div className="kicker">Et godt sted å starte</div>
+              <h2 id="laser-konsultasjon" className="h2" style={{ marginTop: 8, marginBottom: 14 }}>Gratis konsultasjon og testskudd</h2>
+              <p style={{ fontSize: 17, lineHeight: 1.75 }}>Vi vurderer huden og pigmentet sammen med deg. Hvis du ønsker, kan du få et gratis testskudd under konsultasjonen, etter behandlerens vurdering.</p>
+              <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
+              <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
+            </section>
+              )}
+              {d.videos && <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />}
+            </>
           )}
 
           {/* Video (valgfritt) */}
@@ -194,7 +210,6 @@ export default async function BehandlingPage({ params }: Props) {
             </section>
           )}
 
-          {d.videos && <TreatmentVideos videos={d.videos} heading="Se fra klinikken" />}
 
           {/* Hva er behandlingen */}
           <section className={slug === 'permanent-makeup' || slug === 'klassisk-hudpleie' ? styles.pair : undefined} style={{ marginBottom: 48 }}>

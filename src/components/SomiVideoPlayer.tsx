@@ -6,7 +6,7 @@ import type { SomiVideo } from '@/lib/content/videos'
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 /** Egen SOMI-videospiller: stor stående spiller med spilleliste. Ingen autoplay; lyd styres av brukeren. */
-export function SomiVideoPlayer({ videos, heading, intro }: { videos: SomiVideo[]; heading?: string; intro?: string }) {
+export function SomiVideoPlayer({ videos, heading, intro, compact }: { videos: SomiVideo[]; heading?: string; intro?: string; compact?: boolean }) {
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
@@ -31,7 +31,7 @@ export function SomiVideoPlayer({ videos, heading, intro }: { videos: SomiVideo[
   const go = (n: number) => setI((n + videos.length) % videos.length)
 
   return (
-    <section className="svp" aria-label={heading ?? 'SOMI video'}>
+    <section className={`svp${compact ? ' svp--compact' : ''}`} aria-label={heading ?? 'SOMI video'}>
       {heading && <h2 className="h2" style={{ marginBottom: 8 }}>{heading}</h2>}
       {intro && <p className="muted" style={{ margin: '0 0 20px', maxWidth: '60ch' }}>{intro}</p>}
       <div className="svp__grid">
@@ -81,7 +81,7 @@ export function SomiVideoPlayer({ videos, heading, intro }: { videos: SomiVideo[
           </div>
         </div>
 
-        <div className="svp__list">
+        {(!compact || videos.length > 1) && <div className="svp__list">
           <div className="svp__tags" role="group" aria-label="Filtrer videoer">
             {tags.map((tag) => (
               <button key={tag} type="button" className={tag === filter ? 'is-on' : ''} aria-pressed={tag === filter} onClick={() => setFilter(tag)}>{tag}</button>
@@ -98,7 +98,7 @@ export function SomiVideoPlayer({ videos, heading, intro }: { videos: SomiVideo[
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
       </div>
     </section>
   )
