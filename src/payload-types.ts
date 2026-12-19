@@ -267,6 +267,14 @@ export interface Post {
   excerpt?: string | null;
   category?: string | null;
   featuredImage?: (string | null) | Media;
+  /**
+   * Del av adressen etter /reel/. Behold store og små bokstaver og siste tegn (også understrek). Videoen lastes først når leseren velger det.
+   */
+  reelId?: string | null;
+  /**
+   * For eksempel laser-harfjerning. Artikkelen vises under «Nytt fra SOMI» på disse behandlingssidene.
+   */
+  relatedTreatments?: string[] | null;
   content: {
     root: {
       type: string;
@@ -915,6 +923,8 @@ export interface PostsSelect<T extends boolean = true> {
   excerpt?: T;
   category?: T;
   featuredImage?: T;
+  reelId?: T;
+  relatedTreatments?: T;
   content?: T;
   published?: T;
   slug?: T;

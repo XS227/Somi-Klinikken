@@ -1,9 +1,9 @@
 .somi-nav {
-  background: #383838;
-  color: #ffffff;
+  background: #3e3538;
+  color: #f9f3f2;
 }
 .somi-nav .nav__scroll {
-  padding: 56px 20px 28px;
+  padding: 28px 20px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -15,32 +15,23 @@
   padding: 9px 12px;
   border-radius: 8px;
 }
-.somi-nav a:hover {
-  background: #ffffff1f;
-}
+.somi-nav a:hover,
 .somi-nav a[aria-current] {
-  background: #ddb3b3;
-  color: #383838;
-  opacity: 1;
+  background: #ffffff17;
 }
 .somi-nav-brand {
   margin: 0 0 16px;
 }
-.somi-nav-brand {
-  padding: 0 !important;
-}
-.somi-nav-brand img {
+.somi-nav-brand span {
   display: block;
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  letter-spacing: 0.13em;
 }
 .somi-nav-brand small {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 0.28em;
-  color: #e8e6e4;
+  opacity: 0.7;
 }
 .somi-nav details {
   margin: 8px 0;
@@ -51,7 +42,8 @@
   font-size: 14px;
 }
 .somi-nav details a {
-  font-size: 14px;
+  font-size: 13px;
+  opacity: 0.85;
   margin-left: 14px;
 }
 .somi-nav footer {
@@ -61,29 +53,22 @@
   font-size: 13px;
 }
 .somi-nav footer small {
-  font-size: 12px;
   display: block;
   padding-left: 12px;
-  color: #e8e6e4;
+  opacity: 0.65;
 }
 .somi-panel {
-  --somi-ink: #383838;
-  --somi-muted: #5f5a57;
-  --somi-line: #e8e6e4;
-  --somi-accent: #ddb3b3;
-  --somi-accent-hover: #d2a2a2;
-  --somi-beige: #ede5dd;
-  --somi-grey: #e8e6e4;
+  --somi-ink: #382e32;
+  --somi-muted: #776a70;
+  --somi-line: #e9dfe2;
+  --somi-brand: #784c5c;
   color-scheme: light;
   color: var(--somi-ink);
-  background: #ffffff;
+  background: #faf7f7;
   padding: clamp(20px, 4vw, 58px);
   min-height: 100vh;
   font:
-    16px/1.6 Corbel,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
+    15px/1.6 system-ui,
     sans-serif;
 }
 .somi-panel * {
@@ -116,10 +101,7 @@
   margin: 12px 0;
 }
 .somi-panel a {
-  color: var(--somi-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--somi-accent);
-  text-decoration-thickness: 2px;
+  color: var(--somi-brand);
   text-underline-offset: 4px;
 }
 .somi-panel button,
@@ -133,29 +115,13 @@
   border-radius: 30px;
   padding: 12px 22px;
   cursor: pointer;
-  min-height: 44px;
-  background: var(--somi-accent);
-  color: var(--somi-ink);
-  font-weight: 600;
+  background: var(--somi-brand);
+  color: white !important;
   text-decoration: none;
   display: inline-flex;
   gap: 20px;
   align-items: center;
   justify-content: center;
-}
-.somi-panel button:hover:not(:disabled),
-.somi-primary:hover {
-  background: var(--somi-accent-hover);
-}
-.somi-panel button.somi-secondary,
-.somi-secondary {
-  background: transparent;
-  color: var(--somi-ink);
-  border: 1.5px solid var(--somi-ink);
-  font-weight: 500;
-}
-.somi-panel button.somi-secondary:hover:not(:disabled) {
-  background: var(--somi-grey);
 }
 .somi-panel button:disabled {
   opacity: 0.5;
@@ -163,8 +129,7 @@
 }
 .somi-panel :focus-visible,
 .somi-nav :focus-visible {
-  outline: 3px solid #383838;
-  box-shadow: 0 0 0 6px #ddb3b3;
+  outline: 3px solid #b68c9b;
   outline-offset: 4px;
 }
 .somi-panel-hero {
@@ -176,8 +141,7 @@
   border-bottom: 1px solid var(--somi-line);
 }
 .somi-eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
+  font-size: 10px;
   letter-spacing: 0.16em;
   font-weight: 600;
 }
@@ -192,7 +156,7 @@
   flex-direction: column;
   padding: 20px;
   border-radius: 14px;
-  background: var(--somi-beige);
+  background: #f0e9eb;
   text-decoration: none;
   color: var(--somi-ink);
 }
@@ -231,12 +195,12 @@
   padding: 24px;
   border: 1px solid var(--somi-line);
   border-radius: 16px;
-  background: #ffffff;
+  background: #fffdfd;
 }
 .somi-card-number {
   display: block;
-  color: var(--somi-muted);
-  font-size: 12px;
+  color: #a9949c;
+  font-size: 11px;
   margin-bottom: 18px;
 }
 .somi-card p {
@@ -281,29 +245,26 @@
   gap: 36px;
   padding: 32px;
   border-radius: 22px;
-  background: var(--somi-beige);
+  background: #eee4e7;
   margin: 40px 0;
   scroll-margin-top: 80px;
 }
 .somi-agent-mark {
+  display: block;
   width: 50px;
   height: 50px;
-  display: grid;
-  place-items: center;
-  background: #383838;
-  border-radius: 14px;
-  overflow: hidden;
+  background: url('/img/brand/somi-o.png?v=2') center/contain no-repeat;
   margin-bottom: 20px;
 }
 .somi-agent-intro small {
   display: block;
   color: var(--somi-muted);
-  font-size: 12px;
+  font-size: 11px;
   margin-top: 18px;
 }
 .somi-agent-work {
   padding: 24px;
-  background: #ffffff;
+  background: #fffdfd;
   border-radius: 14px;
 }
 .somi-agent-work label {
@@ -316,7 +277,7 @@
 .somi-agent-work select {
   width: 100%;
   color: var(--somi-ink);
-  border: 1px solid #8c8580;
+  border: 1px solid #d9c9cf;
   background: white;
   border-radius: 8px;
   padding: 10px 12px;
@@ -345,28 +306,27 @@
 }
 .somi-badge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 10px;
   border-radius: 20px;
   padding: 3px 9px;
-  background: var(--somi-grey);
-  color: var(--somi-ink);
+  background: #f5e9d6;
+  color: #77551f;
   margin-bottom: 16px;
 }
 .somi-badge-available {
-  background: var(--somi-accent);
-  color: var(--somi-ink);
+  background: #e4eee7;
+  color: #3e604a;
 }
 .somi-badge-configured,
 .somi-badge-external {
-  background: var(--somi-beige);
-  color: var(--somi-ink);
-  border: 1px solid #c9bfb4;
+  background: #eee9f2;
+  color: #625472;
 }
 .somi-panel-footer {
   border-top: 1px solid var(--somi-line);
   padding-top: 24px;
   margin-top: 42px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--somi-muted);
   display: flex;
   justify-content: space-between;
@@ -418,7 +378,7 @@
 .somi-seo-change {
   display: block;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--somi-muted);
 }
 .somi-seo-change.is-up,
@@ -434,7 +394,7 @@
   padding: 18px 20px 12px;
   border: 1px solid var(--somi-line);
   border-radius: 16px;
-  background: #ffffff;
+  background: #fffdfd;
 }
 .somi-seo-chart svg {
   display: block;
@@ -442,20 +402,20 @@
   height: 140px;
 }
 .somi-seo-chart rect {
-  fill: #b07a7a;
+  fill: #a8425f;
 }
 .somi-seo-chart figcaption {
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--somi-muted);
 }
 .somi-seo-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--somi-line);
   border-radius: 16px;
-  background: #ffffff;
+  background: #fffdfd;
 }
 .somi-seo-table {
   width: 100%;
@@ -470,7 +430,7 @@
   white-space: nowrap;
 }
 .somi-seo-table th {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--somi-muted);
 }
@@ -494,7 +454,7 @@
   font-size: 13px;
 }
 .somi-seo-note {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--somi-muted);
   max-width: 80ch;
 }
@@ -502,15 +462,4 @@
   .somi-seo-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* Lange navn og etiketter brytes i stedet for å skyve siden sidelengs */
-.somi-panel h1,
-.somi-panel h2,
-.somi-panel h3,
-.somi-card,
-.somi-card-links a,
-.somi-work-list li,
-.somi-stats > * {
-  overflow-wrap: anywhere;
 }

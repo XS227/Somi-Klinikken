@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bestill time | SOMI Klinikken (forhåndsvisning)</title>
+<link rel="icon" type="image/png" href="/img/brand/somi-o.png">
+<link rel="stylesheet" href="booking.css"></head>
+<body>
+<header><div class="wrap"><a href="https://somiklinikken.no/" aria-label="SOMI Klinikken"><img src="/img/brand/somi-klinikken-logo-horizontal.png" alt="SOMI"></a>
+<nav><a href="https://somiklinikken.no/behandlinger">Behandlinger</a><a href="https://somiklinikken.no/team">Team</a><a href="https://somiklinikken.no/priser">Priser</a><a href="https://somiklinikken.no/kontakt">Kontakt</a></nav>
+<button id="mine">Min side</button><a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div></header>
+<main class="wrap">
+<div id="book"><div class="intro"><small>SOMI Klinikken · Sandnes</small><h1>Bestill time</h1><p>Behandlinger og priser er hentet fra SOMI sin prisliste. Ledige tider hentes fra timesystemet når koblingen er på plass.</p><p id="status" class="hint" role="status"></p></div>
+<div class="layout">
+<section class="visit"><h2>Ditt besøk</h2>
+<label for="treatment">Behandling</label><select id="treatment"></select>
+<div class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="duration"></span></div>
+<div class="info"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.5"/></svg><span id="price"></span></div>
+<div class="info"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Langgata 31, Sandnes</span></div>
+</section>
+<section class="planner"><h2>Velg dato og tid</h2><div class="schedule">
+<div><div class="month"><button id="prev" aria-label="Forrige måned">‹</button><strong id="title" aria-live="polite"></strong><button id="next" aria-label="Neste måned">›</button></div>
+<div class="week" aria-hidden="true"><span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span></div>
+<div id="days" aria-label="Datoer"></div></div>
+<div class="right"><h3 id="date" aria-live="polite"></h3><div id="times"></div></div>
+</div>
+<div class="bottom"><div id="summary" aria-live="polite">Velg et klokkeslett</div><button class="primary" id="continue" disabled>Gå videre <span>→</span></button></div>
+</section></div>
+</div>
+<section id="account" hidden>
+ <div class="accountTop"><div><small>SOMI Circle</small><h1 tabindex="-1" id="accountTitle">Min side</h1></div><a class="live" href="/min-side">Åpne Min side ↗</a></div>
+ <div class="profile"><div><h2>Innlogget med Vipps</h2><p id="who"></p></div><span id="badge"></span></div>
+ <div class="columns"><div><h2>Mine timer</h2><p class="hint">Dine avtaler vises her så snart koblingen til timesystemet (Hano) er på plass. Frem til da bestiller du time under.</p><a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div>
+ <div class="preferences"><div class="circleHead"><img class="emblem" src="/img/brand/somi-o.png" width="48" height="48" alt=""><div><small>Kundeklubben</small><h2>SOMI Circle</h2></div></div>
+<p>SOMI Circle er kundeklubben vår i Sandnes. Du velger selv om du vil være medlem, og om du vil høre fra oss på e-post eller SMS.</p>
+<a class="primary" href="/min-side" style="display:inline-block;text-decoration:none">Endre Circle-valg</a></div></div>
+</section>
+<footer><span>Har du spørsmål? <a href="tel:+4792939171">92 93 91 71</a></span><span>Forhåndsvisning av ny timebestilling</span></footer></main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Lukk">×</button>
+<small>SOMI Klinikken</small><h2 id="heading" tabindex="-1">Logg inn</h2><div id="details"></div>
+<div id="login"><p>Logg inn med Vipps for å se Min side og velge om du vil bli med i SOMI Circle. Du trenger ikke logge inn for å bestille som gjest.</p>
+<a class="primary" id="vipps" href="/api/vipps/start?for=customer" style="display:inline-block;text-decoration:none">Logg inn med Vipps</a><button id="guest">Fortsett som gjest</button></div>
+<div id="review" hidden><p id="identity"></p><p id="notice"></p><a class="primary" id="real" href="https://somi.bestille.no/OnCust2/#!/" style="display:inline-block;text-decoration:none">Bestill hos SOMI</a><button id="back">Endre valget</button></div></dialog>
+<script type="module" src="booking.js"></script></body></html>

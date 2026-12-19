@@ -1,3 +1,6 @@
+import styles from '@/components/ClinicPhotos.module.css'
+import circle from '../circle/circle.module.css'
+import Image from 'next/image'
 import React from 'react'
 import type { Metadata } from 'next'
 
@@ -45,6 +48,14 @@ export default function BookingPage() {
           <p style={{ fontSize: 'clamp(16px,2vw,18px)', color: 'rgba(56,56,56,0.72)', maxWidth: '52ch', lineHeight: 1.7 }}>
             Velg behandling og tidspunkt som passer deg. Booking er enkel og trygg – direkte i kalenderen vår.
           </p>
+          <aside className={circle.invite} aria-labelledby="circle-invite">
+            <h2 id="circle-invite">Bli med i SOMI Circle</h2>
+            <p>
+              Kundeklubben vår i Sandnes. Logg inn med Vipps og velg selv om du vil ha nyheter og
+              invitasjoner fra klinikken. Du trenger ikke være medlem for å bestille time.
+            </p>
+            <a className="btn btn--booking" href="/circle">Bli med i Circle</a>
+          </aside>
           <div style={{ marginTop: 20, display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 14, color: 'rgba(56,56,56,0.65)' }}>
             <span>📍 Langgata 31, 4306 Sandnes</span>
             <span>📞 +47 929 39 171</span>
@@ -79,22 +90,18 @@ export default function BookingPage() {
             Vises ikke kalenderen? <a href="https://somi.bestille.no/OnCust2/#!/" target="_blank" rel="noopener noreferrer" style={{color:'#7c4e5c',fontWeight:700,textDecoration:'underline'}}>Åpne timebestillingen i eget vindu</a>.
           </p>
           {/* Fallback contact */}
-          <div style={{
-            marginTop: 32, padding: '28px 32px',
-            borderRadius: 18,
-            background: 'rgba(244,227,220,0.35)',
-            border: '1px solid rgba(221,179,179,0.2)',
-            display: 'grid',
-            gap: 8,
-          }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: 16 }}>Kan du ikke booke online?</p>
-            <p style={{ margin: 0, color: 'rgba(56,56,56,0.72)', fontSize: 15, lineHeight: 1.65 }}>
-              Ring oss på{' '}
-              <a href="tel:+4792939171" style={{ color: '#383838', fontWeight: 600 }}>+47 929 39 171</a>
-              {' '}eller send en e-post til{' '}
-              <a href="mailto:post@somiklinikken.no" style={{ color: '#383838', fontWeight: 600 }}>post@somiklinikken.no</a>
-              {' '}– vi hjelper deg gjerne.
-            </p>
+          <div className={styles.help}>
+            <div>
+              <p style={{ margin: 0, fontWeight: 600, fontSize: 16 }}>Kan du ikke booke online?</p>
+              <p style={{ margin: 0, color: 'rgba(56,56,56,0.72)', fontSize: 15, lineHeight: 1.65 }}>
+                Ring oss på{' '}
+                <a href="tel:+4792939171" style={{ color: '#383838', fontWeight: 600 }}>+47 929 39 171</a>
+                {' '}eller send en e-post til{' '}
+                <a href="mailto:post@somiklinikken.no" style={{ color: '#383838', fontWeight: 600 }}>post@somiklinikken.no</a>
+                {' '}– vi hjelper deg gjerne.
+              </p>
+            </div>
+            <Image src="/img/somi/velkommen.webp" alt="Blomster og SOMI-skilt ved resepsjonen" width={1200} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
           </div>
         </div>
       </section>

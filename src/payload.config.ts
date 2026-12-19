@@ -68,7 +68,7 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: '· SOMI-panelet',
-      icons: { icon: '/branding/logo/logo-transparent-450px.png' },
+      icons: { icon: '/img/brand/somi-o.png?v=2' },
     },
   },
   collections: (

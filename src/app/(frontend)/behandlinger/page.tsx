@@ -4,6 +4,7 @@ import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { TreatmentSearch } from '@/components/TreatmentSearch'
 import { getCmsExcerpts } from '@/lib/somi/treatments'
 
 export const revalidate = 300
@@ -63,7 +64,7 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'permanent-makeup',
-    title: 'Permanent makeup',
+    title: 'Microblading og permanent makeup',
     desc: 'Microblading, Powder Brows, Lipblush og Eyeliner – naturlige resultater tilpasset deg.',
     icon: '✨',
   },
@@ -106,8 +107,8 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'harfjerning-voks-elektrolyse',
-    title: 'Hårfjerning voks/elektrolyse',
-    desc: 'Rask og skånsom voksbehandling og elektrolyse for alle hudtyper.',
+    title: 'Brasiliansk voksing og annen hårfjerning',
+    desc: 'Se priser for brasiliansk voksing, kombinasjoner med andre områder og informasjon om elektrolyse.',
     icon: '✂️',
   },
 ]
@@ -131,6 +132,8 @@ export default async function BehandlingerPage() {
             <a href="/behandlinger/vippeloft-sandnes" style={{display:'inline-flex',alignItems:'center',padding:'10px 18px',border:'1px solid #d6adb3',borderRadius:999,color:'#4b4145',textDecoration:'none'}}>Vippeløft i Sandnes · Se pris og behandling</a>
           </div>
         </header>
+
+        <TreatmentSearch />
 
         <div style={{
           display: 'grid',
@@ -183,14 +186,14 @@ export default async function BehandlingerPage() {
 
             if (cat.comingSoon) {
               return (
-                <div key={cat.slug} style={{ ...cardStyle, opacity: 0.92 }}>
+                <div key={cat.slug} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={{ ...cardStyle, opacity: 0.92 }}>
                   {cardContent}
                 </div>
               )
             }
 
             return (
-              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} style={cardStyle}>
+              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={cardStyle}>
                 {cardContent}
               </a>
             )
