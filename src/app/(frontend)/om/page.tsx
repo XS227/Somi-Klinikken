@@ -139,8 +139,8 @@ export default function OmPage() {
             Book en gratis konsultasjon og finn ut hvilken behandling som passer for deg.
           </p>
           <div className="cta-row" style={{ justifyContent: 'center' }}>
-            <a className="btn" href={BOOKING_URL}
-              style={{ background: '#DDB3B3', borderColor: 'rgba(221,179,179,0.4)', color: '#FFFFFF', fontWeight: 600 }}>
+            <a className="btn btn--accent" href={BOOKING_URL}
+              style={{ fontWeight: 600 }}>
               Book konsultasjon
             </a>
             <a className="btn" href="/behandlinger"
