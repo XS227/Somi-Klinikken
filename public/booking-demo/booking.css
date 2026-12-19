@@ -55,3 +55,4 @@ dialog{max-height:92dvh;width:min(490px,94%);overscroll-behavior:contain}
 #badge::before{content:'';width:20px;height:20px;flex:none;border-radius:50%;background:url('/img/brand/somi-o.png') center/cover;filter:grayscale(1)}
 #badge.member::before{filter:none}
 .preferences #save{background:#383838}
+header img{background:#e7e5e1;border-radius:12px;padding:4px}
