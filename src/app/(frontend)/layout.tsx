@@ -25,37 +25,26 @@ const siteScript = `
     if(h)h.classList.toggle('is-scrolled',window.scrollY>6);
   },{passive:true});
 
-  // Mobile menu
-  function closeMenu(){
-    var btn=document.querySelector('[data-menu-toggle]');
-    var panel=document.querySelector('[data-mobile-panel]');
-    var ov=document.querySelector('[data-mobile-overlay]');
-    if(!btn||!panel)return;
-    btn.setAttribute('aria-expanded','false');
-    panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');
-    if(ov){ov.classList.remove('is-open');ov.setAttribute('aria-hidden','true');}
-    document.body.classList.remove('no-scroll');
+  // Native dialog handles Escape and keeps keyboard focus in the menu.
+  var toggle = document.querySelector('[data-menu-toggle]');
+  var menu = document.querySelector('[data-mobile-panel]');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function(){
+      menu.showModal();
+      menu.scrollTop = 0;
+      menu.querySelector('[data-menu-close]').focus({ preventScroll: true });
+      toggle.setAttribute('aria-expanded','true');
+    });
+    menu.addEventListener('click', function(e){
+      if (e.target.closest('[data-menu-close], a')) menu.close();
+    });
+    menu.addEventListener('close', function(){
+      toggle.setAttribute('aria-expanded','false');
+    });
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', function(e){
+      if (e.matches && menu.open) menu.close();
+    });
   }
-  function openMenu(){
-    var btn=document.querySelector('[data-menu-toggle]');
-    var panel=document.querySelector('[data-mobile-panel]');
-    var ov=document.querySelector('[data-mobile-overlay]');
-    if(!btn||!panel)return;
-    btn.setAttribute('aria-expanded','true');
-    panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');
-    if(ov){ov.classList.add('is-open');ov.setAttribute('aria-hidden','false');}
-    document.body.classList.add('no-scroll');
-  }
-  document.addEventListener('click',function(e){
-    if(e.target.closest('[data-menu-toggle]')){e.preventDefault();
-      var panel=document.querySelector('[data-mobile-panel]');
-      if(panel&&panel.classList.contains('is-open'))closeMenu(); else openMenu();
-      return;}
-    if(e.target.closest('[data-mobile-overlay]')){closeMenu();return;}
-    if(e.target.closest('[data-mobile-panel] a')){closeMenu();}
-  });
-  window.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
-  window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
 
   // Scroll reveal
   var fadeEls=document.querySelectorAll('[data-scroll-fade],.reveal');
@@ -171,7 +160,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
         />
-        <SiteHeader data={headerData} />
+        <SiteHeader data={headerData} phone={phone} instagram={instagram} />
         <LaserCampaignNotice />
         {children}
         <SiteFooter data={footerData} />
