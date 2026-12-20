@@ -144,8 +144,8 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
 
   if (/medlem|circle|min side|vipps|historikk/i.test(message)) {
     return {
-      reply: 'Logg inn med Vipps på Min side for å velge medlemskap og varsler. Du kan også bestille uten medlemskap. Jeg har ikke tilgang til dine timer.',
-      links: [{ label: 'Min side', url: '/min-side' }, { label: 'Om Circle', url: '/circle' }],
+      reply: 'SOMI Circle, kundeklubben vår, bygges ferdig og er ikke åpnet ennå. Du kan bestille time som vanlig. Jeg har ikke tilgang til dine timer.',
+      links: [{ label: 'Bestill time', url: '/booking' }],
       handoff: false,
       topic: 'circle',
     }

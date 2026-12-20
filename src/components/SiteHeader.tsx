@@ -99,7 +99,6 @@ export function SiteHeader({ data, phone, instagram }: { data?: HeaderData; phon
           <div className="somi-menu__links">
             <p className="somi-menu__caption">SOMI Klinikken · Sandnes</p>
             <nav aria-label="Mobilmeny">
-              <a href="/circle">SOMI Circle</a>
               {links.filter(link => link.url !== bookingUrl).map(link => (
                 <React.Fragment key={link.url}>
                   <a href={link.url}>

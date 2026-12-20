@@ -134,10 +134,10 @@ export default function Receptionist() {
             <div className="somi-rcp__m somi-rcp__m--bot">
               {slug
                 ? 'Hei! Jeg kan svare på pris, varighet, forberedelser og hvordan behandlingen foregår.'
-                : 'Hei! Jeg er SOMIs digitale resepsjonist. Hva lurer du på om priser, booking eller medlemskap?'}
+                : 'Hei! Jeg er SOMIs digitale resepsjonist. Hva lurer du på om priser eller booking?'}
             </div>
             <div className="somi-rcp__shortcuts">
-              <a href="/booking">Bestill time</a><a href="/min-side">Min side</a><a href="/circle">SOMI Circle</a>
+              <a href="/booking">Bestill time</a>
             </div>
             {msgs.map((m, i) => (
               <div key={i} className={`somi-rcp__m somi-rcp__m--${m.from}`}>
