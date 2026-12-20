@@ -24,7 +24,7 @@
 
 /* ── Base Reset ────────────────────────────────────────── */
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { min-height: 100%; } /* ikke height: sticky-headeren holdt seg bare første skjermhøyde */
 body {
   margin: 0;
   color: var(--c-text);
