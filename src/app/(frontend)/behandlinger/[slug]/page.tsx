@@ -270,12 +270,12 @@ export default async function BehandlingPage({ params }: Props) {
 
           {/* Fordeler (valgfritt) */}
           {d.fordeler && (
-            <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(107,123,141,0.06)', border: '1px solid rgba(107,123,141,0.18)' }}>
+            <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(221,179,179,0.06)', border: '1px solid rgba(221,179,179,0.18)' }}>
               <h2 className="h2" style={{ marginBottom: 14 }}>Fordeler</h2>
               <ul style={{ paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10, margin: 0 }}>
                 {d.fordeler.map((item, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 16, lineHeight: 1.6 }}>
-                    <span style={{ flexShrink: 0, color: '#6B7B8D', fontWeight: 700, fontSize: 18, lineHeight: 1.3 }}>✓</span>
+                    <span style={{ flexShrink: 0, color: '#383838', fontWeight: 700, fontSize: 18, lineHeight: 1.3 }}>✓</span>
                     {item}
                   </li>
                 ))}
@@ -341,14 +341,14 @@ export default async function BehandlingPage({ params }: Props) {
                   </div>
                 ))}
               </div>
-              <a href="/resultater" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, color: '#6B7B8D', fontWeight: 600 }}>
+              <a href="/resultater" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, color: '#383838', fontWeight: 600 }}>
                 Se alle resultater →
               </a>
             </section>
           )}
 
           {/* Priser */}
-          <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(107,123,141,0.08)', border: '1px solid rgba(107,123,141,0.2)' }}>
+          <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(221,179,179,0.08)', border: '1px solid rgba(221,179,179,0.2)' }}>
             <h2 className="h2" style={{ marginBottom: 10 }}>Priser</h2>
             <p style={{ fontSize: 16, lineHeight: 1.65 }}>
               Se fullstendig prisliste for alle behandlinger hos SOMI Klinikken.
@@ -403,7 +403,7 @@ export default async function BehandlingPage({ params }: Props) {
               <p style={{ fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>{peelingSammenligning.avslutning}</p>
               <a
                 href={`/behandlinger/${d.sammenligningLink.slug}`}
-                style={{ color: '#6B7B8D', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}
+                style={{ color: '#383838', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}
               >
                 Les mer om {d.sammenligningLink.title} →
               </a>
@@ -434,8 +434,8 @@ export default async function BehandlingPage({ params }: Props) {
           {/* CTA bunn */}
           <div style={{
             padding: '36px 32px', borderRadius: 22,
-            background: 'linear-gradient(135deg,rgba(237,229,221,0.6),rgba(107,123,141,0.12))',
-            border: '1px solid rgba(107,123,141,0.2)', display: 'grid', gap: 12,
+            background: 'linear-gradient(135deg,rgba(237,229,221,0.6),rgba(221,179,179,0.12))',
+            border: '1px solid rgba(221,179,179,0.2)', display: 'grid', gap: 12,
           }}>
             <div className="kicker">Klar for neste steg?</div>
             <h2 className="h2" style={{ margin: 0 }}>Book time hos SOMI Klinikken</h2>

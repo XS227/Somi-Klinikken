@@ -757,3 +757,7 @@ html, body { overflow-x: clip; }
   transform: translate(-50%, -50%) rotate(90deg);
   object-fit: contain;
 }
+
+/* Skjemafelt arver merkets kullfarge i stedet for nettleserens svart. */
+input, select, textarea, button { color: #383838; }
+input::placeholder, textarea::placeholder { color: rgba(56, 56, 56, 0.55); }

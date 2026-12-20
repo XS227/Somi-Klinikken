@@ -201,7 +201,7 @@ export default async function HomePage() {
               {/* BOOKING */}
               <a href={BOOKING_URL} style={{
                 display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 8,
-                padding: '20px 14px', borderRadius: 12, background: 'rgba(92,92,92,0.94)',
+                padding: '20px 14px', borderRadius: 12, background: '#383838',
                 border: '1px solid rgba(56,56,56,0.25)', boxShadow: '0 8px 22px rgba(0,0,0,0.08)',
                 textDecoration: 'none', color: '#fff', transition: 'transform 180ms ease',
               }}>

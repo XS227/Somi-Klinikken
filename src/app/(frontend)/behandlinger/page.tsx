@@ -125,7 +125,7 @@ export default async function BehandlingerPage() {
           <p className="muted" style={{ marginTop: 12, maxWidth: '64ch' }}>
             Velg en kategori under for å lese mer om behandlingen, hva du kan forvente og
             hvordan vi jobber. Priser finner du på{' '}
-            <a href="/priser" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>prissiden</a>.
+            <a href="/priser" style={{ color: '#383838', textDecoration: 'underline' }}>prissiden</a>.
           </p>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
             <a className="btn btn--primary" href="/booking">Book time hos SOMI</a>
@@ -162,8 +162,8 @@ export default async function BehandlingerPage() {
                     width: 'fit-content',
                     padding: '5px 9px',
                     borderRadius: 999,
-                    background: 'rgba(107,123,141,0.10)',
-                    color: '#6B7B8D',
+                    background: 'rgba(221,179,179,0.10)',
+                    color: '#383838',
                     fontSize: 11,
                     fontWeight: 700,
                     letterSpacing: '.04em',
@@ -178,7 +178,7 @@ export default async function BehandlingerPage() {
                 <p style={{ fontSize: 14, color: 'rgba(56,56,56,0.68)', lineHeight: 1.55, margin: 0 }}>
                   {excerpts[cat.slug] ?? cat.desc}
                 </p>
-                <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600, marginTop: 4 }}>
+                <span style={{ fontSize: 13, color: '#383838', fontWeight: 600, marginTop: 4 }}>
                   {cat.comingSoon ? 'Mer informasjon kommer' : 'Les mer →'}
                 </span>
               </>
