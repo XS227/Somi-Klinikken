@@ -94,13 +94,13 @@ function openStep(login){
  el('details').hidden=!slot
  if(slot)el('details').textContent=[service().name,short(day)+' '+day.slice(0,4)+' kl. '+slot.time+(service().minutes?' · '+dur(service().minutes):''),'Langgata 31, Sandnes'].join('\n')
  if(!login){
-  el('identity').textContent=account?'Innlogget med Vipps: '+account.phone:'Du fortsetter som gjest. Logg inn med Vipps hvis du vil bli med i SOMI Circle.'
+  el('identity').textContent='Du bestiller som gjest. Innlogging er ikke nødvendig.'
   el('notice').textContent='Timen registreres hos klinikken i timesystemet. Denne forhåndsvisningen bestiller ikke selv.'
  }
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0;el('heading').focus()
 }
-go.onclick=()=>{if(slot)openStep(!account)}
+go.onclick=()=>{if(slot)openStep(false)}
 el('mine').onclick=()=>{
  if(!el('account').hidden)return showBooking()
  if(account)return showAccount()

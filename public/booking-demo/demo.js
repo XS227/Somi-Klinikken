@@ -13,10 +13,6 @@ export async function available({ service, month }) {
   return { connected: body.connected === true, slots: body.slots || [] }
 }
 export async function me() {
-  try {
-    const r = await fetch('/api/booking/me', { cache: 'no-store', credentials: 'same-origin' })
-    return r.ok ? await r.json() : { loggedIn: false }
-  } catch {
-    return { loggedIn: false }
-  }
+  // Innlogging og Min side er skjult mens SOMI Circle bygges ferdig.
+  return { loggedIn: false }
 }
