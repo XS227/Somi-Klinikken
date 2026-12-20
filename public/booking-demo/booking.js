@@ -15,9 +15,22 @@ function btn(text,pressed,action){
  b.onclick=action
  return b
 }
+const STAFF={
+ katarina:['Katarina Hammer','Eier og daglig leder','/img/team/katarina-hammer-permanent-makeup-somi-klinikken.webp'],
+ emma:['Emma','Hudpleier','/img/team/emma-hudpleier-dermalogica-somi-klinikken.webp'],
+ arianna:['Arianna','Laserspesialist','/img/team/arianna-laserspesialist-somi-klinikken.webp'],
+ jane:['Jane','Sykepleier','/img/team/jane-sykepleier-kosmetisk-somi-klinikken.webp']
+}
+function staffName(){const s=STAFF[el('staff').value];return s?s[0]:''}
+function showStaff(){
+ const s=STAFF[el('staff').value]
+ el('staffImg').src=s?s[2]:'/img/brand/somi-o.png?v=2'
+ el('staffRole').textContent=s?s[1]+'. Ønsket behandler sendes videre når koblingen til timesystemet er på plass.':'Vi setter av en behandler som passer til behandlingen.'
+ if(typeof summary==='function')summary()
+}
 function summary(){
  go.disabled=!slot
- el('summary').textContent=slot?short(day)+' kl. '+slot.time+' · '+service().name:'Velg et klokkeslett'
+ el('summary').textContent=slot?short(day)+' kl. '+slot.time+' · '+service().name+(staffName()?' · '+staffName():''):'Velg et klokkeslett'
 }
 function times(){
  el('times').replaceChildren()
@@ -92,7 +105,7 @@ function openStep(login){
  el('guest').hidden=!slot
  el('heading').textContent=login?(slot?'Logg inn eller fortsett':'Logg inn'):'Fullfør hos SOMI'
  el('details').hidden=!slot
- if(slot)el('details').textContent=[service().name,short(day)+' '+day.slice(0,4)+' kl. '+slot.time+(service().minutes?' · '+dur(service().minutes):''),'Langgata 31, Sandnes'].join('\n')
+ if(slot)el('details').textContent=[service().name,short(day)+' '+day.slice(0,4)+' kl. '+slot.time+(service().minutes?' · '+dur(service().minutes):''),(staffName()?'Ønsket behandler: '+staffName():'Behandler: ingen preferanse'),'Langgata 31, Sandnes'].join('\n')
  if(!login){
   el('identity').textContent='Du bestiller som gjest. Innlogging er ikke nødvendig.'
   el('notice').textContent='Timen registreres hos klinikken i timesystemet. Denne forhåndsvisningen bestiller ikke selv.'
@@ -100,6 +113,7 @@ function openStep(login){
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0;el('heading').focus()
 }
+el('staff').onchange=showStaff
 go.onclick=()=>{if(slot)openStep(false)}
 el('mine').onclick=()=>{
  if(!el('account').hidden)return showBooking()
