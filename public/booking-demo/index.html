@@ -3,7 +3,7 @@
 <link rel="icon" type="image/png" href="/img/brand/somi-o.png">
 <link rel="stylesheet" href="booking.css"></head>
 <body>
-<header><div class="wrap"><a href="https://somiklinikken.no/" aria-label="SOMI Klinikken"><img src="/img/brand/somi-klinikken-logo-horizontal.png" alt="SOMI"></a>
+<header><div class="wrap"><a href="https://somiklinikken.no/" aria-label="SOMI Klinikken"><img src="/img/brand/somi-warm-grey.webp?v=2" alt="SOMI"></a>
 <nav><a href="https://somiklinikken.no/behandlinger">Behandlinger</a><a href="https://somiklinikken.no/team">Team</a><a href="https://somiklinikken.no/priser">Priser</a><a href="https://somiklinikken.no/kontakt">Kontakt</a></nav>
 <button id="mine" hidden>Min side</button><a class="live" href="https://somi.bestille.no/OnCust2/#!/">Bestill hos SOMI <span aria-hidden="true">↗</span></a></div></header>
 <main class="wrap">
@@ -11,6 +11,8 @@
 <div class="layout">
 <section class="visit"><h2>Ditt besøk</h2>
 <label for="treatment">Behandling</label><select id="treatment"></select>
+<label for="staff">Behandler</label>
+<div class="person"><img id="staffImg" src="/img/brand/somi-o.png?v=2" alt="" width="70" height="78"><div><select id="staff"><option value="">Ingen preferanse</option><option value="katarina">Katarina Hammer</option><option value="emma">Emma</option><option value="arianna">Arianna</option><option value="jane">Jane</option></select><span id="staffRole">Vi setter av en behandler som passer til behandlingen.</span></div></div>
 <div class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="duration"></span></div>
 <div class="info"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.5"/></svg><span id="price"></span></div>
 <div class="info"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Langgata 31, Sandnes</span></div>
