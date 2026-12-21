@@ -2,7 +2,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { checkOrigin, errorResponse, privateJSON, readBody } from '@/lib/somi/server'
 import { PanelError } from '@/lib/somi/errors'
-import { loadReceptionData, makeRateLimiter, parseRequest, respond } from '@/lib/somi/receptionist'
+import { loadReceptionData, makeRateLimiter, parseRequest } from '@/lib/somi/receptionist'
+import { answer, frontConfig } from '@/lib/somi/front-agent'
 
 export const dynamic = 'force-dynamic'
 // Offentlig, uten innlogging. Ingen meldinger lagres eller logges.
@@ -11,6 +12,8 @@ const allowHour = makeRateLimiter(100, 3_600_000)
 
 export async function POST(req: Request) {
   try {
+    // Av som standard. Slås på med SOMI_FRONT_RECEPTIONIST_ENABLED=true etter godkjenning.
+    if (!frontConfig().enabled) return privateJSON({ error: 'Resepsjonisten er ikke åpnet ennå.' }, 404)
     checkOrigin(req)
     const ip =
       req.headers.get('x-real-ip') ||
@@ -26,8 +29,9 @@ export async function POST(req: Request) {
       throw new PanelError((e as Error).message)
     }
     const payload = await getPayload({ config })
-    const data = await loadReceptionData(payload)
-    return privateJSON(respond(parsed.message, data))
+    const data = await loadReceptionData(payload, parsed.context.slug)
+    const r = await answer(parsed.message, parsed.history, data)
+    return privateJSON({ reply: r.reply, links: r.links, handoff: r.handoff, topic: r.topic })
   } catch (error) {
     return errorResponse(error)
   }
