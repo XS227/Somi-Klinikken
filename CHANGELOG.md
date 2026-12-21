@@ -9,6 +9,11 @@ Utviklingen av somiklinikken.no, nyeste først. Hvert punkt peker til pull reque
 - **Nytt fra SOMI:** 12 artikler med Instagram Reels, med samtykke før innlasting og direktelenke (#203); sitemap oppdateres hver time (#204).
 - **SOMI Circle:** Vipps-innlogging for kunder, Min side, digital resepsjonist (#214); innlogging rett til Circle (#219); tydelig bekreftelse, medlemspanel og invitasjon på booking (#220).
 - **Timebestilling:** interaktiv forhåndsvisning (#197) med ekte behandlinger, priser og Vipps, og et grensesnitt for Hano uten oppdiktede tider (#223).
+- **Rydding og dokumentasjon:** 194 ferdige grener slettet, README, endringslogg, arkitektur og utrullingsguide (#226); `deploy/release.sh` med sikkerhetskopi og automatisk tilbakerulling.
+- **Designrevisjon:** header i varmgrå `#e8e6e4` med omfarget logo (#227); blågrå og plomme fjernet fra offentlige sider, bookingsnarvei og skjemafelt i kullgrå (#228); Profhilo-siden i SOMI-farger med klinikkbilde og SOMI-videospiller i stedet for AI-portrett (#229).
+- **SOMI Circle skjult for nå:** Min side viser bilde, «bygges ferdig» og knapp til booking, uten Vipps; `/circle` sendes til Min side; invitasjon og meny-lenker fjernet (#230).
+- **Booking-demo:** valg av behandler (Katarina Hammer, Emma, Arianna, Jane; ønske, ikke filtrering) og logo uten skygge (#231); fast header (#232).
+- **Fast header på hele siden:** `html, body` får `min-height` i stedet for `height: 100%`, så headeren følger med nedover forsiden (#233).
 - **Merkevare:** kullgrå primærknapper, dempet rosa som aksent (#201); header-logo i varmgrått (#202, #205, #208–#210); logoens rosa O til Circle, resepsjonist, agent og favicon (#207, #221, #224).
 - **SEO:** forside, microblading og brasiliansk voksing (#217, #225).
 - **SOMI-panelet:** OAuth-sikring og Vipps-krav før samtykke; veiledning for merkevare i `CLAUDE.md`.
