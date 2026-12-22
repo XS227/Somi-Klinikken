@@ -93,6 +93,13 @@ export const modules: PanelModule[] = [
     ],
   },
   {
+    id: 'tripletex',
+    label: 'Tripletex',
+    description: 'Kontroller regnskapskoblingen og hent månedstall. Kun lesing.',
+    capability: 'settings',
+    links: [{ label: 'Åpne Tripletex', href: '/api/somi/tripletex' }],
+  },
+  {
     id: 'settings',
     label: 'Medarbeidere og oppsett',
     description: 'Personlige roller, kundetilgang, tilkoblinger og endringslogg.',
