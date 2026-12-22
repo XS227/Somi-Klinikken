@@ -1,5 +1,5 @@
 import { payroll } from './payroll'
-import { configuration } from './tripletex'
+import { payrollConnection, configuration } from './tripletex'
 import { can, type Capability } from './access'
 import { panelOverview } from './overview'
 import { seoSummary } from './seo'
@@ -26,7 +26,7 @@ export const agentTools: Tool[] = [
   ...(process.env.SI_PAYROLL_DIR ? [{
     name: 'prepare_payroll',
     capability: 'settings' as const,
-    description: 'Klargjør lokale lønnsutkast fra bekreftede timer for YYYY-MM. Godkjenning kun i Tripletex-panelet.',
+    description: 'Hent godkjente timer direkte fra Tripletex når aktivert og klargjør lønnsutkast for YYYY-MM. Godkjenning kun i Tripletex-panelet.',
     inputSchema: schema({ month: string }, ['month']),
     write: true,
   }] : []),
@@ -249,7 +249,7 @@ export async function callTool(
     const month = textArg(args, 'month', 7, true)
     if (!cfg) throw new PanelError('Koble til Tripletex først.')
     try {
-      const result = await payroll(cfg, month, 'prepare', String(ctx.user.id))
+      const result = await payroll(cfg, month, 'prepare', String(ctx.user.id), '', '', () => payrollConnection(cfg))
       return { month, state: result?.state }
     } catch { throw new PanelError('Kontroller timelisten i Tripletex-panelet.') }
   }

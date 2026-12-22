@@ -16,7 +16,7 @@ export function configuration(
   return { env: mode, token, company }
 }
 
-export function client(config: Config, request: typeof fetch = fetch) {
+function connection(config: Config, request: typeof fetch = fetch) {
   const base = hosts[config.env]
   let cached: Promise<string> | undefined
   let until = 0
@@ -31,6 +31,7 @@ export function client(config: Config, request: typeof fetch = fetch) {
       if (response.status === 401) cached = undefined
       throw Error('Tripletex avviste forespørselen')
     }
+    if (path.endsWith('/:addSpecification')) return {}
     return response.json()
   }
   async function session() {
@@ -43,7 +44,7 @@ export function client(config: Config, request: typeof fetch = fetch) {
     if (typeof token !== 'string' || !token) throw Error('Mangler økt')
     return 'Basic ' + Buffer.from('0:' + token).toString('base64')
   }
-  return async (month?: string) => {
+  return async () => {
     if (!cached || Date.now() >= until) {
       until = Date.now() + 3540000
       cached = session().catch((error) => {
@@ -54,6 +55,21 @@ export function client(config: Config, request: typeof fetch = fetch) {
     const headers = { Authorization: await cached }
     const me = await json('/token/session/%3EwhoAmI?fields=companyId', { headers })
     if (String(me?.value?.companyId) !== config.company) throw Error('Feil selskap')
+    return async (path: string, query: Record<string,string> = {}, body?: object) =>
+      json(path + (Object.keys(query).length ? '?' + new URLSearchParams(query) : ''), body
+        ? { method:path.endsWith('/:addSpecification')?'PUT':'POST', headers:{...headers,'Content-Type':'application/json'}, body:JSON.stringify(body) }
+        : { headers })
+  }
+}
+
+export function payrollConnection(config: Config, request: typeof fetch = fetch) {
+  return connection(config, request)()
+}
+
+export function client(config: Config, request: typeof fetch = fetch) {
+  const open = connection(config, request)
+  return async (month?: string) => {
+    const get = await open()
     if (!month) return null
     if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(month)) throw Error('Ugyldig måned')
     const end = new Date(month + '-01T00:00:00Z')
@@ -66,7 +82,7 @@ export function client(config: Config, request: typeof fetch = fetch) {
       fields: 'account(number),balanceChange',
       count: '1000',
     })
-    const data = await json('/balanceSheet?' + query, { headers })
+    const data = await get('/balanceSheet?' + query)
     if (
       !Array.isArray(data?.values) ||
       data.values.length >= 1000 ||
