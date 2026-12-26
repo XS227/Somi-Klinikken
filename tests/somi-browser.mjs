@@ -29,7 +29,14 @@ try {
   await page.goto(`${base}/admin`, { waitUntil: 'networkidle' })
   await page.getByRole('heading', { name: 'SOMI-panelet', exact: true }).waitFor()
   assert.equal(await page.locator('.app-header').count(), 1, 'One panel shell')
-  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 7)
+  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 8)
+  assert.equal(await page.locator('.somi-module-grid a[href="/api/somi/tripletex"]').count(), 1)
+  const accountingPage = await context.newPage()
+  const tripletex = await accountingPage.goto(`${base}/api/somi/tripletex`)
+  assert.equal(tripletex.status(), 200)
+  assert.match(await tripletex.text(), /<h1>Tripletex<\/h1>/)
+  assert.match(tripletex.headers()['cache-control'], /no-store/)
+  await accountingPage.close()
   await page.locator('.nav-toggler:visible').first().click()
   await page.getByRole('navigation', { name: 'Moduler' }).waitFor()
   await page.waitForFunction(
@@ -68,6 +75,7 @@ try {
   })
   assert.equal(editorLogin.status(), 200, await editorLogin.text())
   const editorPage = await editorContext.newPage()
+  assert.equal((await editorPage.goto(`${base}/api/somi/tripletex`)).status(), 403)
   await editorPage.goto(`${base}/admin/somi-help`, { waitUntil: 'networkidle' })
   await editorPage
     .getByRole('heading', { name: 'Innhold, bilder og varsler', exact: true })

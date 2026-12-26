@@ -1,6 +1,9 @@
+import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { LocalTreatmentInfo } from '@/components/LocalTreatmentInfo'
+import { TreatmentVideos } from '@/components/TreatmentVideos'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { relatedForTreatment } from '@/lib/internalLinks'
 import Image from 'next/image'
@@ -71,6 +74,20 @@ export default async function BehandlingPage({ params }: Props) {
 
   const imgs = resultaterImages[slug] ?? []
   const related = relatedForTreatment(slug)
+  let nytt: { title: string; href: string }[] = []
+  try {
+    const payload = await getPayload({ config })
+    const res = await payload.find({
+      collection: 'posts',
+      where: { relatedTreatments: { contains: slug }, published: { equals: true } },
+      limit: 4,
+      sort: '-publishedDate',
+      depth: 0,
+    })
+    nytt = res.docs.map((p) => ({ title: String(p.title), href: `/blogg/${p.slug}` }))
+  } catch {
+    // Uten database vises bare de faste lenkene
+  }
   const displayTitle = slug === 'fjerning-permanent-makeup' || d.title.includes('Sandnes') ? d.title : `${d.title} i Sandnes`
 
   const jsonLd = {
@@ -135,26 +152,44 @@ export default async function BehandlingPage({ params }: Props) {
             <div className="cta-row" style={{ marginTop: 28 }}>
               <a href="/booking" style={{
                 display: 'inline-flex', alignItems: 'center', padding: '12px 22px',
-                borderRadius: 999, background: '#6B7B8D', color: '#fff',
+                borderRadius: 999, background: '#383838', color: '#fff',
                 border: 'none', fontWeight: 600, textDecoration: 'none', fontSize: 15,
               }}>
-                Book gratis konsultasjon
+                {slug === 'harfjerning-voks-elektrolyse' ? 'Bestill time' : 'Book gratis konsultasjon'}
               </a>
-              <a href="/priser" className="btn btn--ghost">Se priser</a>
+              <a href={slug === 'permanent-makeup' ? '#microblading' : slug === 'harfjerning-voks-elektrolyse' ? '#brasiliansk-voksing' : '/priser'} className="btn btn--ghost">Se priser</a>
             </div>
           </div>
         </section>
 
         <div className="container" style={{ maxWidth: 820, marginTop: 56 }}>
 
-          {d.laserConsultation && (
+          <LocalTreatmentInfo slug={slug} />
+
+          {d.laserConsultation && d.videos ? (
+            <div className="consult-video">
             <section aria-labelledby="laser-konsultasjon" style={{ marginBottom: 48, padding: 'clamp(20px,4vw,32px)', borderRadius: 24, background: '#F4E3DC', color: '#383838' }}>
               <div className="kicker">Et godt sted å starte</div>
               <h2 id="laser-konsultasjon" className="h2" style={{ marginTop: 8, marginBottom: 14 }}>Gratis konsultasjon og testskudd</h2>
               <p style={{ fontSize: 17, lineHeight: 1.75 }}>Vi vurderer huden og pigmentet sammen med deg. Hvis du ønsker, kan du få et gratis testskudd under konsultasjonen, etter behandlerens vurdering.</p>
               <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
-              <Link href="/booking" className="btn" style={{ marginTop: 18, background: '#DDB3B3', color: '#383838', borderRadius: 999 }}>Book gratis konsultasjon</Link>
+              <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
             </section>
+              <TreatmentVideos videos={d.videos.slice(0, 1)} />
+            </div>
+          ) : (
+            <>
+              {d.laserConsultation && (
+            <section aria-labelledby="laser-konsultasjon" style={{ marginBottom: 48, padding: 'clamp(20px,4vw,32px)', borderRadius: 24, background: '#F4E3DC', color: '#383838' }}>
+              <div className="kicker">Et godt sted å starte</div>
+              <h2 id="laser-konsultasjon" className="h2" style={{ marginTop: 8, marginBottom: 14 }}>Gratis konsultasjon og testskudd</h2>
+              <p style={{ fontSize: 17, lineHeight: 1.75 }}>Vi vurderer huden og pigmentet sammen med deg. Hvis du ønsker, kan du få et gratis testskudd under konsultasjonen, etter behandlerens vurdering.</p>
+              <p style={{ fontSize: 16, lineHeight: 1.75, marginTop: 14 }}>Under laserbehandlingen bruker vi Zimmer-kjøling. Bedøvelse er valgfritt og koster <strong>500 kr i tillegg til behandlingen</strong>. Bestill tillegget på forhånd og møt <strong>15 minutter før</strong>.</p>
+              <Link href="/booking" className="btn btn--accent" style={{ marginTop: 18, borderRadius: 999 }}>Book gratis konsultasjon</Link>
+            </section>
+              )}
+              {d.videos && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(0, 1)} />}
+            </>
           )}
 
           {/* Video (valgfritt) */}
@@ -178,10 +213,23 @@ export default async function BehandlingPage({ params }: Props) {
             </section>
           )}
 
+
           {/* Hva er behandlingen */}
-          <section style={{ marginBottom: 48 }}>
-            <h2 className="h2" style={{ marginBottom: 16 }}>Hva er {d.title.split('–')[0].trim().toLowerCase()}?</h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75 }}>{d.hvaSer}</p>
+          <section className={slug === 'permanent-makeup' || slug === 'klassisk-hudpleie' ? styles.pair : undefined} style={{ marginBottom: 48 }}>
+            <div>
+              <h2 className="h2" style={{ marginBottom: 16 }}>
+                {slug === 'harfjerning-voks-elektrolyse'
+                  ? 'Hva er forskjellen på voksing og elektrolyse?'
+                  : slug === 'permanent-makeup' ? 'Hva er permanent makeup?' : `Hva er ${d.title.split('–')[0].trim().toLowerCase()}?`}
+              </h2>
+              <p style={{ fontSize: 17, lineHeight: 1.75 }}>{d.hvaSer}</p>
+            </div>
+            {slug === 'permanent-makeup' && (
+              <Image src="/img/somi/brynsbehandling.webp" alt="Behandleren arbeider med kundens bryn hos SOMI" width={1067} height={1600} sizes="(max-width: 660px) 100vw, 250px" />
+            )}
+            {slug === 'klassisk-hudpleie' && (
+              <Image src="/img/somi/hudpleieprodukter.webp" alt="Hudpleieprodukter i klinikkens hyller" width={900} height={1600} sizes="(max-width: 660px) 100vw, 250px" />
+            )}
           </section>
 
           {/* Effektiv mot (valgfritt – vises kun for peeling-behandlinger) */}
@@ -222,12 +270,12 @@ export default async function BehandlingPage({ params }: Props) {
 
           {/* Fordeler (valgfritt) */}
           {d.fordeler && (
-            <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(107,123,141,0.06)', border: '1px solid rgba(107,123,141,0.18)' }}>
+            <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(221,179,179,0.06)', border: '1px solid rgba(221,179,179,0.18)' }}>
               <h2 className="h2" style={{ marginBottom: 14 }}>Fordeler</h2>
               <ul style={{ paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10, margin: 0 }}>
                 {d.fordeler.map((item, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 16, lineHeight: 1.6 }}>
-                    <span style={{ flexShrink: 0, color: '#6B7B8D', fontWeight: 700, fontSize: 18, lineHeight: 1.3 }}>✓</span>
+                    <span style={{ flexShrink: 0, color: '#383838', fontWeight: 700, fontSize: 18, lineHeight: 1.3 }}>✓</span>
                     {item}
                   </li>
                 ))}
@@ -243,7 +291,7 @@ export default async function BehandlingPage({ params }: Props) {
                 <li key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
                   <span style={{
                     flexShrink: 0, width: 32, height: 32, borderRadius: '50%',
-                    background: '#6B7B8D', color: '#fff', display: 'flex',
+                    background: '#383838', color: '#fff', display: 'flex',
                     alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700,
                   }}>{i + 1}</span>
                   <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, paddingTop: 4 }}>{step}</p>
@@ -251,6 +299,8 @@ export default async function BehandlingPage({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          {d.videos && d.videos.length > 1 && <TreatmentVideos rotateRight={slug === 'permanent-makeup'} videos={d.videos.slice(1)} />}
 
           {/* Før / Under / Etter */}
           <section style={{ marginBottom: 48 }}>
@@ -291,14 +341,14 @@ export default async function BehandlingPage({ params }: Props) {
                   </div>
                 ))}
               </div>
-              <a href="/resultater" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, color: '#6B7B8D', fontWeight: 600 }}>
+              <a href="/resultater" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, color: '#383838', fontWeight: 600 }}>
                 Se alle resultater →
               </a>
             </section>
           )}
 
           {/* Priser */}
-          <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(107,123,141,0.08)', border: '1px solid rgba(107,123,141,0.2)' }}>
+          <section style={{ marginBottom: 48, padding: '24px 28px', borderRadius: 18, background: 'rgba(221,179,179,0.08)', border: '1px solid rgba(221,179,179,0.2)' }}>
             <h2 className="h2" style={{ marginBottom: 10 }}>Priser</h2>
             <p style={{ fontSize: 16, lineHeight: 1.65 }}>
               Se fullstendig prisliste for alle behandlinger hos SOMI Klinikken.
@@ -353,7 +403,7 @@ export default async function BehandlingPage({ params }: Props) {
               <p style={{ fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>{peelingSammenligning.avslutning}</p>
               <a
                 href={`/behandlinger/${d.sammenligningLink.slug}`}
-                style={{ color: '#6B7B8D', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}
+                style={{ color: '#383838', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}
               >
                 Les mer om {d.sammenligningLink.title} →
               </a>
@@ -374,11 +424,18 @@ export default async function BehandlingPage({ params }: Props) {
             </section>
           )}
 
+          {nytt.length > 0 && (
+            <section style={{ marginBottom: 40 }}>
+              <h2 className="h2" style={{ marginBottom: 16 }}>Nytt fra SOMI</h2>
+              <InternalLinkList links={nytt.map((n) => ({ href: n.href, anchor: n.title, desc: 'Artikkel med video fra SOMI Klinikken' }))} />
+            </section>
+          )}
+
           {/* CTA bunn */}
           <div style={{
             padding: '36px 32px', borderRadius: 22,
-            background: 'linear-gradient(135deg,rgba(237,229,221,0.6),rgba(107,123,141,0.12))',
-            border: '1px solid rgba(107,123,141,0.2)', display: 'grid', gap: 12,
+            background: 'linear-gradient(135deg,rgba(237,229,221,0.6),rgba(221,179,179,0.12))',
+            border: '1px solid rgba(221,179,179,0.2)', display: 'grid', gap: 12,
           }}>
             <div className="kicker">Klar for neste steg?</div>
             <h2 className="h2" style={{ margin: 0 }}>Book time hos SOMI Klinikken</h2>
@@ -388,7 +445,7 @@ export default async function BehandlingPage({ params }: Props) {
             <div className="cta-row" style={{ marginTop: 6 }}>
               <a href="/booking" style={{
                 display: 'inline-flex', alignItems: 'center', padding: '12px 22px',
-                borderRadius: 999, background: '#6B7B8D', color: '#fff',
+                borderRadius: 999, background: '#383838', color: '#fff',
                 border: 'none', fontWeight: 600, textDecoration: 'none', fontSize: 15,
               }}>
                 Book time nå

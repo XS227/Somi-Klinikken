@@ -24,7 +24,7 @@
 
 /* ── Base Reset ────────────────────────────────────────── */
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { min-height: 100%; } /* ikke height: sticky-headeren holdt seg bare første skjermhøyde */
 body {
   margin: 0;
   color: var(--c-text);
@@ -66,16 +66,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .btn:hover { transform: translateY(-1px); border-color: rgba(56, 56, 56, 0.18); }
 .btn:active { transform: translateY(0); }
-.btn--primary { background: rgba(92, 92, 92, 0.95); border-color: rgba(56, 56, 56, 0.25); color: #fff; }
+.btn--primary { background: #383838; border-color: #383838; color: #fff; }
 .btn--primary:hover { border-color: rgba(56, 56, 56, 0.36); }
 .btn--outline { background: transparent; border-color: rgba(56, 56, 56, 0.4); box-shadow: none; }
 .btn--outline:hover { border-color: rgba(56, 56, 56, 0.7); }
 /* Rosa aksent-knapp (brand book) */
-.btn--accent { background: #DDB3B3; border-color: rgba(221,179,179,0.45); color: #383838; font-weight: 600; box-shadow: 0 8px 22px rgba(221,179,179,0.30); }
-.btn--accent:hover { background: #c9a0a0; border-color: rgba(221,179,179,0.65); }
+/* Primærknapp: charcoal (nøytral og kjønnsnøytral). Dusty rose brukes som aksent (fokus, detaljer), ikke som knappeflate. */
+.btn--accent { background: #383838; border-color: #383838; color: #fff; font-weight: 600; box-shadow: 0 8px 22px rgba(56,56,56,0.22); }
+.btn--accent:hover { background: #4a4a4a; border-color: #4a4a4a; }
+.btn--accent:focus-visible, .btn--primary:focus-visible, .btn--booking:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
 /* Booking-knapp i header */
-.btn--booking { background: #DDB3B3; border-color: rgba(221,179,179,0.4); color: #ffffff; font-weight: 600; box-shadow: 0 6px 18px rgba(221,179,179,0.25); border-radius: 24px; padding: 10px 20px; }
-.btn--booking:hover { background: #c9a0a0; border-color: rgba(221,179,179,0.6); transform: translateY(-1px); }
+.btn--booking { background: #383838; border-color: #383838; color: #fff; font-weight: 600; box-shadow: 0 6px 18px rgba(56,56,56,0.22); border-radius: 24px; padding: 10px 20px; }
+.btn--booking:hover { background: #4a4a4a; border-color: #4a4a4a; transform: translateY(-1px); }
 /* Ghost (hvit/transparent, brukes på mørk bakgrunn) */
 .btn--ghost { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.55); color: #fff; backdrop-filter: blur(4px); }
 .btn--ghost:hover { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.75); }
@@ -140,7 +142,8 @@ img { max-width: 100%; height: auto; display: block; }
 /* ── Site Header ───────────────────────────────────────── */
 .site-header {
   position: sticky; top: 0; left: 0; right: 0; z-index: 50;
-  background: #ffffff; border-bottom: 1px solid #E8E6E4;
+  --header-bg: var(--c-warm-gray); /* merkevarens varme grå #e8e6e4, samme som logoens bakgrunn */
+  background: var(--header-bg); border-bottom: 1px solid var(--header-bg);
   overflow: visible;
 }
 .site-header.is-scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
@@ -148,43 +151,72 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid; grid-template-columns: auto 1fr auto;
   align-items: center; gap: 22px; min-height: 72px;
 }
-.brand { display: inline-flex; align-items: center; min-width: 96px; }
-.brand__logo { height: 40px; width: auto; display: block; }
+/* Logo på samme lysegrå bakgrunn som toppmenyen (#210). */
+.site-header .brand {
+  display: grid; place-items: center; justify-self: start;
+  width: 58px; height: 58px; background: transparent;
+}
+.brand:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
+.brand__logo { height: 45px; width: auto; display: block; }
+.brand__logo--grey { height: 48px; }
 .nav { display: flex; justify-content: center; align-items: center; gap: 20px; }
 .nav > a {
   color: #383838; white-space: nowrap; font-size: 14px;
   font-family: Corbel, system-ui, sans-serif;
   transition: color var(--dur-2) var(--ease-out); text-decoration: none;
 }
-.nav > a:hover, .nav > a.is-active { color: #DDB3B3; }
+.nav > a:hover, .nav > a.is-active { text-decoration: underline; text-underline-offset: 5px; }
 .header__actions { display: flex; align-items: center; gap: 12px; }
 .menu-btn {
-  display: none; width: 40px; height: 40px; border: 0; background: transparent;
-  color: #383838; padding: 8px; align-items: center;
-  justify-content: center; flex-direction: column; gap: 7px; cursor: pointer;
+  display: none; min-height: 48px; align-items: center; gap: 13px;
+  border: 0; background: transparent; color: #383838;
+  font: 500 16px Corbel, system-ui, sans-serif; padding: 0 2px 0 10px; cursor: pointer;
 }
-.menu-btn span { display: block; width: 20px; height: 1.5px; background: #383838; border-radius: 2px; }
-.mobile-overlay {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25);
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--dur-2) var(--ease-out); z-index: 98;
+html:has(#somi-menu[open]), body:has(#somi-menu[open]) { overflow: hidden; }
+#somi-menu {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  overflow-y: auto; overscroll-behavior: contain; color: #383838; background: var(--header-bg);
 }
-.mobile-overlay.is-open { opacity: 1; pointer-events: auto; }
-/* Mobile panel – always hidden on desktop */
-.mobile-panel {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%);
-  opacity: 0; transform: translateX(100%); pointer-events: none; visibility: hidden;
-  background: #ffffff; border-left: 1px solid #E8E6E4;
-  transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out), visibility 0s var(--dur-2);
-  z-index: 99; overflow-y: auto;
+#somi-menu[open] { display: flex; flex-direction: column; }
+.somi-menu__bar {
+  min-height: 68px; display: flex; justify-content: space-between; align-items: center;
 }
-.mobile-panel.is-open { opacity: 1; transform: translateX(0); pointer-events: auto; visibility: visible; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out), visibility 0s; }
-.mobile-panel__inner { display: grid; gap: 8px; padding: 90px 20px 24px; }
-.mnav {
-  display: block; width: 100%; text-align: left; padding: 12px 14px;
-  border-radius: 14px; border: 1px solid rgba(56, 56, 56, 0.08);
-  background: #ffffff; text-decoration: none; font: inherit; color: #383838;
-  font-size: 15px;
+.somi-menu__body { display: grid; flex: 1 0 auto; background: white; }
+.somi-menu__photo { display: none; }
+.somi-menu__links {
+  padding: clamp(12px, 4vh, 48px) var(--gutter) max(18px, env(safe-area-inset-bottom));
+  width: 100%; max-width: 540px; align-self: center; justify-self: center;
+}
+.somi-menu__caption {
+  display: flex; align-items: center; gap: 12px; color: #655e59;
+  font: 500 11px/1.5 Corbel, system-ui, sans-serif; letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.somi-menu__caption::before { content: ''; width: 32px; height: 2px; background: var(--c-accent); }
+.somi-menu__links nav a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--c-warm-gray); overflow-wrap: anywhere;
+  min-height: clamp(48px, 7.7vh, 72px); padding: 7px 0;
+  font: 400 clamp(25px, 4.4vw, 33px)/1.2 Georgia, serif; letter-spacing: -.02em;
+}
+.somi-menu__links svg { flex: none; color: #817771; }
+.somi-menu__links nav a:hover svg { color: #383838; }
+.somi-menu__links .btn--booking {
+  display: flex; width: 100%; min-height: 52px; border-radius: 28px; box-shadow: none;
+  margin: clamp(22px, 4vh, 38px) 0 12px; font-size: 17px;
+}
+.somi-menu__contact { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.somi-menu__contact a { display: flex; gap: 4px; align-items: center; min-height: 44px; font-size: 14px; }
+.somi-menu__contact a:hover { text-decoration: underline; }
+@media (min-width: 700px) {
+  .somi-menu__body { grid-template-columns: 42% 1fr; }
+  .somi-menu__photo { display: block; background: var(--c-beige) url('/img/somi/resepsjon.webp') 14% center/cover; }
+  .somi-menu__links { padding-inline: 5vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #somi-menu[open] .somi-menu__body { animation: somi-menu-in 240ms var(--ease-out); }
+  @keyframes somi-menu-in { from { opacity: 0; transform: translateY(-8px); } }
 }
 
 /* ── Site Footer – 3-kolonne ───────────────────────────── */
@@ -430,9 +462,6 @@ img { max-width: 100%; height: auto; display: block; }
 /* ── Responsive ────────────────────────────────────────── */
 
 /* Desktop: mobile panel must NEVER be visible */
-@media (min-width: 981px) {
-  .mobile-panel, .mobile-overlay { display: none !important; }
-}
 
 @media (max-width: 1080px) {
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -441,12 +470,6 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 768px) {
   .footer3-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .footer3-grid > :last-child { grid-column: 1 / -1; }
-}
-@media (max-width: 980px) {
-  .header__row { grid-template-columns: 1fr auto; gap: 12px; min-height: 68px; }
-  .brand__logo { height: 36px; }
-  .nav, .header__actions .btn--booking { display: none; }
-  .menu-btn { display: inline-flex; }
 }
 @media (max-width: 940px) {
   .hero-copy, .hero-media, .about-image, .about-copy { grid-column: 1 / -1; }
@@ -480,10 +503,6 @@ img { max-width: 100%; height: auto; display: block; }
   .team-card-sm { grid-template-columns: 1fr !important; }
   .team-cards-pair { grid-template-columns: 1fr !important; }
 }
-@media (max-width: 420px) {
-  .brand__logo { height: 32px; }
-  .mobile-panel__inner { padding: 80px 16px 20px; }
-}
 @media (max-width: 720px) {
   /* Gavekort hero: text + card mockup side-by-side breaks when the card's
      own min-width (clamp floor) is wider than the leftover space. Stack. */
@@ -508,15 +527,11 @@ img { max-width: 100%; height: auto; display: block; }
 html, body { overflow-x: clip; }
 .container, .header__row, .blog-shell, .blog-slider, .reviews-wrap { min-width: 0; }
 
-@media (min-width: 1101px) {
-  .mobile-panel, .mobile-overlay { display: none !important; }
-}
 
 @media (max-width: 1100px) {
   .header__row { grid-template-columns: 1fr auto; gap: 12px; min-height: 68px; }
   .nav, .header__actions .btn--booking { display: none; }
   .menu-btn { display: inline-flex; }
-  .mobile-panel, .mobile-overlay { display: block !important; }
 }
 
 @media (max-width: 880px) {
@@ -544,3 +559,205 @@ html, body { overflow-x: clip; }
   .footer3-bottom { align-items: flex-start; }
   a, p, .footer3-contact li { overflow-wrap: anywhere; }
 }
+
+
+/* ── Forside 2026-12: stående video, kategorikort, resultater, blogg, FAQ ── */
+.hero--portrait { background: #2a2420; }
+.hero-trust { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: rgba(255,255,255,.88); }
+.hero-trust li::before { content: '✓'; color: #ddb3b3; margin-right: 8px; }
+.hero-portrait-grid { display: grid; grid-template-columns: 1fr; align-items: end; }
+.hero--portrait .hero-video-bg { object-position: center; }
+@media (min-width: 900px) {
+  .hero--portrait .hero-video-bg {
+    left: auto; right: max(var(--gutter), calc((100vw - 1120px) / 2));
+    top: 50%; transform: translateY(-50%);
+    height: min(82vh, 760px); width: auto; aspect-ratio: 9 / 16;
+    border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .hero--portrait .hero-video-overlay { background: linear-gradient(100deg, rgba(28,22,20,.55) 0%, rgba(28,22,20,.15) 60%, rgba(28,22,20,0) 100%); }
+  .hero--portrait .hero-video-content { max-width: 520px; }
+}
+
+.cat-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px;
+  opacity: 0; transform: translateY(2rem); transition: opacity 1s ease-out, transform 1s ease-out; }
+.cat-grid.is-in { opacity: 1; transform: none; }
+@media (min-width: 640px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.cat-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  aspect-ratio: 4 / 5; min-height: 360px; padding: 22px; overflow: hidden; border-radius: 18px;
+  color: #fff; text-decoration: none; background: #383838; isolation: isolate; }
+.cat-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s; }
+.cat-card:hover .cat-media, .cat-card:focus-visible .cat-media { transform: scale(1.05); }
+.cat-overlay { position: absolute; inset: 0; z-index: -1; transition: background-color .5s;
+  background: linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.10) 45%, rgba(0,0,0,.55) 100%); }
+.cat-card:hover .cat-overlay { background-color: rgba(0,0,0,.10); }
+.cat-name { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: clamp(40px, 6vw, 56px); line-height: 1.05;
+  writing-mode: vertical-lr; transform: rotate(180deg); transition: transform .5s; text-shadow: 0 1px 14px rgba(0,0,0,.4); }
+.cat-card:hover .cat-name { transform: rotate(180deg) translateY(8px); }
+.cat-desc { font-size: 14px; line-height: 1.4; max-width: 28ch; margin-top: auto; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.cat-btn { margin-top: 12px; padding: 11px 22px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px;
+  background: #fff; color: #383838; font-size: 14px; position: relative; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+.cat-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 0%, rgba(0,0,0,.05) 50%, transparent 100%); transform: translateX(-100%); transition: transform .5s ease; }
+.cat-card:hover .cat-btn { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+.cat-card:hover .cat-btn::before { transform: translateX(100%); }
+.cat-card:focus-visible { outline: 2px solid #383838; outline-offset: 3px; box-shadow: 0 0 0 5px #ddb3b3; }
+
+.results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.results-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; display: block; background: #e8e6e4; }
+@media (max-width: 640px) { .results-grid { grid-template-columns: repeat(3, 70vw); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .results-img { scroll-snap-align: start; } }
+
+.blog-slider--portrait { grid-auto-columns: minmax(230px, 280px); align-items: start; }
+.blog-card--portrait { padding: 0; overflow: hidden; gap: 0; }
+.blog-card-media { display: block; aspect-ratio: 4 / 5; background: #e8e6e4; overflow: hidden; }
+.blog-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.blog-card-ph { display: block; width: 100%; height: 100%; background: linear-gradient(160deg, #ede5dd, #ddb3b3); }
+.blog-card-body { padding: 14px 16px 18px; display: grid; gap: 6px; }
+.blog-card-body h3 { margin: 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.3; font-weight: 500; }
+.blog-card-body h3 a { color: inherit; text-decoration: none; }
+.blog-card-body p { margin: 0; font-size: 13px; line-height: 1.5; }
+.blog-card-date { font-size: 12px !important; color: rgba(56,56,56,.62); }
+@media (max-width: 880px) { .blog-slider--portrait { grid-auto-columns: minmax(220px, 68vw); } }
+
+.faq-list { margin-top: 20px; display: grid; gap: 10px; }
+.faq-item { border: 1px solid rgba(56,56,56,.12); border-radius: 14px; background: #fff; padding: 0 18px; }
+.faq-item summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-family: Georgia, serif; font-size: 17px; }
+.faq-item summary:focus-visible { outline: 2px solid #383838; outline-offset: 3px; border-radius: 8px; }
+.faq-item p { margin: 0 0 16px; line-height: 1.65; color: #4f4f4f; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-grid { opacity: 1; transform: none; transition: none; }
+  .cat-media, .cat-name, .cat-btn, .cat-overlay { transition: none; }
+}
+
+/* Primærknapp på mørk bakgrunn (hero): hvit flate, charcoal tekst */
+.hero-video-content .btn--accent { background: #fff; border-color: #fff; color: #383838; box-shadow: 0 8px 22px rgba(0,0,0,0.25); }
+.hero-video-content .btn--accent:hover { background: #f3ece6; border-color: #f3ece6; }
+
+/* ── Juletema på forsiden (midlertidig, desember) ───────────────────────── */
+.hero-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero-snow::before, .hero-snow::after {
+  content: ''; position: absolute; left: 0; top: -100%; width: 100%; height: 200%;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, rgba(255,255,255,.95), transparent),
+    radial-gradient(2px 2px at 90px 110px, rgba(255,255,255,.85), transparent),
+    radial-gradient(4px 4px at 160px 60px, rgba(255,255,255,.9), transparent),
+    radial-gradient(2px 2px at 230px 170px, rgba(255,255,255,.8), transparent),
+    radial-gradient(3px 3px at 310px 90px, rgba(255,255,255,.9), transparent);
+  background-size: 340px 220px;
+  animation: somi-snow 26s linear infinite;
+}
+.hero-snow::after { background-size: 260px 180px; opacity: .7; animation-duration: 38s; animation-direction: reverse; }
+@keyframes somi-snow { from { transform: translateY(0); } to { transform: translateY(50%); } }
+@media (prefers-reduced-motion: reduce) { .hero-snow::before, .hero-snow::after { animation: none; } }
+
+/* Lysere overlay på mobil: mørkner bare nederst bak teksten */
+.hero--portrait .hero-video-overlay {
+  background: linear-gradient(to top, rgba(56,56,56,.62) 0%, rgba(56,56,56,.28) 45%, rgba(56,56,56,0) 80%);
+}
+@media (min-width: 900px) {
+  .hero--portrait {
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgba(255,255,255,.75), transparent 70%),
+      linear-gradient(135deg, #f8f1ea 0%, #f0dedb 100%);
+  }
+  .hero--portrait .hero-video-overlay { background: none; }
+  .hero--portrait .hero-snow::before, .hero--portrait .hero-snow::after { filter: drop-shadow(0 0 2px rgba(120,80,80,.7)); }
+  .hero--portrait .hero-video-bg { box-shadow: 0 24px 60px rgba(56,56,56,.22); }
+  .hero--portrait .hero-video-content .h1 { color: #383838; }
+  .hero--portrait .hero-video-content .kicker { color: rgba(56,56,56,.72); }
+  .hero--portrait .hero-video-content p { color: rgba(56,56,56,.82); }
+  .hero--portrait .hero-trust { color: rgba(56,56,56,.85); }
+  .hero--portrait .hero-trust li::before { color: #b98a8a; }
+  .hero--portrait .hero-video-content .btn--accent { background: #383838; border-color: #383838; color: #fff; box-shadow: 0 8px 22px rgba(56,56,56,.2); }
+  .hero--portrait .hero-video-content .btn--accent:hover { background: #4a4a4a; border-color: #4a4a4a; }
+  .hero--portrait .hero-video-content .btn--ghost { color: #383838; border-color: rgba(56,56,56,.4); background: transparent; }
+}
+
+/* ── SOMI videospiller ─────────────────────────────────────────────────── */
+.svp__grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .svp__grid { grid-template-columns: minmax(300px, 380px) 1fr; gap: 40px; align-items: start; } }
+.svp__frame { position: relative; aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #383838; box-shadow: 0 18px 44px rgba(56,56,56,.18); }
+.svp__frame video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.svp__big { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #383838; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.svp__controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.svp__controls button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(56,56,56,.25); background: #fff; color: #383838; font: inherit; font-size: 14px; cursor: pointer; }
+.svp__controls button:hover { background: #f3ece6; }
+.svp__controls input[type=range] { flex: 1 1 120px; min-width: 100px; accent-color: #383838; }
+.svp__time { font-size: 13px; color: rgba(56,56,56,.7); font-variant-numeric: tabular-nums; }
+.svp__meta { margin-top: 16px; }
+.svp__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.svp__tags button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(56,56,56,.2); background: #fff; color: #383838; font: inherit; font-size: 14px; cursor: pointer; }
+.svp__tags button.is-on { background: #383838; color: #fff; border-color: #383838; }
+.svp__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.svp__list li button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 8px; border-radius: 14px; border: 1px solid rgba(56,56,56,.1); background: #fff; color: #383838; font: inherit; cursor: pointer; }
+.svp__list li button.is-cur { border-color: #383838; background: #f6f1ec; }
+.svp__list img { width: 54px; height: 96px; object-fit: cover; border-radius: 10px; flex: none; }
+.svp__list span { display: grid; gap: 4px; min-width: 0; }
+.svp__list small { color: rgba(56,56,56,.65); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.svp button:focus-visible, .svp input:focus-visible { outline: 2px solid #383838; outline-offset: 2px; box-shadow: 0 0 0 4px #ddb3b3; }
+
+/* ── Nedtrekksmeny under «Behandlinger» (desktop) ─────────────────────── */
+.nav__item { display: flex; align-items: center; align-self: stretch; }
+.nav__item > a {
+  color: #383838; white-space: nowrap; font-size: 14px; font-family: Corbel, system-ui, sans-serif;
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+.nav__item:hover > a, .nav__item.is-open > a { text-decoration: underline; text-underline-offset: 5px; }
+.nav__toggle { border: 0; background: transparent; color: #383838; cursor: pointer; width: 28px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin-left: 2px; }
+.nav__item.is-open .nav__toggle svg { transform: rotate(180deg); }
+.nav__panel {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 120;
+  width: min(860px, 92vw); box-sizing: border-box; padding: 22px 26px 16px; border-radius: 0 0 20px 20px;
+  background: #fff; border: 1px solid rgba(56,56,56,.08); border-top: 0; box-shadow: 0 22px 44px rgba(56,56,56,.16);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, visibility 0s .15s;
+}
+.nav__item.is-open .nav__panel {
+  opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .15s ease;
+}
+.nav__panel-grid { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 26px; }
+.nav__panel-title { font: 600 12px Corbel, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(56,56,56,.6); margin-bottom: 10px; }
+.nav__panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nav__panel li a { color: #383838; font-size: 14px; text-decoration: none; display: block; padding: 4px 0; line-height: 1.35; white-space: normal; }
+.nav__panel li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav__panel-all { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(56,56,56,.1); color: #383838; font-size: 14px; font-weight: 600; text-decoration: none; }
+.nav__panel-all:hover { text-decoration: underline; }
+.nav__panel a:focus-visible, .nav__item > a:focus-visible, .nav__toggle:focus-visible { outline: 2px solid #383838; outline-offset: 2px; box-shadow: 0 0 0 4px #ddb3b3; }
+@media (max-width: 1250px) { .nav__panel-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); } }
+.somi-menu__sub { display: grid; gap: 14px; padding: 4px 0 14px 14px; }
+.somi-menu__sub span { display: block; font: 600 12px Corbel, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(56,56,56,.6); margin-bottom: 4px; }
+#somi-menu .somi-menu__sub a { font-size: 16px; padding: 6px 0; border: 0; display: block; min-height: 0; letter-spacing: 0; }
+#somi-menu .somi-menu__sub a svg { display: none; }
+
+/* Kompakt spiller (behandlingssider): én spalte, smalere ramme, liten liste */
+.svp--compact .svp__grid { grid-template-columns: 1fr; gap: 16px; }
+.svp--compact .svp__frame { max-width: 340px; max-height: 64vh; }
+.svp--compact .svp__stage { max-width: 340px; margin: 0 auto; width: 100%; }
+.svp--compact .svp__list ul { grid-template-columns: 1fr; }
+.svp--compact .svp__tags { display: none; }
+
+/* Behandlingsside: konsultasjonsboks og video vis-à-vis fra 640 px (nettbrett og oppover) */
+.consult-video { display: grid; gap: 24px; margin-bottom: 48px; align-items: start; }
+@media (min-width: 640px) { .consult-video { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+.consult-video > section { margin-bottom: 0 !important; }
+.consult-video > div { margin-bottom: 0 !important; }
+[data-treatment-card][hidden] { display: none !important; }
+
+/* Portrait Lipblush clips and posters share the same clockwise rotation.
+   Keep the play button upright and the full frame visible. */
+.treatment-video--right .svp__stage { max-width: 760px; }
+.treatment-video--right .svp__frame { width: 100%; max-width: none; max-height: none; aspect-ratio: 16 / 9; }
+.treatment-video--right .svp__frame video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56.25%;
+  height: calc(100% * 16 / 9);
+  transform: translate(-50%, -50%) rotate(90deg);
+  object-fit: contain;
+}
+
+/* Skjemafelt arver merkets kullfarge i stedet for nettleserens svart. */
+input, select, textarea, button { color: #383838; }
+input::placeholder, textarea::placeholder { color: rgba(56, 56, 56, 0.55); }

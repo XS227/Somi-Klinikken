@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node --experimental-strip-types --test tests/payroll.test.mjs
       - run: npm ci
       - run: npm run generate:types && npm run generate:importmap
       - run: git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'

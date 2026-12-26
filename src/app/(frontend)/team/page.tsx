@@ -257,9 +257,9 @@ export default function TeamPage() {
             Velg behandling og book time direkte i vår kalender.
           </p>
           <a
-            className="btn"
+            className="btn btn--accent"
             href={BOOKING_URL}
-            style={{ background: '#DDB3B3', borderColor: 'rgba(221,179,179,0.4)', color: '#383838', fontWeight: 600 }}
+            style={{ fontWeight: 600 }}
           >
             Book time hos SOMI
           </a>

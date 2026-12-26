@@ -2,6 +2,9 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+// Oppdateres hver time slik at nye/publiserte innlegg kommer med uten ny deploy.
+export const revalidate = 3600
+
 const BASE_URL = 'https://somiklinikken.no'
 
 const STATIC_ROUTES = [
@@ -34,7 +37,7 @@ const BEHANDLING_SLUGS = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: `${BASE_URL}${route}`,
+    url: `${BASE_URL}${route || '/'}`,
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: route === '' ? 1 : 0.7,
   }))
