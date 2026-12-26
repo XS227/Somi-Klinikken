@@ -3,6 +3,7 @@ import { checkOrigin, errorResponse, PanelError, privateJSON, readBody } from '@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { enabled, oauthOrigin, oauthStaff } from '@/lib/somi/oauth'
+import { ADAPTER_VERSION } from '@/lib/somi/manifest'
 
 export const dynamic = 'force-dynamic'
 async function mcpStaff(req: Request) {
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
       return result({
         protocolVersion: '2025-03-26',
         capabilities: { tools: {} },
-        serverInfo: { name: 'somi', version: '1.0.0', title: 'SOMI · SOMI Klinikken' },
+        serverInfo: { name: 'somi', version: ADAPTER_VERSION, title: 'SOMI · SOMI Klinikken' },
         instructions: agentInstructions,
       })
     if (body.method === 'ping') return result({})

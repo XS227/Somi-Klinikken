@@ -4,7 +4,7 @@
 import type { Payload } from 'payload'
 import { readPrices, type PriceCategory } from './prices'
 import { behandlingerData } from '@/lib/content/behandlinger'
-import { getCmsTreatment } from './treatments'
+import { getCmsTreatment, getHiddenTreatmentSlugs } from './treatments'
 
 export const BOOKING_URL = 'https://somi.bestille.no/OnCust2/#!/'
 const SITE = 'https://somiklinikken.no'
@@ -361,8 +361,12 @@ export async function loadReceptionData(payload: Payload, slug?: string): Promis
     hours?: string
     address?: string
   } | null
-  const treatment = slug ? await loadTreatment(payload, slug) : undefined
-  const catalog = Object.entries(behandlingerData).map(([s, d]) => ({ slug: s, title: d.title }))
+  // Avpubliserte og arkiverte behandlinger skal verken gi kontekst eller lenkes til.
+  const hidden = await getHiddenTreatmentSlugs(payload)
+  const treatment = slug && !hidden.has(slug) ? await loadTreatment(payload, slug) : undefined
+  const catalog = Object.entries(behandlingerData)
+    .filter(([s]) => !hidden.has(s))
+    .map(([s, d]) => ({ slug: s, title: d.title }))
   return {
     treatment,
     catalog,

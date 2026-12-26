@@ -54,6 +54,12 @@ export const Media: CollectionConfig = {
       access: { read: ({ req }) => Boolean(req.user) },
     },
     {
+      name: 'archived',
+      type: 'checkbox',
+      label: 'Arkivert (skjules i SOMI-lister, kan gjenopprettes)',
+      defaultValue: false,
+    },
+    {
       name: 'rightsConfirmed',
       type: 'checkbox',
       label: 'Jeg bekrefter bruksrett og eventuelt samtykke til publisering',

@@ -6,6 +6,7 @@ import { PanelError, requireCapability, type StaffContext } from './server'
 export const editorialToolNames = new Set([
   'price_catalog',
   'price_update',
+  'price_category_manage',
   'list_posts',
   'post_details',
   'post_update',
@@ -62,20 +63,18 @@ export const lexicalBody = (body: string) => ({
     direction: 'ltr' as const,
     format: '' as const,
     indent: 0,
-    children: body
-      .split(/\n\s*\n/)
-      .map((p) => ({
-        type: 'paragraph',
-        version: 1,
-        direction: 'ltr',
-        format: '',
-        indent: 0,
-        children: [
-          { type: 'text', version: 1, text: p, format: 0, detail: 0, mode: 'normal', style: '' },
-        ],
-        textFormat: 0,
-        textStyle: '',
-      })),
+    children: body.split(/\n\s*\n/).map((p) => ({
+      type: 'paragraph',
+      version: 1,
+      direction: 'ltr',
+      format: '',
+      indent: 0,
+      children: [
+        { type: 'text', version: 1, text: p, format: 0, detail: 0, mode: 'normal', style: '' },
+      ],
+      textFormat: 0,
+      textStyle: '',
+    })),
   },
 })
 const who = (ctx: StaffContext) => ctx.user.name || ctx.user.email || String(ctx.user.id)
@@ -94,7 +93,13 @@ export async function callEditorialTool(
   const auth = { user, overrideAccess: false as const, depth: 0 }
   requireCapability(ctx, 'content')
   if (name === 'list_media') {
-    const docs = await payload.find({ ...auth, collection: 'media', limit: 30, sort: '-createdAt' })
+    const docs = await payload.find({
+      ...auth,
+      collection: 'media',
+      where: { archived: { not_equals: true } },
+      limit: 30,
+      sort: '-createdAt',
+    })
     return docs.docs.map(({ id, alt, url, usage, rightsConfirmed }) => ({
       id,
       alt,
@@ -159,6 +164,87 @@ export async function callEditorialTool(
       preview: { before, after: category },
       confirm_token,
       next: 'Vis alle pris- og tjenesteendringer, også slettinger. Lagre først etter medarbeiderens tydelige ja med bare confirm_token. Påvirker ikke bookingsystemet.',
+    }
+  }
+  if (name === 'price_category_manage') {
+    if (args.confirm_token) {
+      const p = (await takePending(ctx, name, text(args.confirm_token, 40, true))) as {
+        before: PriceCategory[]
+        after: PriceCategory[]
+        summary: string
+      }
+      const current = await readPrices(payload)
+      if (JSON.stringify(current.categories) !== JSON.stringify(p.before))
+        throw new PanelError('Prislisten er endret. Lag ny forhåndsvisning.')
+      await payload.updateGlobal({
+        ...auth,
+        slug: 'price-list',
+        data: { categories: pricesToCms(p.after) },
+      })
+      await payload.create({
+        collection: 'somi-content-changes',
+        overrideAccess: true,
+        data: {
+          summary: p.summary,
+          resource: 'price-list',
+          docId: 'price-list',
+          before: { categories: p.before },
+          after: { categories: p.after },
+          fields: ['categories'],
+          actor: String(user.id),
+          actorName: who(ctx),
+          status: 'applied',
+        },
+      })
+      return {
+        saved: true,
+        url: 'https://somiklinikken.no/priser',
+        note: 'Publisert på nettsiden. Bookingsystemet er ikke endret. Kan gjenopprettes via Versjoner i prislisten.',
+      }
+    }
+    const action = text(args.action, 20, true)
+    const p = await readPrices(payload)
+    const cats = p.categories
+    let after: PriceCategory[]
+    let summary: string
+    let removed: { category: string; services: string[] } | undefined
+    if (action === 'reorder') {
+      const order = Array.isArray(args.order) ? args.order.map((v) => text(v, 100, true)) : []
+      if (
+        order.length !== cats.length ||
+        new Set(order).size !== order.length ||
+        !cats.every((c) => order.includes(c.id))
+      )
+        throw new PanelError(
+          'order må inneholde alle eksisterende kategori-ID-er nøyaktig én gang.',
+        )
+      after = order.map((id) => cats.find((c) => c.id === id)!)
+      summary = 'Rekkefølge på priskategorier endret'
+    } else if (action === 'rename' || action === 'remove') {
+      const id = text(args.category_id, 100, true)
+      const target = cats.find((c) => c.id === id)
+      if (!target) throw new PanelError('Fant ikke kategorien. Bruk price_catalog for eksakt ID.')
+      if (action === 'rename') {
+        const title = args.title === undefined ? target.title : text(args.title, 120, true)
+        const desc = args.desc === undefined ? target.desc : text(args.desc, 600)
+        if (title === target.title && desc === target.desc) throw new PanelError('Ingen endring.')
+        after = cats.map((c) => (c.id === id ? { ...c, title, desc } : c))
+        summary = `Priskategori «${target.title}» endret (tittel/beskrivelse)`
+      } else {
+        if (args.remove_services_too !== true && target.items.length)
+          throw new PanelError(
+            `Kategorien har ${target.items.length} tjenester som også forsvinner fra nettsiden. Be medarbeideren bekrefte, og kall på nytt med remove_services_too: true.`,
+          )
+        after = cats.filter((c) => c.id !== id)
+        removed = { category: target.title, services: target.items.map((i) => i.name) }
+        summary = `Priskategori «${target.title}» fjernet fra nettsiden`
+      }
+    } else throw new PanelError('action må være rename, reorder eller remove.')
+    const confirm_token = await createPending(ctx, name, { before: cats, after, summary })
+    return {
+      preview: { action, summary, removed, categoriesAfter: after.map((c) => c.title) },
+      confirm_token,
+      next: 'Vis forhåndsvisningen, også fjernede tjenester. Lagre bare etter tydelig ja med bare confirm_token. Påvirker ikke bookingsystemet. Kan gjenopprettes via Versjoner i prislisten.',
     }
   }
   if (name === 'list_posts') {
