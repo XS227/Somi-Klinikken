@@ -38,6 +38,8 @@ jobs:
           SOMI_DATABASE_TESTS: 'true'
           SOMI_EXTERNAL_AGENT_ENABLED: 'true'
           SOMI_TEST_PASSWORD_LOGIN: 'true'
+          # Bare i testbygget, uten API-nøkkel: widgettesten trenger resepsjonisten synlig.
+          SOMI_FRONT_RECEPTIONIST_ENABLED: 'true'
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           npx vitest run tests/int/somi-db.int.spec.ts tests/int/somi-db-phases.int.spec.ts
