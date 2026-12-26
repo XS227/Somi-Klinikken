@@ -461,4 +461,121 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI database integ
       status: 401,
     })
   })
+  it('manages employees only as administrator, with preview, confirmation and guards', async () => {
+    const ctx = { payload, user: owner }
+    const suffix = crypto.randomUUID().slice(0, 8)
+    const phone = `4${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`
+    // Editor cannot touch the tools at all.
+    await expect(callTool({ payload, user: editor }, 'list_employees', {})).rejects.toMatchObject({
+      status: 403,
+    })
+    // List never exposes phone numbers.
+    const list = (await callTool(ctx, 'list_employees', {})) as {
+      employees: Record<string, unknown>[]
+    }
+    expect(list.employees.some((e) => e.id === String(owner.id))).toBe(true)
+    expect(JSON.stringify(list)).not.toMatch(/\+47\d{8}/)
+    // Administrator can never be assigned via the agent.
+    await expect(
+      callTool(ctx, 'employee_create', { name: 'Ny Eier', phone, role: 'owner' }),
+    ).rejects.toMatchObject({ status: 403 })
+    await expect(
+      callTool(ctx, 'employee_create', { name: 'Feil Nummer', phone: '123', role: 'staff' }),
+    ).rejects.toThrow()
+    // Preview creates nothing.
+    const preview = (await callTool(ctx, 'employee_create', {
+      name: `Test Ansatt ${suffix}`,
+      phone,
+      role: 'staff',
+      customer_access: true,
+    })) as { confirm_token: string; preview: { phone: string } }
+    expect(preview.preview.phone).toMatch(/•/)
+    expect(
+      (
+        await payload.find({
+          collection: 'users',
+          where: { phone: { equals: `+47${phone}` } },
+          overrideAccess: true,
+        })
+      ).totalDocs,
+    ).toBe(0)
+    const made = (await callTool(ctx, 'employee_create', {
+      confirm_token: preview.confirm_token,
+    })) as {
+      employee: { id: string; role: string; customerAccess: boolean }
+    }
+    expect(made.employee).toMatchObject({ role: 'staff', customerAccess: true })
+    // Token is single use; duplicate phone refused.
+    await expect(
+      callTool(ctx, 'employee_create', { confirm_token: preview.confirm_token }),
+    ).rejects.toThrow()
+    await expect(
+      callTool(ctx, 'employee_create', { name: 'Dobbel', phone, role: 'staff' }),
+    ).rejects.toMatchObject({ status: 409 })
+    const id = made.employee.id
+    // Details show real permissions.
+    const details = (await callTool(ctx, 'employee_details', { user_id: id })) as {
+      permissions: { capability: string; allowed: boolean }[]
+    }
+    expect(details.permissions.find((p) => p.capability === 'customers')?.allowed).toBe(true)
+    expect(details.permissions.find((p) => p.capability === 'settings')?.allowed).toBe(false)
+    // Update: preview shows before/after; stale confirmation is rejected.
+    const up = (await callTool(ctx, 'employee_update', {
+      user_id: id,
+      changes: { role: 'viewer', customer_access: false },
+    })) as { confirm_token: string; preview: { before: { role: string }; after: { role: string } } }
+    expect(up.preview.before.role).toBe('staff')
+    expect(up.preview.after.role).toBe('viewer')
+    await payload.update({
+      collection: 'users',
+      id,
+      data: { name: 'Endret imens' },
+      overrideAccess: true,
+    })
+    await expect(
+      callTool(ctx, 'employee_update', { confirm_token: up.confirm_token }),
+    ).rejects.toMatchObject({ status: 409 })
+    const up2 = (await callTool(ctx, 'employee_update', {
+      user_id: id,
+      changes: { role: 'viewer', customer_access: false },
+    })) as { confirm_token: string }
+    await callTool(ctx, 'employee_update', { confirm_token: up2.confirm_token })
+    expect((await payload.findByID({ collection: 'users', id, overrideAccess: true })).role).toBe(
+      'viewer',
+    )
+    await expect(
+      callTool(ctx, 'employee_update', { user_id: id, changes: { role: 'owner' } }),
+    ).rejects.toMatchObject({ status: 403 })
+    await expect(
+      callTool(ctx, 'employee_update', { user_id: id, changes: { active: false } }),
+    ).rejects.toThrow()
+    // Guards: not self, not another administrator.
+    await expect(
+      callTool(ctx, 'employee_update', { user_id: String(owner.id), changes: { role: 'staff' } }),
+    ).rejects.toMatchObject({ status: 403 })
+    await expect(
+      callTool(ctx, 'employee_set_active', { user_id: String(owner.id), active: false }),
+    ).rejects.toMatchObject({ status: 403 })
+    // Deactivate revokes tokens; reactivation does not revive them.
+    const off = (await callTool(ctx, 'employee_set_active', { user_id: id, active: false })) as {
+      confirm_token: string
+    }
+    await callTool(ctx, 'employee_set_active', { confirm_token: off.confirm_token })
+    expect((await payload.findByID({ collection: 'users', id, overrideAccess: true })).active).toBe(
+      false,
+    )
+    await expect(
+      callTool(ctx, 'employee_set_active', { user_id: id, active: false }),
+    ).rejects.toThrow()
+    // Another administrator's confirm_token is not usable by someone else.
+    const tok = (await callTool(ctx, 'employee_set_active', { user_id: id, active: true })) as {
+      confirm_token: string
+    }
+    await expect(
+      callTool({ payload, user: editor }, 'employee_set_active', {
+        confirm_token: tok.confirm_token,
+      }),
+    ).rejects.toMatchObject({ status: 403 })
+    await payload.delete({ collection: 'users', id, overrideAccess: true })
+  })
 })
