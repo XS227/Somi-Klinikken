@@ -396,8 +396,17 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI database integ
         client_id: 'https://claude.ai/oauth/mcp-oauth-client-metadata',
       }),
     ).rejects.toThrow('invalid_grant')
-    const token = await exchangeToken(payload, body)
+    const replayed = await exchangeToken(payload, body)
     await expect(exchangeToken(payload, body)).rejects.toThrow('invalid_grant')
+    // A reused code revokes what it issued (RFC 6749 §4.1.2).
+    await expect(oauthStaff(payload, `Bearer ${replayed.access_token}`)).rejects.toMatchObject({
+      status: 401,
+    })
+    const fresh = await issueCode(
+      { payload, user: owner },
+      { ...pending, nonce: crypto.randomUUID() },
+    )
+    const token = await exchangeToken(payload, { ...body, code: fresh })
     expect((await oauthStaff(payload, `Bearer ${token.access_token}`)).user.id).toBe(owner.id)
     const next = await exchangeToken(payload, {
       grant_type: 'refresh_token',
