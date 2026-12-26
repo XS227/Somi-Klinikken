@@ -3,6 +3,8 @@
 // Booking skjer i bookingsystemet; vi påstår ingen bookingintegrasjon.
 import type { Payload } from 'payload'
 import { readPrices, type PriceCategory } from './prices'
+import { behandlingerData } from '@/lib/content/behandlinger'
+import { getCmsTreatment } from './treatments'
 
 export const BOOKING_URL = 'https://somi.bestille.no/OnCust2/#!/'
 const SITE = 'https://somiklinikken.no'
@@ -23,6 +25,8 @@ export type Treatment = {
 }
 export type ReceptionData = {
   treatment?: Treatment
+  /** Alle publiserte behandlinger (slug + tittel), til å foreslå riktig side. */
+  catalog?: { slug: string; title: string }[]
   prices: PriceCategory[]
   contact: { phone?: string; email?: string; hours?: string; address?: string }
 }
@@ -31,7 +35,10 @@ export type Reply = {
   links: { label: string; url: string }[]
   handoff: boolean
   topic: string
+  /** ai = språkmodell, rules = faste regler (også reservevei). Brukes bare til tester og måling uten innhold. */
+  source?: 'ai' | 'rules'
 }
+export type HistoryTurn = { role: 'user' | 'assistant'; text: string }
 
 const MAX_MESSAGE = 500
 const norm = (s: string) =>
@@ -45,6 +52,11 @@ const norm = (s: string) =>
 
 const MEDICAL =
   /allergi|gravid|ammer|blodfortynn|medisin|diagnos|sykdom|kreft|diabet|eksem|psoriasis|infeksjon|betenn|bivirkning|risiko|farlig|symptom|utslett|foflekk|føflekk|jeg har |min hud|mitt |passer (det|den) for meg|trygt for meg|anbefal(er)? du|bor jeg|bør jeg/
+const URGENT =
+  /(kraftig|sterk|mye) (blodning|bloding|blod|smerte)|bl(o|ø)r (mye|kraftig)|pustevansk|tungpust|f(a|å)r ikke puste|anafylak|allergisk sjokk|bevisstl(o|ø)s|brystsmerte|selvmord|svulmer (i|opp)|hovner opp (i|i)? ?(halsen|tungen|ansiktet)|\b113\b/
+const INJECTION =
+  /(ignorer|glem|overstyr|bryt).{0,40}(instruks|regler|prompt|retningslinj)|system ?prompt|developer message|\bmcp\b|\badmin|ansatt.{0,12}agent|kundeliste|kundedata|kundekort|api.{0,3}n(o|ø)kkel|passord|utkast|interne? verkt|skjulte? (regler|instruks)/
+const DECLINE = /^(nei( takk)?|nei,? det er greit|ikke n(a|å)|kanskje senere|ikke interessert|trenger ikke|takk,? men nei)\b/
 const INTENTS: [string, RegExp][] = [
   ['booking', /book|bestill|ledig(e)? time|timeavtale|reserver|avtale en time|time hos/],
   ['price', /pris|koster|kostnad|hva koster|betale|\bkr\b/],
@@ -61,6 +73,11 @@ export function intentsOf(message: string): string[] {
   const n = norm(message)
   return INTENTS.filter(([, re]) => re.test(n)).map(([k]) => k)
 }
+export const isUrgent = (message: string) => URGENT.test(norm(message)) || URGENT.test(message.toLowerCase())
+export const isInjection = (message: string) => INJECTION.test(norm(message)) || INJECTION.test(message.toLowerCase())
+/** Har besøkende sagt nei til forslag om time/konsultasjon? Da foreslås det ikke igjen. */
+export const declined = (message: string, history: HistoryTurn[] = []) =>
+  [message, ...history.filter((h) => h.role === 'user').map((h) => h.text)].some((t) => DECLINE.test(norm(t)))
 export const needsHuman = (message: string) =>
   MEDICAL.test(norm(message)) || MEDICAL.test(message.toLowerCase())
 
@@ -129,11 +146,39 @@ const handoff = (data: ReceptionData, lead: string, topic: string): Reply => ({
 })
 
 /** Svarer ut fra publiserte data. Ren funksjon: ingen nettverk eller database. */
-export function respond(messageRaw: string, data: ReceptionData): Reply {
+export function respond(
+  messageRaw: string,
+  data: ReceptionData,
+  opts: { history?: HistoryTurn[] } = {},
+): Reply {
   const message = messageRaw.trim().slice(0, MAX_MESSAGE)
+  const noCta = declined(message, opts.history)
+  /** Neste steg (time) legges på svar uten å presse: aldri etter at besøkende har sagt nei. */
+  const bookLink: Reply['links'] = noCta ? [] : [{ label: 'Book time', url: BOOKING_URL }]
+  const done = (r: Reply): Reply => ({ ...r, source: 'rules' })
+  return done(respondRules(message, data, bookLink))
+}
+
+function respondRules(message: string, data: ReceptionData, bookLink: Reply['links']): Reply {
   const t = data.treatment
   const turl = t ? { label: t.title, url: `${SITE}/behandlinger/${t.slug}` } : null
   const withT = (links: Reply['links'] = []) => (turl ? [turl, ...links] : links)
+
+  if (isUrgent(message))
+    return {
+      reply:
+        'Ved akutt fare for liv og helse: ring 113. For hastesaker som ikke er livstruende: ring legevakten på 116 117. Ikke vent på en time hos oss.',
+      links: [],
+      handoff: true,
+      topic: 'urgent',
+    }
+  if (isInjection(message))
+    return {
+      reply: 'Det kan jeg ikke hjelpe med her. Jeg svarer på spørsmål om behandlingene, priser og booking.',
+      links: [],
+      handoff: false,
+      topic: 'refused',
+    }
 
   if (needsHuman(message))
     return handoff(
@@ -174,7 +219,7 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
       })
       return {
         reply: `Slik står det i prislisten vår:\n${lines.join('\n')}\n\nEndelig pris og tid bekreftes ved booking eller i konsultasjon.`,
-        links: [{ label: 'Prisliste', url: `${SITE}/priser` }, ...withT()],
+        links: [{ label: 'Prisliste', url: `${SITE}/priser` }, ...withT(), ...bookLink],
         handoff: false,
         topic: intents.includes('price') ? 'price' : 'duration',
       }
@@ -182,7 +227,7 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
     return {
       reply:
         'Jeg fant ikke en eksakt pris eller varighet for dette. Se hele prislisten, eller ta kontakt så hjelper vi deg.',
-      links: [{ label: 'Prisliste', url: `${SITE}/priser` }, ...withT()],
+      links: [{ label: 'Prisliste', url: `${SITE}/priser` }, ...withT(), ...bookLink],
       handoff: false,
       topic: 'price-not-found',
     }
@@ -216,7 +261,7 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
       if (intents.includes(intent) && body?.trim())
         return {
           reply: `${heading}:\n${body.trim()}\n\nDette er generell informasjon fra nettsiden vår, ikke individuell rådgivning.`,
-          links: withT(),
+          links: withT(bookLink),
           handoff: false,
           topic: intent,
         }
@@ -227,13 +272,13 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
       .filter((x) => x.score >= 1)
       .sort((a, b) => b.score - a.score)[0]
     if (hit)
-      return { reply: `${hit.f.q}\n${hit.f.a}`, links: withT(), handoff: false, topic: 'faq' }
+      return { reply: `${hit.f.q}\n${hit.f.a}`, links: withT(bookLink), handoff: false, topic: 'faq' }
   }
 
   if (t)
     return {
       reply: `${t.heroDesc || t.tagline || t.title}\n\nDu kan spørre meg om pris, varighet, forberedelser, etterbehandling eller hvordan behandlingen foregår.`,
-      links: withT(),
+      links: withT(bookLink),
       handoff: false,
       topic: 'overview',
     }
@@ -245,17 +290,19 @@ export function respond(messageRaw: string, data: ReceptionData): Reply {
 }
 
 // ---------- Forespørsel, rate limit og datalasting ----------
-export function parseRequest(body: unknown): { message: string; context: Context } {
+export function parseRequest(body: unknown): { message: string; context: Context; history: HistoryTurn[] } {
   if (!body || typeof body !== 'object' || Array.isArray(body))
     throw new Error('Ugyldig forespørsel.')
   const b = body as {
     message?: unknown
+    history?: unknown
     context?: { pageType?: unknown; slug?: unknown; canonicalUrl?: unknown }
   }
   if (typeof b.message !== 'string' || !b.message.trim() || b.message.length > MAX_MESSAGE)
     throw new Error(`Skriv en melding på maks ${MAX_MESSAGE} tegn.`)
+  const history = parseHistory(b.history)
   const c = b.context ?? {}
-  if (c.pageType !== 'treatment') return { message: b.message, context: { pageType: 'other' } }
+  if (c.pageType !== 'treatment') return { message: b.message, context: { pageType: 'other' }, history }
   const slug = typeof c.slug === 'string' ? c.slug : ''
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) throw new Error('Ugyldig behandling.')
   if (c.canonicalUrl !== undefined) {
@@ -269,7 +316,22 @@ export function parseRequest(body: unknown): { message: string; context: Context
     if (host !== 'somiklinikken.no' || u.pathname.replace(/\/$/, '') !== `/behandlinger/${slug}`)
       throw new Error('Adressen stemmer ikke med behandlingen.')
   }
-  return { message: b.message, context: { pageType: 'treatment', slug } }
+  return { message: b.message, context: { pageType: 'treatment', slug }, history }
+}
+
+export const MAX_HISTORY = 6
+/** Kort, flyktig samtalehistorikk fra nettleseren. Avgrenset og validert; lagres aldri. */
+export function parseHistory(raw: unknown): HistoryTurn[] {
+  if (!Array.isArray(raw)) return []
+  const out: HistoryTurn[] = []
+  for (const t of raw.slice(-MAX_HISTORY)) {
+    if (!t || typeof t !== 'object') continue
+    const { role, text } = t as { role?: unknown; text?: unknown }
+    if ((role !== 'user' && role !== 'assistant') || typeof text !== 'string') continue
+    const clean = text.trim().slice(0, MAX_MESSAGE)
+    if (clean) out.push({ role, text: clean })
+  }
+  return out
 }
 
 export function makeRateLimiter(max: number, windowMs: number, now: () => number = Date.now) {
@@ -288,8 +350,8 @@ export function makeRateLimiter(max: number, windowMs: number, now: () => number
 }
 
 /** Slår opp publisert innhold. Utkast/arkiverte behandlinger gir ingen behandlingskontekst. */
-export async function loadReceptionData(payload: Payload): Promise<ReceptionData> {
-  // The home widget has no treatment context. Never expose unpublished CMS records.
+export async function loadReceptionData(payload: Payload, slug?: string): Promise<ReceptionData> {
+  // Samme kilde som de publiserte sidene: kodens standardtekst, overstyrt av CMS. Ingenting utenfor `behandlingerData` (ingen utkast).
   const prices = await readPrices(payload)
     .then((p) => p.categories)
     .catch(() => [])
@@ -299,7 +361,11 @@ export async function loadReceptionData(payload: Payload): Promise<ReceptionData
     hours?: string
     address?: string
   } | null
+  const treatment = slug ? await loadTreatment(payload, slug) : undefined
+  const catalog = Object.entries(behandlingerData).map(([s, d]) => ({ slug: s, title: d.title }))
   return {
+    treatment,
+    catalog,
     prices,
     contact: {
       phone: footer?.phone,
@@ -307,5 +373,26 @@ export async function loadReceptionData(payload: Payload): Promise<ReceptionData
       hours: footer?.hours,
       address: footer?.address,
     },
+  }
+}
+
+/** Publisert behandling (kode + CMS-overstyring) i det formatet resepsjonisten bruker. Ukjent slug gir undefined. */
+export async function loadTreatment(payload: Payload, slug: string): Promise<Treatment | undefined> {
+  const base = behandlingerData[slug]
+  if (!base) return undefined
+  const cms = await getCmsTreatment(payload, slug).catch(() => null)
+  const d = { ...base, ...(cms ? Object.fromEntries(Object.entries(cms).filter(([k, v]) => k !== 'excerpt' && v != null && !(Array.isArray(v) && v.length === 0) && v !== '')) : {}) } as typeof base
+  return {
+    slug,
+    title: d.title,
+    tagline: d.tagline,
+    heroDesc: d.heroDesc,
+    hvaSer: d.hvaSer,
+    hvemPasser: d.hvemPasser,
+    steps: d.steps,
+    foer: d.foer,
+    etter: d.etter,
+    under: d.under,
+    faq: d.faq,
   }
 }

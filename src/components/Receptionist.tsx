@@ -1,11 +1,28 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 type Msg = { from: 'user' | 'bot'; text: string; links?: { label: string; url: string }[] }
 const TREATMENT = /^\/behandlinger\/([a-z0-9-]+)\/?$/
 const BUBBLE_MS = 5000
+
+/**
+ * Anonyme, samtykkebevisste målinger: bare hendelsens navn og sidetype. Aldri meldingstekst, behandling, adresse eller IDer.
+ * Ingenting sendes hvis nettleseren ber om det (Global Privacy Control / Do Not Track) eller samtykke er avslått.
+ * Et klikk på bookinglenken er et klikk, ikke en bekreftet booking.
+ */
+type Gtag = (...args: unknown[]) => void
+function track(event: 'receptionist_open' | 'receptionist_cta_click' | 'booking_outbound_click', pageType: 'treatment' | 'other') {
+  try {
+    const w = window as Window & { gtag?: Gtag; __somiConsent?: { analytics?: boolean } }
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
+    if (nav.globalPrivacyControl || navigator.doNotTrack === '1' || w.__somiConsent?.analytics === false) return
+    w.gtag?.('event', event, { page_type: pageType })
+  } catch {}
+}
+const BOOKING_HOST = 'somi.bestille.no'
 
 /**
  * Offentlig resepsjonist nederst til høyre. Åpner aldri av seg selv. På behandlingssider vises
@@ -19,6 +36,7 @@ export default function Receptionist() {
   const [busy, setBusy] = useState(false)
   const [text, setText] = useState('')
   const [msgs, setMsgs] = useState<Msg[]>([])
+  const pageType = slug ? 'treatment' : 'other'
   const input = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const log = useRef<HTMLDivElement>(null)
@@ -70,6 +88,8 @@ export default function Receptionist() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           message,
+          // Kort, flyktig historikk så oppfølgingsspørsmål henger sammen. Lagres ikke på serveren.
+          history: msgs.slice(-6).map((m) => ({ role: m.from === 'user' ? 'user' : 'assistant', text: m.text.slice(0, 500) })),
           context: slug
             ? {
                 pageType: 'treatment',
@@ -137,13 +157,24 @@ export default function Receptionist() {
                 : 'Hei! Jeg er SOMIs digitale resepsjonist. Hva lurer du på om priser eller booking?'}
             </div>
             <div className="somi-rcp__shortcuts">
-              <a href="/booking">Bestill time</a>
+              <Link href="/booking" onClick={() => track('receptionist_cta_click', pageType)}>
+                Bestill time
+              </Link>
             </div>
             {msgs.map((m, i) => (
               <div key={i} className={`somi-rcp__m somi-rcp__m--${m.from}`}>
                 {m.text}
                 {m.links?.map((l) => (
-                  <a key={l.url} href={l.url}>
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    onClick={() => {
+                      track('receptionist_cta_click', pageType)
+                      try {
+                        if (new URL(l.url, location.href).hostname === BOOKING_HOST) track('booking_outbound_click', pageType)
+                      } catch {}
+                    }}
+                  >
                     {l.label}
                   </a>
                 ))}
@@ -152,8 +183,8 @@ export default function Receptionist() {
             {busy && <div className="somi-rcp__m somi-rcp__m--bot">…</div>}
           </div>
           <div className="somi-rcp__note">
-            Generell informasjon fra nettsiden. Ingen medisinsk rådgivning. Ikke skriv
-            personopplysninger.
+            Generell informasjon fra nettsiden, ingen medisinsk rådgivning. Ikke skriv helseopplysninger eller
+            personopplysninger. Svar kan lages av en KI-tjeneste. Samtalen lagres ikke.
           </div>
           <form className="somi-rcp__form" onSubmit={send}>
             <input
@@ -183,7 +214,13 @@ export default function Receptionist() {
         aria-label={open ? 'Lukk resepsjonisten' : 'Åpne SOMIs digitale resepsjonist'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => {
+          if (open) close()
+          else {
+            setOpen(true)
+            track('receptionist_open', pageType)
+          }
+        }}
       >
         {open ? 'Lukk' : null}
       </button>
