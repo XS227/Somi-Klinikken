@@ -33,7 +33,7 @@ export async function POST(req: Request, { params }: Ctx) {
     const when = b.scheduledAt ? new Date(b.scheduledAt) : new Date()
     if (isNaN(when.getTime())) return NextResponse.json({ error: 'Ugyldig tidspunkt.' }, { status: 400 })
     const doc = await a.payload.update({ collection: 'newsletter-campaigns', id, data: {
-      status: 'scheduled', scheduledAt: when.toISOString(), approvedAt: new Date().toISOString(), approvedBy: String(b.approvedBy || a.user.email).slice(0, 120) } })
+      status: 'scheduled', scheduledAt: when.toISOString(), approvedAt: new Date().toISOString(), approvedBy: String(a.user.email).slice(0, 120) } })
     return NextResponse.json({ doc, warning: !cfg.sendingEnabled || !cfg.smtpConfigured ? 'Planlagt, men serveren sender ikke før SMTP er konfigurert og utsendelse er aktivert.' : undefined })
   }
 
