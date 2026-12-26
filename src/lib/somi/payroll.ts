@@ -157,7 +157,7 @@ async function submit(api: Api,data:Batch,save:(batch:Batch)=>Promise<void>) {
     const p=plan.employees[id]
     const types=await list(api,'/salary/type',{id:String(p.salaryType),isInactive:'false',fields:'id'})
     if (types.length!==1 || types[0].id!==p.salaryType) throw Error('Ugyldig lønnsart')
-    const prior=await list(api,'/salary/payslip',{employeeId:String(id),yearFrom:String(year),yearTo:String(year+1),fields:'id,year,month'})
+    const prior=await list(api,'/salary/payslip',{employeeId:String(id),yearFrom:String(year),monthFrom:'1',yearTo:String(year+1),monthTo:'1',fields:'id,year,month'})
     for (const row of prior)
       if (row.year!==year||!Number.isInteger(row.month)||row.month===month) throw Error('Kontroller eksisterende lønnsslipper')
   }
