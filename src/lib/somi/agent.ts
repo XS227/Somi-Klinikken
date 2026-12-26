@@ -1,3 +1,5 @@
+import { payroll } from './payroll'
+import { payrollConnection, configuration } from './tripletex'
 import { can, type Capability } from './access'
 import { panelOverview } from './overview'
 import { seoSummary } from './seo'
@@ -22,6 +24,13 @@ const schema = (properties: Record<string, unknown> = {}, required: string[] = [
   additionalProperties: false,
 })
 export const agentTools: Tool[] = [
+  ...(process.env.SI_PAYROLL_DIR ? [{
+    name: 'prepare_payroll',
+    capability: 'settings' as const,
+    description: 'Hent godkjente timer direkte fra Tripletex når aktivert og klargjør lønnsutkast for YYYY-MM. Godkjenning kun i Tripletex-panelet.',
+    inputSchema: schema({ month: string }, ['month']),
+    write: true,
+  }] : []),
   {
     name: 'panel_overview',
     description:
@@ -281,6 +290,15 @@ export async function callTool(
   const tool = agentTools.find((t) => t.name === name)
   if (!tool) throw new PanelError('Ukjent SOMI-verktøy.')
   requireCapability(ctx, tool.capability)
+  if (name === 'prepare_payroll') {
+    const cfg = configuration()
+    const month = textArg(args, 'month', 7, true)
+    if (!cfg) throw new PanelError('Koble til Tripletex først.')
+    try {
+      const result = await payroll(cfg, month, 'prepare', String(ctx.user.id), '', '', () => payrollConnection(cfg))
+      return { month, state: result?.state }
+    } catch { throw new PanelError('Kontroller timelisten i Tripletex-panelet.') }
+  }
   const { payload, user } = ctx
   const auth = { user, overrideAccess: false as const, depth: 0 }
   if (name === 'panel_overview') return panelOverview(ctx)

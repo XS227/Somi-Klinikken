@@ -17,7 +17,7 @@ export function InternalLinkList({ links }: { links: InternalLink[] }) {
         >
           <strong style={{ fontFamily: 'Georgia,serif', fontSize: 16, lineHeight: 1.3 }}>{l.anchor}</strong>
           <span style={{ fontSize: 13, color: 'rgba(56,56,56,0.65)', lineHeight: 1.5 }}>{l.desc}</span>
-          <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600 }}>Les mer →</span>
+          <span style={{ fontSize: 13, color: '#383838', fontWeight: 600 }}>Les mer →</span>
         </a>
       ))}
     </div>

@@ -1,32 +1,24 @@
 import { normalizePhone } from './phone'
 
 /**
- * Hvem slipper inn via Vipps. Tidligere en hardkodet telefonliste; nå:
- *  1. en registrert, aktiv medarbeider (kjent Vipps-identitet, eller opprettet i panelet/SOMI
- *     med dette verifiserte nummeret og ennå uten Vipps-kobling), eller
- *  2. et nødnummer (SOMI_BOOTSTRAP_PHONES, ellers de to opprinnelige) slik at ingen låses ute og
- *     første administrator kan komme inn i en tom database.
- * Ukjente numre avvises uten å lage noen konto. Deaktiverte kontoer avvises før token utstedes.
+ * Hvem slipper inn i panelet via Vipps: nummeret må stå på den private listen
+ * SOMI_VIPPS_STAFF_PHONES (tom liste = ingen), og en eventuell konto må være aktiv.
+ * Å registrere en medarbeider i panelet/SOMI gir altså ikke adgang alene.
  */
-const DEFAULT_BOOTSTRAP = ['+4741227175', '+4745219525']
-export function bootstrapPhones(env: string | undefined = process.env.SOMI_BOOTSTRAP_PHONES) {
-  const list = env
-    ? env
-        .split(',')
-        .map((p) => normalizePhone(p.trim()))
-        .filter(Boolean)
-    : DEFAULT_BOOTSTRAP
-  return list
+export function staffPhones(env: string | undefined = process.env.SOMI_VIPPS_STAFF_PHONES) {
+  return (env || '')
+    .split(',')
+    .map((p) => normalizePhone(p.trim()))
+    .filter((p) => /^\+[1-9]\d{7,14}$/.test(p))
 }
 type Candidate = { active?: boolean | null } | null | undefined
 export function loginAllowed(opts: {
   phone: string
   existing: Candidate // funnet via Vipps-identitet
   preRegistered: Candidate // funnet via verifisert telefonnummer, uten Vipps-kobling
-  bootstrap?: string[]
+  listed?: string[]
 }): boolean {
-  const { phone, existing, preRegistered, bootstrap = bootstrapPhones() } = opts
-  if (existing) return existing.active !== false
-  if (preRegistered) return preRegistered.active !== false
-  return Boolean(phone) && bootstrap.includes(phone)
+  const { phone, existing, preRegistered, listed = staffPhones() } = opts
+  if (!phone || !listed.includes(phone)) return false
+  return (existing ?? preRegistered)?.active !== false
 }

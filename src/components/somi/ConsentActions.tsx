@@ -33,13 +33,13 @@ export function ConsentActions({ nonce }: { nonce?: string }) {
           <button disabled={busy} onClick={() => submit('approve')}>
             Godkjenn tilkobling
           </button>{' '}
-          <button disabled={busy} onClick={() => submit('deny')}>
+          <button className="somi-secondary" disabled={busy} onClick={() => submit('deny')}>
             Avbryt
           </button>
           <hr />
         </>
       )}
-      <button disabled={busy} onClick={() => submit('revoke_mine')}>
+      <button className="somi-secondary" disabled={busy} onClick={() => submit('revoke_mine')}>
         Fjern mine SOMI-tilkoblinger
       </button>
       <p role="status">{message}</p>

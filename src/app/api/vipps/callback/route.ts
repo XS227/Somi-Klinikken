@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 import crypto from 'crypto'
 import { normalizePhone } from '@/lib/somi/phone'
 import { loginAllowed } from '@/lib/somi/loginGate'
+import { createCustomerSession, customerCookie, sessionOptions } from '@/lib/circle'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +27,13 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const code = searchParams.get('code')
   const stateParam = searchParams.get('state')
 
+  const customer = req.cookies.get('vipps_csrf')?.value.startsWith('customer.') === true
+  function failedLogin() {
+    const response = NextResponse.redirect(new URL(customer ? '/min-side?feil=vipps' : '/admin/login?error=vipps_timeout', SITE_ORIGIN))
+    clearAuthCookies(response)
+    return response
+  }
+  if (customer && !code) return failedLogin()
   if (!code || !stateParam) {
     return NextResponse.json({ error: 'Missing code or state' }, { status: 400 })
   }
@@ -34,7 +42,6 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const storedCsrf = req.cookies.get('vipps_csrf')?.value
 
   if (!verifier || !storedCsrf) {
-    console.error('[vipps/callback] Missing session cookies. Cookie header:', req.headers.get('cookie')?.slice(0, 120))
     return NextResponse.json({ error: 'Missing session cookies' }, { status: 400 })
   }
 
@@ -45,7 +52,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   } catch {
     return NextResponse.json({ error: 'Invalid state' }, { status: 400 })
   }
-  if (stateData.csrf !== storedCsrf) {
+  if (!stateData || stateData.csrf !== storedCsrf || !Number.isFinite(stateData.t) || Math.abs(Date.now() - stateData.t) > 1800000) {
     return NextResponse.json({ error: 'CSRF mismatch' }, { status: 400 })
   }
 
@@ -97,14 +104,11 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     })
   } catch (err) {
     console.error('[vipps/callback] Token exchange fetch failed:', err)
-    const denied = NextResponse.redirect(new URL('/admin/login?error=vipps_timeout', SITE_ORIGIN))
-    clearAuthCookies(denied)
-    return denied
+    return failedLogin()
   }
 
   if (!tokenRes.ok) {
-    const err = await tokenRes.text()
-    return NextResponse.json({ error: 'Token exchange failed', detail: err }, { status: 500 })
+    return failedLogin()
   }
   const tokenData = await tokenRes.json()
   const accessToken: string = tokenData.access_token
@@ -126,17 +130,29 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     })
   } catch (err) {
     console.error('[vipps/callback] Userinfo fetch failed:', err)
-    const denied = NextResponse.redirect(new URL('/admin/login?error=vipps_timeout', SITE_ORIGIN))
-    clearAuthCookies(denied)
-    return denied
+    return failedLogin()
   }
   if (!userInfoRes.ok) {
-    return NextResponse.json({ error: 'Failed to fetch userinfo' }, { status: 500 })
+    return failedLogin()
   }
   const userInfo = await userInfoRes.json()
 
   const sub: string = userInfo.sub
   const phone = normalizePhone(userInfo.phone_number ?? userInfo.phoneNumber)
+  if (customer) {
+    // Purpose comes from the HTTP-only CSRF cookie matched above, never a return URL.
+    if (typeof sub !== 'string' || !sub.trim()) return failedLogin()
+    try {
+      const session = await createCustomerSession(sub, phone)
+      const response = NextResponse.redirect(new URL('/min-side', SITE_ORIGIN))
+      response.headers.set('Cache-Control', 'private, no-store')
+      response.cookies.set(customerCookie, session, sessionOptions)
+      clearAuthCookies(response)
+      return response
+    } catch {
+      return failedLogin()
+    }
+  }
   const vippsName: string | undefined = userInfo.name ?? userInfo.given_name ?? undefined
   const name: string = vippsName ?? 'Vipps User'
   const email: string = userInfo.email ?? `${sub}@vipps.user`

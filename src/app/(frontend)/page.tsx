@@ -1,4 +1,5 @@
 import React from 'react'
+import { fallbackPostImage } from '@/lib/content/postImage'
 import type { Metadata } from 'next'
 import { PRIORITY_TREATMENTS, TREATMENT_LINKS } from '@/lib/internalLinks'
 import Image from 'next/image'
@@ -7,23 +8,67 @@ import config from '@payload-config'
 import './styles.css'
 
 export const metadata: Metadata = {
-  title: 'SOMI Klinikken i Sandnes | Microblading, Permanent Makeup, Hud & Laser',
+  title: 'SOMI Klinikken | Hudklinikk i Sandnes – hudpleie, bryn og laser',
   description:
-    'SOMI Klinikken i Sandnes tilbyr microblading, permanent makeup, bryn og vipper, hudpleie og laser. Bestill time online på vår bookingside.',
+    'Besøk SOMI Klinikken i Langgata 31 i Sandnes. Se priser for hudpleie, microblading, brasiliansk voksing og laser, eller bestill en gratis konsultasjon.',
   openGraph: {
     type: 'website',
-    title: 'SOMI Klinikken i Sandnes',
-    description: 'Microblading, permanent makeup, bryn og vipper, hudpleie og laser.',
+    siteName: 'SOMI Klinikken',
+    url: 'https://somiklinikken.no/',
+    title: 'SOMI Klinikken – hudklinikk i Sandnes',
+    description:
+      'Medisinsk hudpleie, laser, bryn og vipper og permanent makeup i Langgata 31, Sandnes. Gratis konsultasjon.',
     images: ['/img/brand/logo.png'],
   },
   alternates: {
-    canonical: 'https://somiklinikken.no',
+    canonical: 'https://somiklinikken.no/',
   },
 }
 
 export const revalidate = 60
 
 const BOOKING_URL = '/booking'
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SOMI Klinikken',
+  alternateName: 'SOMI',
+  url: 'https://somiklinikken.no/',
+  inLanguage: 'nb-NO',
+}
+
+// Mest ettersøkt i Sandnes (Search Console 26.06–25.09.2026) – hver intensjon får én tydelig landingsside.
+const topCategories: {
+  title: string
+  desc: string
+  href: string
+  cta: string
+  img: string
+  video?: string
+  poster?: string
+  alt: string
+}[] = [
+  { title: 'hudpleie', desc: 'Medisinsk hudpleie, Dermalogica, PRX-T33 og BioRePeel', href: '/behandlinger/medisinsk-hudpleie', cta: 'se hudpleie', img: '/img/kategorier/hudpleie.webp', video: '/v/kort/hudpleie.mp4', poster: '/img/kategorier/hudpleie-poster.webp', alt: 'Hudpleie hos SOMI Klinikken i Sandnes' },
+  { title: 'tatovering', desc: 'Laser tatoveringsfjerning med gratis konsultasjon', href: '/behandlinger/laser-tattoo-removal', cta: 'fjern tatovering', img: '/img/kategorier/tatoveringsfjerning.webp', video: '/v/kort/tatovering.mp4', poster: '/img/kategorier/tatovering-poster.webp', alt: 'Laser tatoveringsfjerning i Sandnes' },
+  { title: 'laser', desc: 'Varig hårfjerning med laserspesialist', href: '/behandlinger/laser-harfjerning', cta: 'se laser hårfjerning', img: '/img/kategorier/laser-harfjerning.webp', video: '/v/kort/laser.mp4', poster: '/img/kategorier/laser-poster.webp', alt: 'Laser hårfjerning i Sandnes' },
+  { title: 'bryn', desc: 'Microblading, powderbrows og brynstyling', href: '/behandlinger/permanent-makeup', cta: 'se bryn', img: '/img/kategorier/bryn.webp', video: '/v/kort/bryn.mp4', poster: '/img/kategorier/bryn-poster.webp', alt: 'Microblading og powderbrows i Sandnes' },
+  { title: 'vipper', desc: 'Vippeløft og brynlaminering', href: '/behandlinger/vippeloft-sandnes', cta: 'se vippeløft', img: '/img/kategorier/permanent-makeup.webp', video: '/v/kort/vipper.mp4', poster: '/img/kategorier/vipper-poster.webp', alt: 'Vippeløft i Sandnes' },
+  { title: 'injeksjoner', desc: 'Rynkebehandling og filler med naturlig uttrykk', href: '/behandlinger/injeksjonsbehandlinger', cta: 'se injeksjoner', img: '/img/kategorier/injeksjoner.webp', alt: 'Injeksjonsbehandlinger i Sandnes' },
+]
+
+const faqs = [
+  { q: 'Hvor ligger SOMI Klinikken?', a: 'Vi holder til i Langgata 31, 4306 Sandnes, i sentrum av Sandnes.' },
+  { q: 'Hvordan bestiller jeg time?', a: 'Du bestiller time online på bookingsiden vår, eller ringer oss på +47 929 39 171.' },
+  { q: 'Tilbyr dere gratis konsultasjon?', a: 'Ja. På en gratis konsultasjon ser vi på huden eller området sammen med deg og snakker om hva du ønsker og hva du kan forvente, uten at du trenger å ha bestemt deg for en behandling.' },
+  { q: 'Hvilke behandlinger tilbyr SOMI Klinikken?', a: 'Medisinsk og klassisk hudpleie, laser tatoveringsfjerning, laser hårfjerning, bryn og vipper med microblading, powderbrows og vippeløft, permanent makeup, fjerning av permanent makeup og injeksjonsbehandlinger.' },
+]
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}
 
 // Fallback reviews – vises hvis Google Places API ikke er konfigurert
 const fallbackReviews = [
@@ -44,6 +89,9 @@ const pageScript = `
     prev.addEventListener('click',function(){slider.scrollBy({left:-step(),behavior:'smooth'});});
     next.addEventListener('click',function(){slider.scrollBy({left:step(),behavior:'smooth'});});
   }
+  // Kategorikort: fade inn én gang
+  var grid=document.querySelector('[data-cat-grid]');
+  if(grid&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:0.1});io.observe(grid);}else if(grid){grid.classList.add('is-in');}
   // Parallax + motion
   var motionEls=document.querySelectorAll('[data-motion-media]');
   var band=document.querySelector('[data-parallax-band]');
@@ -72,10 +120,9 @@ function formatDate(dateStr: string | null | undefined) {
 
 export default async function HomePage() {
   // Fetch blog posts and homepage global from Payload
-  let blogPosts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; featuredImage?: { url?: string | null } | null }[] = []
-  let heroTagline = 'Velkommen til SOMI Klinikken'
-  let heroTitle = 'Skånsomme behandlinger med presisjon og naturlig uttrykk.'
-  let heroSubtitle = 'Vi legger vekt på kvalitet, veiledning og riktig behandling for et trygt og profesjonelt resultat.'
+  let blogPosts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; featuredImage?: { url?: string | null } | null; category?: string | null; relatedTreatments?: string[] | null }[] = []
+  let heroTagline = 'SOMI Klinikken · Langgata 31, Sandnes'
+  let heroSubtitle = 'Medisinsk hudpleie, laser, bryn og vipper med presisjon og naturlig uttrykk. Book time online eller start med en gratis konsultasjon.'
   try {
     const payload = await getPayload({ config })
     const [postsResult, homepageGlobal] = await Promise.all([
@@ -84,9 +131,8 @@ export default async function HomePage() {
     ])
     blogPosts = postsResult.docs as typeof blogPosts
     if (homepageGlobal) {
-      const hp = homepageGlobal as { heroTagline?: string; heroTitle?: string; heroSubtitle?: string }
+      const hp = homepageGlobal as { heroTagline?: string; heroSubtitle?: string }
       if (hp.heroTagline) heroTagline = hp.heroTagline
-      if (hp.heroTitle) heroTitle = hp.heroTitle
       if (hp.heroSubtitle) heroSubtitle = hp.heroSubtitle
     }
   } catch {
@@ -95,56 +141,39 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <main>
 
-        {/* ── 1. Hero – Google Maps 360° Embed ──────────────────── */}
-        <section className="hero hero--video" style={{ minHeight: '85vh', position: 'relative' }}>
-          {/* 360 Street View embed */}
-          <iframe
-            src="https://www.google.com/maps?q=58.8526394,5.7358005&layer=c&cbll=58.8526394,5.7358005&cbp=12,0,0,0,0&output=embed"
-            width="100%"
-            height="100%"
-            style={{
-              border: 0,
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              zIndex: 0,
-            }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="SOMI Klinikken 360° visning"
+        {/* ── 1. Hero – stående video (mobil: full bredde, desktop: ramme ved siden av teksten) ── */}
+        <section className="hero hero--video hero--portrait">
+          <video
+            className="hero-video-bg hero-portrait-bg"
+            src="/v/somi-klinikken-interior-hero.mp4"
+            poster="/img/klinikk/somi-klinikken-interior-poster.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
           />
-          {/* Fallback background if iframe fails */}
-          <div style={{
-            position: 'absolute', inset: 0, zIndex: 0,
-            backgroundImage: 'url(/img/klinikk/somi-klinikken-interior-sandnes.webp)',
-            backgroundSize: 'cover', backgroundPosition: 'center',
-          }} aria-hidden="true" />
           <div className="hero-video-overlay" aria-hidden="true" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="hero-snow" aria-hidden="true" />
+          <div className="container hero-portrait-grid">
             <div className="hero-video-content reveal">
               <div className="kicker">{heroTagline}</div>
-              <h1 className="h1">{heroTitle}</h1>
+              <h1 className="h1">Hudklinikk i Sandnes – hudpleie, laser og permanent makeup</h1>
               <p>{heroSubtitle}</p>
               <div className="cta-row">
-                {/* Del 3F: Nøytral CTA-knapp (#6B7B8D) kun på forsiden */}
-                <a
-                  className="btn"
-                  href={BOOKING_URL}
-                  style={{
-                    background: '#6B7B8D', color: '#fff', border: 'none',
-                    fontWeight: 600, boxShadow: '0 8px 22px rgba(107,123,141,0.35)',
-                  }}
-                >
-                  Book time
-                </a>
-                <a className="btn btn--ghost" href="/priser">
-                  Se priser
-                </a>
+                <a className="btn btn--accent" href={BOOKING_URL}>Book time</a>
+                <a className="btn btn--ghost" href="/behandlinger/gratis-konsultasjon">Gratis konsultasjon</a>
               </div>
+              <ul className="hero-trust" aria-label="Hvorfor SOMI">
+                <li>5.0 på Google</li>
+                <li>Over 13 års erfaring</li>
+                <li>Autorisert helsepersonell</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -172,7 +201,7 @@ export default async function HomePage() {
               {/* BOOKING */}
               <a href={BOOKING_URL} style={{
                 display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 8,
-                padding: '20px 14px', borderRadius: 12, background: 'rgba(92,92,92,0.94)',
+                padding: '20px 14px', borderRadius: 12, background: '#383838',
                 border: '1px solid rgba(56,56,56,0.25)', boxShadow: '0 8px 22px rgba(0,0,0,0.08)',
                 textDecoration: 'none', color: '#fff', transition: 'transform 180ms ease',
               }}>
@@ -208,77 +237,109 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ── 2. Behandlingskategorier ───────────────────────────────── */}
+        {/* ── 2. Mest ettersøkt – kort med bevegelse, stående format ───────── */}
         <section className="section section--tight">
           <div className="container">
             <div className="reveal">
-              <div className="kicker">Behandlinger</div>
+              <div className="kicker">Behandlinger i Sandnes</div>
               <h2 className="h2" style={{ marginTop: 8 }}>Hva kan vi hjelpe deg med?</h2>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 12, marginTop: 24 }}>
-              {([
-                { title: 'Permanent makeup',           desc: 'Microblading, Powderbrows, Lipblush',       slug: 'permanent-makeup' },
-                { title: 'Laser hårfjerning',          desc: 'Varig og effektiv hårfjerning med laser',   slug: 'laser-harfjerning' },
-                { title: 'Medisinsk hudpleie',         desc: 'PRX-T33, Dyprens, Peel og mer',             slug: 'medisinsk-hudpleie' },
-                { title: 'PRX-T33',                    desc: 'Biorevitalisering uten nåler',              slug: 'prx-t33' },
-                { title: 'BioRePeel CL3',               desc: 'Skånsom peeling og hudfornyelse',           slug: 'biorepeel-cl3' },
-                { title: 'Klassisk hudpleie',          desc: 'Skreddersydde ansiktsbehandlinger',         slug: 'klassisk-hudpleie' },
-                { title: 'Laser tatoveringsfjerning',  desc: 'Laserbehandling med Zimmer-kjøling',         slug: 'laser-tattoo-removal' },
-                { title: 'Fjerning av permanent makeup', desc: 'PMU-fjerning og laserfjerning av bryn',    slug: 'fjerning-permanent-makeup' },
-                { title: 'Injeksjonsbehandlinger',     desc: 'Naturlig foryngelse med erfaren behandler', slug: 'injeksjonsbehandlinger' },
-                { title: 'Biostimulatorer',             desc: 'Ny kategori – mer informasjon kommer snart', slug: 'biostimulatorer', comingSoon: true },
-                { title: 'Hårfjerning voks/elektrolyse', desc: 'Rask og skånsom behandling',             slug: 'harfjerning-voks-elektrolyse' },
-                { title: 'Gratis konsultasjon',        desc: 'Kom innom – vi hjelper deg videre',         slug: 'gratis-konsultasjon' },
-              ] as { title: string; desc: string; slug: string; comingSoon?: boolean }[]).map((cat) => {
-                const card = (
-                  <>
-                    {cat.comingSoon && (
-                      <span style={{
-                        width: 'fit-content', padding: '4px 8px', borderRadius: 999,
-                        background: 'rgba(107,123,141,.10)', color: '#6B7B8D',
-                        fontSize: 10, fontWeight: 700, letterSpacing: '.04em', textTransform: 'uppercase',
-                      }}>
-                        Kommer snart
-                      </span>
-                    )}
-                    <strong style={{ fontFamily: 'Georgia,serif', fontSize: 17, lineHeight: 1.2 }}>{cat.title}</strong>
-                    <span style={{ fontSize: 14, color: 'rgba(56,56,56,.65)' }}>{cat.desc}</span>
-                    <span style={{ fontSize: 13, color: 'rgba(56,56,56,.45)', marginTop: 2 }}>
-                      {cat.comingSoon ? 'Mer informasjon kommer' : 'Se behandling →'}
-                    </span>
-                  </>
-                )
-
-                const style = {
-                  display: 'grid', gap: 6, padding: '18px 20px', borderRadius: 18,
-                  background: '#fff', border: '1px solid rgba(56,56,56,0.08)',
-                  boxShadow: '0 8px 22px rgba(0,0,0,0.03)', textDecoration: 'none',
-                  color: 'inherit', transition: 'transform 180ms ease',
-                } as const
-
-                return cat.comingSoon ? (
-                  <div key={cat.slug} style={{ ...style, opacity: 0.92 }}>{card}</div>
-                ) : (
-                  <a key={cat.slug} href={`/behandlinger/${cat.slug}`} style={style}>{card}</a>
-                )
-              })}
-            </div>
-            <div className="cta-row" style={{ marginTop: 20 }}>
-              <a className="btn" href="/behandlinger">Alle behandlinger</a>
-              <a className="btn btn--accent" href={BOOKING_URL}>Book time</a>
+            <div className="cat-grid" data-cat-grid>
+              {topCategories.slice(0, 3).map((c, i) => (
+                <a key={c.href} href={c.href} className="cat-card" style={{ transitionDelay: `${(i % 3) * 120}ms` }}>
+                  {c.video ? (
+                    <video className="cat-media" src={c.video} poster={c.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="cat-media" src={c.img} alt={c.alt} loading="lazy" width={1000} height={666} />
+                  )}
+                  <span className="cat-overlay" aria-hidden="true" />
+                  <h3 className="cat-name">{c.title}</h3>
+                  <span className="cat-desc">{c.desc}</span>
+                  <span className="cat-btn">{c.cta}</span>
+                </a>
+              ))}
             </div>
             <p style={{ marginTop: 20, fontSize: 14, lineHeight: 1.8, color: 'rgba(56,56,56,.7)', maxWidth: '72ch' }}>
-              Mest etterspurt hos oss i Sandnes:{' '}
+              Se også behandlingene våre i Sandnes:{' '}
               {PRIORITY_TREATMENTS.map((s, i) => (
                 <React.Fragment key={s}>
                   {i > 0 && (i === PRIORITY_TREATMENTS.length - 1 ? ' og ' : ', ')}
-                  <a href={TREATMENT_LINKS[s].href} style={{ color: '#6B7B8D', textDecoration: 'underline' }}>
+                  <a href={TREATMENT_LINKS[s].href} style={{ color: '#383838', textDecoration: 'underline', textUnderlineOffset: 3 }}>
                     {TREATMENT_LINKS[s].anchor}
                   </a>
                 </React.Fragment>
               ))}
               .
             </p>
+            <div className="cta-row" style={{ marginTop: 20 }}>
+              <a className="btn" href="/behandlinger">Alle behandlinger</a>
+              <a className="btn" href="/priser">Se priser</a>
+              <a className="btn btn--accent" href={BOOKING_URL}>Book time</a>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 3. Resultater ─────────────────────────────────────────────── */}
+        <section className="section section--tight">
+          <div className="container">
+            <div className="reveal" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+              <h2 className="h2">Resultater fra klinikken</h2>
+              <a href="/resultater" style={{ fontSize: 14, color: '#383838', fontWeight: 600, whiteSpace: 'nowrap' }}>Se alle →</a>
+            </div>
+            <div className="results-grid">
+              {[
+                { src: '/img/resultater/microblading-naturlige-bryn-somi-sandnes-4.webp', alt: 'Microblading – naturlige bryn hos SOMI Klinikken i Sandnes' },
+                { src: '/img/resultater/laser-tattoofjerning-for-etter-2-behandlinger-somi-klinikken-sandnes.webp', alt: 'Laser tatoveringsfjerning – før og etter to behandlinger i Sandnes' },
+                { src: '/img/resultater/pmu-permanent-makeup-resultat-somi-sandnes-1.webp', alt: 'Permanent makeup – resultat hos SOMI Klinikken i Sandnes' },
+              ].map((r) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={r.src} className="results-img" src={r.src} alt={r.alt} loading="lazy" width={800} height={1000} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Google Anmeldelser ────────────────────────────────────── */}
+        <section className="section section--tight google-reviews" aria-label="Google anmeldelser">
+          <div className="container">
+            <div className="reviews-wrap reveal">
+              <div className="reviews-head">
+                <div>
+                  <div className="kicker">Google anmeldelser</div>
+                  <h2 className="h2" style={{ margin: '10px 0 0' }}>Kundene våre gir oss topp score</h2>
+                </div>
+                <div className="reviews-rating" aria-label="5 av 5 stjerner på Google">
+                  <div className="stars" aria-hidden="true">
+                    ★ ★ ★ ★ ★ <span className="score">5.0 på Google</span>
+                  </div>
+                  <p className="muted" style={{ margin: 0 }}>
+                    Basert på verifiserte anmeldelser på Google Maps.
+                  </p>
+                </div>
+              </div>
+
+              <div className="review-grid">
+                {fallbackReviews.map((r, i) => (
+                  <div className="review-card" key={i}>
+                    <div className="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+                    <p>{r.text}</p>
+                    <p className="who">{r.author}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <a
+                  className="btn btn--primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://maps.app.goo.gl/9qHxGotoAzbhiWdq6"
+                >
+                  Se alle anmeldelser på Google
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -411,51 +472,33 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ── Values ───────────────────────────────────────────────── */}
-        <section className="section section--tight">
-          <div className="container reveal" style={{ textAlign: 'center' }}>
-            <h2 className="h2">Kvalitet, presisjon og naturlig resultat</h2>
-            <div className="check-grid" style={{ maxWidth: 560, margin: '28px auto 0', textAlign: 'left' }}>
-              <div className="check-item"><span>✓</span><b>Kvalifiserte terapeuter</b></div>
-              <div className="check-item"><span>✓</span><b>Dokumenterte rutiner</b></div>
-              <div className="check-item"><span>✓</span><b>Individuell vurdering</b></div>
-              <div className="check-item"><span>✓</span><b>Rolig opplevelse</b></div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Blog karusell – alle innlegg ─────────────────────────── */}
+        {/* ── Nytt fra SOMI – stående kort (4:5), skalerer for både bilde og Reel-miniatyr ── */}
         <section className="section section--tight">
           <div className="container">
             <div className="reveal" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
-              <h2 className="h2">Fra bloggen vår</h2>
-              <a href="/blogg" style={{ fontSize: 14, color: '#6B7B8D', fontWeight: 600, whiteSpace: 'nowrap' }}>Se alle →</a>
+              <h2 className="h2">Nytt fra SOMI</h2>
+              <a href="/blogg" style={{ fontSize: 14, color: '#383838', fontWeight: 600, whiteSpace: 'nowrap' }}>Se alle →</a>
             </div>
             <div className="blog-shell">
               <button className="blog-arrow" type="button" data-blog-prev aria-label="Forrige innlegg">←</button>
-              <div className="blog-slider" aria-label="Siste blogginnlegg" data-blog-slider>
+              <div className="blog-slider blog-slider--portrait" aria-label="Siste blogginnlegg" data-blog-slider>
                 {blogPosts.length > 0 ? (
                   blogPosts.map((post) => (
-                    <article key={post.id} className="blog-card reveal">
-                      {post.featuredImage?.url && (
-                        <div style={{ height: 140, borderRadius: 10, overflow: 'hidden', marginBottom: 4 }}>
-                          <img src={post.featuredImage.url} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        </div>
-                      )}
-                      <strong style={{ fontFamily: 'Georgia,serif', fontSize: 15, lineHeight: 1.3 }}>{post.title}</strong>
-                      {post.excerpt && (
-                        <p className="muted" style={{ fontSize: 13, lineHeight: 1.5 }}>
-                          {post.excerpt.slice(0, 90)}{post.excerpt.length > 90 ? '…' : ''}
-                        </p>
-                      )}
-                      {post.publishedDate && (
-                        <p style={{ fontSize: 12, color: 'rgba(56,56,56,0.45)', margin: 0 }}>{formatDate(post.publishedDate)}</p>
-                      )}
-                      <a className="btn" href={`/blogg/${post.slug}`} style={{ fontSize: 13, padding: '7px 14px' }}>Les mer</a>
+                    <article key={post.id} className="blog-card blog-card--portrait">
+                      <a className="blog-card-media" href={`/blogg/${post.slug}`} tabIndex={-1} aria-hidden="true">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={post.featuredImage?.url ?? fallbackPostImage(post)} alt="" loading="lazy" />
+                      </a>
+                      <div className="blog-card-body">
+                        {post.publishedDate && <p className="blog-card-date">{formatDate(post.publishedDate)}</p>}
+                        <h3><a href={`/blogg/${post.slug}`}>{post.title}</a></h3>
+                        {post.excerpt && (
+                          <p className="muted">{post.excerpt.slice(0, 110)}{post.excerpt.length > 110 ? '…' : ''}</p>
+                        )}
+                      </div>
                     </article>
                   ))
                 ) : (
-                  /* Fallback static cards vises hvis DB er tom */
                   [
                     { title: 'Microblading: før og etter behandling', desc: 'Forberedelser og etterpleie for best resultat.', slug: 'microblading-sandnes' },
                     { title: 'Permanent Makeup – naturlige bryn', desc: 'Microblading vs. Powder Brows – hva passer deg?', slug: 'permanent-makeup-naturlige-bryn' },
@@ -464,10 +507,11 @@ export default async function HomePage() {
                     { title: 'Injeksjonsbehandlinger', desc: 'Naturlig foryngelse med erfaren behandler.', slug: 'injeksjonsbehandlinger-sandnes' },
                     { title: 'Hudpleie med Dermalogica', desc: 'Emma som Dermalogica Expert i Sandnes.', slug: 'hudpleie-dermalogica-sandnes' },
                   ].map((c) => (
-                    <article key={c.slug} className="blog-card reveal">
-                      <strong>{c.title}</strong>
-                      <p className="muted">{c.desc}</p>
-                      <a className="btn" href={`/blogg/${c.slug}`}>Les mer</a>
+                    <article key={c.slug} className="blog-card blog-card--portrait">
+                      <div className="blog-card-body">
+                        <h3><a href={`/blogg/${c.slug}`}>{c.title}</a></h3>
+                        <p className="muted">{c.desc}</p>
+                      </div>
                     </article>
                   ))
                 )}
@@ -477,60 +521,17 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ── Parallax CTA ─────────────────────────────────────────── */}
-        <section className="section section--tight">
-          <div className="container">
-            <div className="parallax-band reveal" data-parallax-band role="img" aria-label="Interiørbilde fra klinikken">
-              <div className="parallax-content">
-                <h2 className="h2">Book time når det passer deg</h2>
-                <div className="cta-row">
-                  <a className="btn btn--primary" href={BOOKING_URL}>Book time</a>
-                  <a className="btn" href="/kontakt">Kontakt oss</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Google Anmeldelser ────────────────────────────────────── */}
-        <section className="section section--tight google-reviews" aria-label="Google anmeldelser">
-          <div className="container">
-            <div className="reviews-wrap reveal">
-              <div className="reviews-head">
-                <div>
-                  <div className="kicker">Google anmeldelser</div>
-                  <h2 className="h2" style={{ margin: '10px 0 0' }}>Kundene våre gir oss topp score</h2>
-                </div>
-                <div className="reviews-rating" aria-label="5 av 5 stjerner på Google">
-                  <div className="stars" aria-hidden="true">
-                    ★ ★ ★ ★ ★ <span className="score">5.0 på Google</span>
-                  </div>
-                  <p className="muted" style={{ margin: 0 }}>
-                    Basert på verifiserte anmeldelser på Google Maps.
-                  </p>
-                </div>
-              </div>
-
-              <div className="review-grid">
-                {fallbackReviews.map((r, i) => (
-                  <div className="review-card" key={i}>
-                    <div className="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
-                    <p>{r.text}</p>
-                    <p className="who">{r.author}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <a
-                  className="btn btn--primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://maps.app.goo.gl/9qHxGotoAzbhiWdq6"
-                >
-                  Se alle anmeldelser på Google
-                </a>
-              </div>
+        {/* ── Vanlige spørsmål (FAQPage JSON-LD) ───────────────────────── */}
+        <section className="section section--tight" aria-labelledby="faq-title">
+          <div className="container" style={{ maxWidth: 820 }}>
+            <h2 className="h2" id="faq-title">Vanlige spørsmål</h2>
+            <div className="faq-list">
+              {faqs.map((f) => (
+                <details key={f.q} className="faq-item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -568,6 +569,7 @@ export default async function HomePage() {
               </div>
               <div style={{ display: 'grid', gap: 10, alignContent: 'end' }}>
                 <a className="btn btn--accent" href={BOOKING_URL}>Book time</a>
+                <a className="btn" href="https://www.google.com/maps?q=Langgata+31,+4306+Sandnes" target="_blank" rel="noopener">Veibeskrivelse</a>
               </div>
             </div>
           </div>

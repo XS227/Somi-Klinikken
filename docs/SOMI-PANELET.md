@@ -75,5 +75,5 @@ Verktøyene `list_employees`, `employee_details`, `employee_create`, `employee_u
 - Telefonnummer vises maskert og bare i `employee_details`. Passord, tokens og Vipps-identifikator returneres aldri.
 - Deaktivering stenger alle SOMI-tilkoblinger permanent (eksisterende hook). Reaktivering gjenoppretter dem ikke. Ventende forhåndsvisninger for kontoen slettes ved nedgradering og deaktivering.
 - En ny medarbeider opprettes med norsk mobilnummer og et ubrukelig passord. Ved første Vipps-innlogging kobles kontoen til Vipps-identiteten via det verifiserte nummeret (`/api/vipps/callback`).
-- **Innloggingsgrensen er registrerte, aktive medarbeidere** (`src/lib/somi/loginGate.ts`), ikke lenger en hardkodet telefonliste. Ukjente numre avvises uten at det opprettes noen konto, og deaktiverte kontoer avvises før token utstedes. Nødnumrene i `SOMI_BOOTSTRAP_PHONES` (kommaseparert; standard er de to opprinnelige numrene) slipper alltid inn, slik at ingen låses ute og første administrator kan logge inn mot en tom database.
+- **Innloggingsgrensen** (`src/lib/somi/loginGate.ts`) er den private telefonlisten `SOMI_VIPPS_STAFF_PHONES` på serveren, og kontoen må være aktiv. Registrering i panelet/SOMI gir ikke adgang alene; SETAEI må også legge nummeret på listen.
 - Endringer loggføres i den eksisterende `somi-audit`-loggen (hvem, handling, ressurs).

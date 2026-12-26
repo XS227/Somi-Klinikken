@@ -1,0 +1,214 @@
+[
+ {
+  "issue": 180,
+  "slug": "somi-klinikken-i-scan-magazine",
+  "title": "SOMI Klinikken i Scan Magazine",
+  "excerpt": "I juliutgaven av Scan Magazine i 2025 forteller Katarina Hammer om SOMI Klinikken i Sandnes og samtalen før en behandling.",
+  "category": "I pressen",
+  "reelId": "DNq3ST7s9Zd",
+  "relatedTreatments": [
+   "fjerning-permanent-makeup",
+   "permanent-makeup"
+  ],
+  "body": "I juliutgaven av Scan Magazine i 2025 fikk leserne bli med inn på klinikken vår i Sandnes. I intervjuet forteller Katarina Hammer hvorfor vi setter av tid til en samtale før vi velger behandling.\n\n*Fra juliutgaven av Scan Magazine. Videoen ble delt av @somiklinikken 22. august 2025.*\n\n### Hva betyr «naturlig» for deg?\n\nFor noen handler det om å fylle inn små mellomrom i brynene. For andre handler det om å dempe fargen fra en tidligere behandling. Derfor begynner vi med å spørre hva du ønsker å endre, og hva du gjerne vil beholde.\n\nI portrettet «Where simplicity meets precision» kan du lese mer om menneskene bak SOMI og hvordan vi jobber med alt fra forming av bryn til fjerning av eldre permanent makeup.\n\n[Les hele intervjuet i Scan Magazine på engelsk](https://scanmagazine.co.uk/somiklinikken-where-simplicity-meets-precision/)\n\n### Utforsk behandlingene\n\n- [Permanent makeup](https://somiklinikken.no/behandlinger/permanent-makeup)\n- [Fjerning av permanent makeup](https://somiklinikken.no/behandlinger/fjerning-permanent-makeup)\n\n**Les også** · [Naturlige bryn tilpasset deg](https://somiklinikken.no/blogg/permanent-makeup-naturlige-bryn)",
+  "reviewNotes": [
+   "Redaktøren kan koble en valgfri Reel, behandlinger og relaterte artikler til et innlegg i Payload uten kodeendringer. Bruk eksisterende bloggvisninger og `src/lib/internalLinks.ts` som utgangspunkt. Behold eksisterende artikler uten video.",
+   "På /blogg vises én samlet sak med merket «I pressen», ingress og videoknapp. «Les saken» åpner artikkelen. På tilknyttede behandlingssider og i den relaterte artikkelen vises en lenke tilbake under «Nytt fra SOMI». Vis kun publiserte saker, uten duplikater.",
+   "Vis videoen etter ingressen. Last Instagram først etter aktivt valg og eventuelt nødvendig samtykke. Behold en synlig direktelenke også hvis innbygging er blokkert. Kontroller riktig video og avspilling før publisering.",
+   "Kontroller mobil, Fold og desktop, tastaturnavigasjon og lenker i forhåndsvisning. Følg SOMIs profil med Georgia, Corbel, koksgrå tekst og dempede rosa detaljer.",
+   "Lever via egen PR mot `nextjs-app`. Opprett innlegget som utkast og kontroller forhåndsvisningen før publisering."
+  ]
+ },
+ {
+  "issue": 181,
+  "slug": "microneedling-hva-skjer-i-huden",
+  "title": "Microneedling – hva skjer i huden?",
+  "excerpt": "Hvordan virker microneedling, og hvorfor kommer resultatene gradvis? Se videoen fra SOMI Klinikken i Sandnes og les om aknearr, fine linjer og hudstruktur.",
+  "category": "Hudpleie",
+  "reelId": "DLSwWUlM53X",
+  "relatedTreatments": [
+   "medisinsk-hudpleie"
+  ],
+  "body": "Hvorfor tar det tid før du ser en forskjell etter microneedling? Svaret ligger i måten huden reparerer seg på. I denne videoen fra SOMI Klinikken i Sandnes forteller vi om behandlingen.\n\n*Publisert av @somiklinikken 24. juni 2025.*\n\n## Hvordan virker microneedling?\n\nVed microneedling lager svært tynne nåler små, kontrollerte stikk i huden. Det setter i gang hudens naturlige reparasjonsprosess og stimulerer produksjonen av kollagen og elastin.\n\nBehandlingen kan gjøre enkelte aknearr og fine linjer mindre synlige. Den kan også være aktuell ved ujevn hudstruktur og noen typer pigmentforandringer. Vi behandler oftest ansiktet, men microneedling kan også brukes på andre områder av kroppen.\n\n## Når kan du se en forskjell?\n\nRett etter behandlingen kan huden bli rød eller mørkere enn vanlig og kjennes varm og øm. Det tar tid å danne nytt kollagen. Eventuelle endringer i hudstrukturen kommer derfor gradvis, og det kan ta flere måneder før du ser hele resultatet. Noen trenger flere behandlinger.\n\n## Passer microneedling for deg?\n\nEt merke etter en kvise kan være en fargeforandring, en liten fordypning i huden eller begge deler. Det har betydning for hvilken behandling vi anbefaler. På en gratis konsultasjon i Sandnes ser vi på huden din sammen og snakker om hva du ønsker å endre, mulige bivirkninger og hva du kan forvente.\n\n[Utforsk medisinsk hudpleie hos SOMI](https://somiklinikken.no/behandlinger/medisinsk-hudpleie)\n\n**Les også** · [Slik foregår en gratis hudkonsultasjon](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Legg Reel `DLSwWUlM53X` etter ingressen. Behold direktelenken ved blokkert innbygging. Bruk samtykkeløsningen fra #180.",
+   "Vis ett samlet kort i /blogg og koble saken begge veier til medisinsk hudpleie og konsultasjonsartikkelen. Unngå duplikater.",
+   "Kontroller at rett Reel spiller med lyd og at teksten er lesbar på mobil, Fold og desktop. Sjekk lenker i forhåndsvisning før publisering."
+  ]
+ },
+ {
+  "issue": 182,
+  "slug": "hva-er-nasolabiale-folder",
+  "title": "Hva er nasolabiale folder?",
+  "excerpt": "Hva er nasolabiale folder, og hvorfor synes smilelinjene også når ansiktet er i ro? SOMI Klinikken i Sandnes forklarer.",
+  "category": "Fagartikler",
+  "reelId": "DKMJh9bMrC_",
+  "relatedTreatments": [
+   "gratis-konsultasjon"
+  ],
+  "body": "Har du lagt merke til at linjene mellom nesen og munnvikene blir tydeligere når du smiler? De kalles nasolabiale folder, eller smilelinjer, og er en naturlig del av ansiktet.\n\n## Hvorfor synes de også når ansiktet er i ro?\n\nNår du smiler, løftes kinnene og foldene kommer tydeligere frem. Hos noen glattes de ut igjen når ansiktet slapper av. Hos andre er de synlige også i hvile. Begge deler er vanlig, og foldene kan bli mer markerte med årene.\n\n## Hva kan du spørre om på en konsultasjon?\n\nDu trenger ikke kunne faguttrykkene på forhånd. Kanskje du har lagt merke til en forskjell mellom hvordan ansiktet ser ut i ro og når du smiler. Vis oss gjerne hva du mener, så kan vi snakke om det du lurer på. Du trenger ikke ha bestemt deg for en behandling.\n\n[Gratis konsultasjon hos SOMI Klinikken i Sandnes](https://somiklinikken.no/behandlinger/gratis-konsultasjon)\n\n**Les også** · [Slik foregår en konsultasjon hos oss](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Bekreft at vinklingen passer hele videoen. Juster tittel, tekst, metadata og relasjoner ved behov. Ikke gjett publiseringsdato eller behandlingsmetode.",
+   "Bruk Reel-ID `DKMJh9bMrC_` inkludert siste understrek. Plasser video etter ingressen med samtykke og direktelenke som i #180.",
+   "Vis ett kort på /blogg og lenk tilbake fra konsultasjonssiden og den relaterte artikkelen når saken er publisert. Test avspilling, tekst og lenker på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 183,
+  "slug": "filler-hakepartiet",
+  "title": "Hva betyr det å definere hakepartiet med filler?",
+  "excerpt": "Hva kan filler endre ved hakens form? Les om vurderingen før behandling, mulige bivirkninger og spørsmål du kan stille på konsultasjonen.",
+  "category": "Fagartikler",
+  "reelId": "DKCXMKzso0B",
+  "relatedTreatments": [
+   "injeksjonsbehandlinger"
+  ],
+  "body": "Når vi snakker om å definere hakepartiet, kan vi mene både hvordan haken ser ut i profil og hvordan den går over i kjevelinjen sett forfra. Det er to ulike spørsmål å ta med til en konsultasjon.\n\n## Hva kan filler endre?\n\nFiller tilfører volum under huden. I hakepartiet kan det endre konturen eller hvor langt frem haken ser ut til å stå. Selve kjevebeinet og bittet forblir uendret. Hvor lenge virkningen varer, avhenger blant annet av produktet som brukes.\n\n## Hva bør du spørre om?\n\nBe behandleren forklare hvilken endring som er realistisk i ditt tilfelle, hvor lenge den kan vare og hvilke alternativer du har. Du kan også velge å avstå fra behandling.\n\nHevelse, ømhet og blåmerker kan forekomme. I sjeldne tilfeller kan filler komme inn i et blodkar og skade vev. Før du bestemmer deg, bør du vite hvilke symptomer som krever rask hjelp og hvem du kan kontakte.\n\n[Om injeksjonsbehandlinger hos SOMI](https://somiklinikken.no/behandlinger/injeksjonsbehandlinger) · [Les mer om konsultasjon og injeksjonsbehandlinger i Sandnes](https://somiklinikken.no/blogg/injeksjonsbehandlinger-sandnes)",
+  "reviewNotes": [
+   "Kontroller hele originalvideoen, lyd og bildetekst før publisering. Teksten bygger på oppgitt tema eller bildetekst. Bruk faktisk publiseringsdato på nettsiden.",
+   "Legg Reel `DKCXMKzso0B` etter ingressen med aktivt valg, samtykke og synlig direktelenke som i #180. Vis ett kort på /blogg. Koble saken tilbake fra de relevante tjenestene og artiklene nedenfor når den er publisert.",
+   "Test lenker, avspilling og lesbarhet på mobil, Fold og desktop i forhåndsvisningen.",
+   "Kontroller at filmen er egnet til publisering uten før- og etterbilder, resultatløfter eller fremstilling av naturlige variasjoner som feil. Ingen produktnavn eller teknikk er antatt."
+  ]
+ },
+ {
+  "issue": 184,
+  "slug": "5-ting-om-solkrem",
+  "title": "5 ting du kanskje ikke visste om solkrem",
+  "excerpt": "Hva betyr SPF 30, når bør du smøre deg på nytt, og kan du bruke solkremen fra i fjor? Her er fem råd fra SOMI Klinikken.",
+  "category": "Fagartikler",
+  "reelId": "DJuhJrdMt4a",
+  "relatedTreatments": [
+   "klassisk-hudpleie"
+  ],
+  "body": "Kan du bruke solkremen fra i fjor? Og trenger du å smøre deg når solen ligger bak skyene? Her er fem ting det er greit å vite før du pakker strandbagen.\n\n### 1. SPF måler beskyttelse, ikke tid\n\nSPF står for «Sun Protection Factor». Tallet viser hvor mye UV-stråling som skal til før huden blir rød med solkrem sammenlignet med uten, under standardiserte testforhold. SPF 30 betyr altså ikke at du kan være ute 30 ganger så lenge.\n\n### 2. Ingen solkrem beskytter helt\n\nVelg en bredspektret solkrem med minst SPF 30 for beskyttelse mot både UVA og UVB. SPF 50 gir høyere UVB-beskyttelse enn SPF 30. Bruk rikelig med krem, dekk til huden med klær og ta pauser i skyggen.\n\n### 3. Skyer slipper gjennom UV-stråling\n\nEn kjølig dag kan likevel ha høy UV-indeks. Sjekk UV-indeksen i værmeldingen før du går ut. Fra UV-indeks 3 anbefales solbeskyttelse.\n\n### 4. Vannresistent solkrem må også fornyes\n\nSmør deg før du går ut og på nytt omtrent hver andre time når du er i solen. Smør deg også etter bading, mye svetting eller når du har tørket deg med håndkle.\n\n### 5. Sjekk tuben fra i fjor\n\nSe etter utløpsdato eller symbolet med en åpen krukke. «12M» betyr for eksempel tolv måneder etter åpning. Bytt ut kremen hvis den har endret lukt eller konsistens. Unngå å la den ligge i en varm bil.\n\nHos SOMI Klinikken i Sandnes kan du bli kjent med solbeskyttelse fra ZO Skin Health, Dermalogica og Colorescience. Kom gjerne innom og prøv hvilken konsistens du liker best.\n\n[Utforsk klassisk hudpleie](https://somiklinikken.no/behandlinger/klassisk-hudpleie) · [Les om hudpleie med Dermalogica](https://somiklinikken.no/blogg/hudpleie-dermalogica-sandnes)",
+  "reviewNotes": [
+   "Kontroller hele originalvideoen, lyd og bildetekst før publisering. Teksten bygger på oppgitt tema eller bildetekst. Bruk faktisk publiseringsdato på nettsiden.",
+   "Legg Reel `DJuhJrdMt4a` etter ingressen med aktivt valg, samtykke og synlig direktelenke som i #180. Vis ett kort på /blogg. Koble saken tilbake fra de relevante tjenestene og artiklene nedenfor når den er publisert.",
+   "Test lenker, avspilling og lesbarhet på mobil, Fold og desktop i forhåndsvisningen.",
+   "Sjekk dagens vareutvalg. Dersom videoen eller den innebygde teksten sier at SPF 30 gir 30 ganger lengre trygg tid i solen, bruk en korrigert versjon før publisering. Ikke gjengi dette som råd. Følg produktmerking for vannresistens og holdbarhet."
+  ]
+ },
+ {
+  "issue": 185,
+  "slug": "harfjerning-ansikt-laser-eller-elektrolyse",
+  "title": "Hårfjerning i ansiktet – laser eller elektrolyse?",
+  "excerpt": "Lyse enkelthår på haken eller mørke hår på overleppen? Les hvordan hårfarge, tykkelse og hudtype påvirker valget mellom laser og elektrolyse.",
+  "category": "Fagartikler",
+  "reelId": "DJb67ndsUex",
+  "relatedTreatments": [
+   "gratis-konsultasjon",
+   "harfjerning-voks-elektrolyse",
+   "laser-harfjerning"
+  ],
+  "body": "To personer som ønsker å fjerne hår på haken, kan få helt ulike anbefalinger. Det kommer blant annet an på om det er snakk om noen få lyse hår eller et større område med mørke, grove hår.\n\n## Når kan laser være aktuelt?\n\nLaserlyset tas opp av pigmentet i håret. Mørke, grove hår er derfor ofte lettere å behandle med laser enn fine, lyse hår. Hudtypen har også betydning for valg av laser og innstillinger. Ved hårfjerning i ansiktet kan det bli behov for vedlikehold.\n\n[Les om hårfjerning med laser](https://somiklinikken.no/behandlinger/laser-harfjerning)\n\n## Når kan elektrolyse være aktuelt?\n\nVed elektrolyse behandles én hårsekk om gangen med elektrisk strøm. Metoden er uavhengig av hårfargen og kan derfor være aktuell for eksempel ved enkelte hvite eller grå hår på haken. Antallet hår har mye å si for hvor lang tid behandlingen tar.\n\n[Les om elektrolyse hos SOMI](https://somiklinikken.no/behandlinger/harfjerning-voks-elektrolyse)\n\n## Hva ser vi etter på konsultasjonen?\n\nVi ser på hårfarge, tykkelse, hudtype og hvor tett hårene vokser. Vi spør også om endringer i hårveksten og om medisinske forhold som kan påvirke valget. Begge metodene krever vanligvis flere behandlinger.\n\nHos SOMI Klinikken i Sandnes kan du starte med en [gratis og uforpliktende konsultasjon](https://somiklinikken.no/behandlinger/gratis-konsultasjon). Du trenger ikke velge metode på forhånd.\n\n**Les også** · [Slik foregår hårfjerning med laser i Sandnes](https://somiklinikken.no/blogg/laser-harfjerning-sandnes)",
+  "reviewNotes": [
+   "Kontroller hele originalvideoen, lyd og bildetekst før publisering. Teksten bygger på oppgitt tema eller bildetekst. Bruk faktisk publiseringsdato på nettsiden.",
+   "Legg Reel `DJb67ndsUex` etter ingressen med aktivt valg, samtykke og synlig direktelenke som i #180. Vis ett kort på /blogg. Koble saken tilbake fra de relevante tjenestene og artiklene nedenfor når den er publisert.",
+   "Test lenker, avspilling og lesbarhet på mobil, Fold og desktop i forhåndsvisningen.",
+   "Vis laser og elektrolyse som likeverdige valg. Bruk konsultasjon som felles inngang. Kontroller at elektrolyselenken viser riktig del av den kombinerte siden for voks og elektrolyse."
+  ]
+ },
+ {
+  "issue": 186,
+  "slug": "hos-arianna-for-laserharfjerning",
+  "title": "Bli med på en time hos Arianna for hårfjerning med laser",
+  "excerpt": "Følg en kunde fra venteområdet til behandlingsrommet hos Arianna på SOMI Klinikken i Sandnes før hårfjerning med laser.",
+  "category": "Fra klinikken",
+  "reelId": "DXL-F7tjIJ7",
+  "relatedTreatments": [
+   "laser-harfjerning"
+  ],
+  "body": "Hvordan er det å komme til SOMI Klinikken i Sandnes for første gang? I denne korte filmen følger vi en kunde fra hun kommer inn døren til Arianna tar henne med videre til behandlingsrommet.\n\n## Før timen begynner\n\nKunden finner seg en plass i venteområdet og blar i en av brosjyrene våre. Hun fyller ut et skjema og signerer. Så kommer Arianna for å hente henne, og sammen går de videre til behandlingsrommet.\n\nEr det noe du lurer på når du fyller ut skjemaet? Spør oss gjerne før du signerer.\n\n## Vurderer du hårfjerning med laser?\n\nHvis du er usikker på om laser passer for deg, kan du starte med en gratis konsultasjon hos Arianna. Hun vurderer hudtypen din og hårene i området du ønsker å behandle. Du kan også spørre om hvordan du forbereder deg til timen.\n\n[Les om hårfjerning med laser hos Arianna](https://somiklinikken.no/behandlinger/laser-harfjerning)\n\n**Les også** · [Slik foregår laserbehandlingen](https://somiklinikken.no/blogg/laser-harfjerning-sandnes)",
+  "reviewNotes": [
+   "Legg Reel `DXL-F7tjIJ7` etter ingressen med aktivt valg og synlig direktelenke som i #180. Teksten bygger på beskrivelsen av besøket. Sjekk videoen mot teksten før publisering.",
+   "Bekreft at kunden har samtykket til visning på nettsiden. Kontroller at personopplysninger og signatur på skjemaet ikke kan leses i filmen eller på forsidebildet.",
+   "Bruk gjerne et godkjent bilde fra øyeblikket Arianna tar imot kunden. Vis ett kort på /blogg og lenk tilbake fra lasersiden og den eksisterende laserartikkelen. Koble til #185 om laser og elektrolyse når begge er publisert.",
+   "Kontroller lesbarhet, avspilling og lenker i forhåndsvisning på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 187,
+  "slug": "tatoveringsfjerning-hos-arianna",
+  "title": "Tatoveringsfjerning med laser hos Arianna",
+  "excerpt": "Se Arianna følge opp en kunde hos SOMI Klinikken i Sandnes. Les om forskjellen på å lysne en tatovering før et nytt motiv og å fjerne mest mulig.",
+  "category": "Fra klinikken",
+  "reelId": "DWD-NRcDLlF",
+  "relatedTreatments": [
+   "gratis-konsultasjon",
+   "laser-tattoo-removal"
+  ],
+  "body": "Hva kan du forvente hvis du vil lysne eller fjerne en tatovering? I denne korte filmen fra SOMI Klinikken i Sandnes får du et innblikk i hvordan Arianna følger opp en kunde som er hos oss for tatoveringsfjerning med laser.\n\n## Hvor mye ønsker du å lysne tatoveringen?\n\nKanskje du planlegger et nytt motiv over det gamle. Da kan målet være å dempe de mørkeste partiene. Andre ønsker å fjerne så mye av motivet som mulig. Fortell oss gjerne hva du har i tankene, så kan vi sammen se på hva som er realistisk.\n\n## Hva kan du spørre om på konsultasjonen?\n\nTo tatoveringer på samme størrelse kan kreve ulik oppfølging. Både fargene i motivet, hvor gammel tatoveringen er og hudtypen din spiller inn. Vi kan derfor ikke love at alt blekket forsvinner.\n\nPå en gratis konsultasjon kan du vise oss tatoveringen og spørre hvilke deler av motivet som kan være vanskeligst å lysne, hvordan vi vurderer fremgangen underveis og hvordan du skal ta vare på huden mellom timene.\n\n[Les om tatoveringsfjerning med laser hos SOMI](https://somiklinikken.no/behandlinger/laser-tattoo-removal) · [Bestill en gratis konsultasjon](https://somiklinikken.no/behandlinger/gratis-konsultasjon)\n\n**Les også** · [Slik fungerer tatoveringsfjerning med laser](https://somiklinikken.no/blogg/laser-tattoo-removal-sandnes)",
+  "reviewNotes": [
+   "Kontroller video og lyd mot ingressen før publisering. Kundens eget mål og resultat er ikke oppgitt. Eksemplene i teksten er generelle.",
+   "Bekreft samtykke til visning på nettsiden, også for gjenkjennelig tatovering og forsidebilde.",
+   "Bruk Reel `DWD-NRcDLlF` etter ingressen med aktivt valg, samtykke og synlig direktelenke som i #180. Bruk samme oppsett som #186, men hold de to videoene og behandlingskoblingene adskilt.",
+   "Vis ett kort på /blogg og lenk tilbake fra behandlingssiden og fagartikkelen om tatoveringsfjerning når saken er publisert. Kontroller avspilling, lesbarhet og lenker på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 188,
+  "slug": "blodsukker-inflammasjon-hud",
+  "title": "Blodsukker og inflammasjon – hva betyr det for huden?",
+  "excerpt": "Ernæringsfysiolog Siri forklarer blodsukker og inflammasjon. Les hva forskningen sier om kosthold og akne, og få enkle tips til hverdagen.",
+  "category": "Kosthold og hudhelse",
+  "reelId": "DTugFTXDFJk",
+  "relatedTreatments": [
+   "medisinsk-hudpleie"
+  ],
+  "body": "Det er helt normalt at blodsukkeret stiger etter et måltid. Men har det noe å si for huden hvor raskt det stiger? I denne videoen forteller ernæringsfysiolog Siri om blodsukker og inflammasjon, og hvilken rolle kosthold, aktivitet og søvn kan spille.\n\n## Hva er inflammasjon?\n\nInflammasjon er et annet ord for betennelse. Det er en del av kroppens naturlige forsvar. I huden kan vi blant annet se det når en kvise blir rød, hoven og øm.\n\n## Kan kostholdet påvirke akne?\n\nNoen mindre studier har funnet at personer med akne fikk færre utbrudd da de spiste mer mat som gir en langsommere blodsukkerstigning. Andre studier har ikke funnet den samme sammenhengen. Vi vet derfor ikke om et jevnere blodsukker i seg selv demper betennelse i huden eller i kroppen generelt.\n\n## Hva kan du gjøre i hverdagen?\n\nEt enkelt sted å begynne er å se på hva du kan legge til i måltidene. Prøv havregrøt med bær til frokost eller bønner og grønnsaker i en suppe du allerede liker. Regelmessig aktivitet og nok søvn er også gode vaner for den generelle helsen.\n\nDu trenger ikke kutte ut matvarer på grunn av et enkelt utbrudd. Hvis du har vedvarende eller smertefull akne, kan fastlegen hjelpe deg med å vurdere behandling.\n\n[Les om medisinsk hudpleie hos SOMI i Sandnes](https://somiklinikken.no/behandlinger/medisinsk-hudpleie)\n\n**Les også** · [Slik foregår en hudkonsultasjon](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Sjekk video, lyd og bildetekst før publisering. Ingressen bygger på oppgitt beskrivelse. Avsnittene om akne og måltider er redaksjonelle tillegg, ikke sitater fra Siri. Bruk oppgitt tittel uten å tilføye «klinisk» eller anta ansettelsesforhold.",
+   "Plasser Reel `DTugFTXDFJk` etter ingressen med aktivt valg, samtykke og synlig direktelenke som i #180. Vis ett kort på /blogg og lenk tilbake fra hudpleiesiden og konsultasjonsartikkelen etter publisering.",
+   "Kontroller avspilling, lesbarhet og lenker på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 191,
+  "slug": "skjonnhet-innenfra-og-utenfra",
+  "title": "Skjønnhet innenfra og utenfra – Siri om microneedling",
+  "excerpt": "Ernæringsfysiolog Siri snakker om skjønnhet innenfra og utenfra. Se videoen om microneedling og les om kosthold og hudpleie i hverdagen.",
+  "category": "Kosthold og hudhelse",
+  "reelId": "DTgHwYbjE-x",
+  "relatedTreatments": [
+   "medisinsk-hudpleie"
+  ],
+  "body": "Hva har maten på tallerkenen og en time på hudklinikken med hverandre å gjøre? I denne videoen snakker ernæringsfysiolog Siri om microneedling og hva det kan bety å ta vare på huden både innenfra og utenfra.\n\n## Innenfra – vanene i hverdagen\n\nNår vi snakker om kosthold og hud, er det lett å lete etter én matvare som skal gjøre hele forskjellen. Et mer praktisk spørsmål er hva som passer inn i hverdagen din. Kanskje det er å legge bær på grøten eller bruke flere grønnsaker i en middag du allerede liker.\n\n## Utenfra – hva ønsker du å vite om huden din?\n\nHvis du vurderer microneedling, kan du begynne med å beskrive hva du lurer på. Er det for eksempel fargen på et merke etter en kvise du legger merke til, eller er det en liten fordypning i huden? På en konsultasjon kan vi se på området sammen og snakke om hvorvidt microneedling er aktuelt for deg.\n\n[Les om medisinsk hudpleie hos SOMI i Sandnes](https://somiklinikken.no/behandlinger/medisinsk-hudpleie) · [Slik foregår en hudkonsultasjon](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Kontroller video og lyd mot ingressen. Temaet er oppgitt av redaksjonen. Eksemplene er redaksjonelle tillegg, ikke sitater fra Siri. Unngå påstander om at bestemte matvarer øker effekten av microneedling.",
+   "Bruk visningen fra #180 etter ingressen med samtykke og direktelenke. Behold bindestrek og bokstavstørrelse i `DTgHwYbjE-x`.",
+   "Vis «Les også» med #181 om microneedling og #188 om blodsukker når de er publisert. Bruk faktiske artikkeladresser og legg inn returkoblinger. Vis saken under medisinsk hudpleie og én gang på /blogg.",
+   "Sjekk avspilling og lenker på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 192,
+  "slug": "ultraprosessert-mat-inflammasjon-hud",
+  "title": "Ultraprosessert mat – hva vet vi om inflammasjon og hud?",
+  "excerpt": "Siri forklarer hva ultraprosessert mat er. Hva viser forskningen om inflammasjon, og hva kan den fortelle oss om huden?",
+  "category": "Kosthold og hudhelse",
+  "reelId": "DTIlntcDJH4",
+  "relatedTreatments": [],
+  "body": "Hva betyr det egentlig at en matvare er ultraprosessert? Ernæringsfysiolog Siri forklarer begrepet og hvorfor det kan være nyttig å se nærmere på matvarene vi spiser ofte.\n\n## Hva skiller bearbeidet fra ultraprosessert mat?\n\nHavregryn er bearbeidet ved at havrekornene er valset. En frokostblanding kan gå gjennom flere industrielle prosesser og inneholde blant annet aromaer, fargestoffer og ingredienser som sjelden brukes på et vanlig kjøkken. Det er slike kombinasjoner av fremstillingsmåter og ingredienser som kan gjøre at et produkt regnes som ultraprosessert.\n\n## Hva har dette med huden å gjøre?\n\nFlere studier har funnet at voksne som spiser mye ultraprosessert mat, i gjennomsnitt har høyere nivåer av CRP, en markør for betennelse i kroppen. Resultatene varierer mellom studier og mellom ulike betennelsesmarkører.\n\nDet er et langt steg fra et funn i blodprøver hos en gruppe mennesker til en forklaring på hvorfor akkurat din hud reagerer. Studiene viser ikke at en bestemt matvare gir deg kviser, eller at huden vil bli bedre hvis du kutter den ut.\n\nEt praktisk sted å begynne er å se på et måltid du spiser ofte. Hvis du liker frokostblanding, kan du for eksempel prøve å blande inn havregryn, nøtter eller bær.\n\n*Videoen og artikkelen gir generell informasjon. De erstatter ikke individuell kostholdsveiledning, medisinsk vurdering eller behandling.*\n\n**Les også** · [Slik foregår en hudkonsultasjon hos SOMI](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Plasser Reel `DTIlntcDJH4` etter ingressen med samtykke og direktelenke som i #180. Kontroller tekst og lyd mot originalen. Teksten bygger på innsendt bildetekst med redaksjonelle utdypinger. Behold forbeholdet i artikkelen.",
+   "Vis på /blogg og koble til #188, #191 og den andre Siri-artikkelen om mat og hud når de er publisert. Bruk faktiske URL-er. Legg inn relatert lesestoff på siden for medisinsk hudpleie uten å presentere hudpleie som behandling for hormonelle eller metabolske tilstander.",
+   "Kontroller avspilling, lenker og lesbarhet på mobil, Fold og desktop."
+  ]
+ },
+ {
+  "issue": 193,
+  "slug": "mat-hormoner-hud-pcos-akne",
+  "title": "Mat, hormoner og hud – hvordan henger PCOS og akne sammen?",
+  "excerpt": "Ernæringsfysiolog Siri forklarer sammenhengen mellom mat, hormoner og hud. Les om insulin, PCOS og akne.",
+  "category": "Kosthold og hudhelse",
+  "reelId": "DSVk1w6DK3W",
+  "relatedTreatments": [],
+  "body": "Hvorfor kan to personer med ganske like matvaner ha så ulik hud? I denne videoen forteller ernæringsfysiolog Siri om samspillet mellom kosthold, hormoner og hud.\n\n## Hvordan kan hormoner påvirke huden?\n\nAkne kan ha flere årsaker. En av dem er at hormoner påvirker hvor mye talg huden produserer. Når talg og døde hudceller tetter en hårsekk, kan det oppstå betennelse og ømme kviser.\n\n## Hva har insulin med PCOS å gjøre?\n\nI videoens bildetekst brukes betegnelsen PCOS. På Helsenorge finner du nå den samme tilstanden under navnet PMOS, polyendokrint metabolsk ovarialsyndrom.\n\nMange med denne tilstanden er mindre følsomme for insulin. Da kan kroppen kompensere ved å lage mer insulin. Det kan igjen øke produksjonen av hormoner som kalles androgener, som blant annet påvirker talgkjertlene i huden.\n\n## Hvilken rolle spiller maten?\n\nMaten vi spiser påvirker blodsukkeret og hvor mye insulin kroppen trenger. Det betyr likevel ikke at et utbrudd skyldes noe du har spist. Akne alene er heller ikke nok til å avgjøre om du har PCOS.\n\nHar du plagsom akne og samtidig uregelmessig menstruasjon eller økt hårvekst, kan du ta det opp med fastlegen. Det kan være nyttig å fortelle når du først la merke til endringene.\n\n*Videoen og artikkelen gir generell informasjon. De erstatter ikke individuell kostholdsveiledning, medisinsk vurdering eller behandling.*\n\n**Les også** · [Slik foregår en hudkonsultasjon hos SOMI](https://somiklinikken.no/blogg/gratis-konsultasjon-hudpleie-sandnes)",
+  "reviewNotes": [
+   "Plasser Reel `DSVk1w6DK3W` etter ingressen med samtykke og direktelenke som i #180. Kontroller tekst og lyd mot originalen. Teksten bygger på innsendt bildetekst med redaksjonelle utdypinger. Behold forbeholdet i artikkelen.",
+   "Vis på /blogg og koble til #188, #191 og den andre Siri-artikkelen om mat og hud når de er publisert. Bruk faktiske URL-er. Legg inn relatert lesestoff på siden for medisinsk hudpleie uten å presentere hudpleie som behandling for hormonelle eller metabolske tilstander.",
+   "Kontroller avspilling, lenker og lesbarhet på mobil, Fold og desktop."
+  ]
+ }
+]

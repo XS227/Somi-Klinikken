@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [nextjs-app]
   push:
-    branches: [feature/somi-panelet-20261128]
+    branches: [nextjs-app, feature/somi-panelet-20261128]
 jobs:
   check:
     # Playwright 1.58 supports Ubuntu 24.04; ubuntu-latest currently resolves to 26.04.
@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node --experimental-strip-types --test tests/payroll.test.mjs
       - run: npm ci
       - run: npm run generate:types && npm run generate:importmap
       - run: git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'

@@ -30,7 +30,7 @@ export function NotificationHelp({ userId }: { userId: string }) {
         Vis veiledning ↗
       </Link>
       {' · '}
-      <button type="button" onClick={dismiss}>
+      <button type="button" className="somi-secondary" onClick={dismiss}>
         Ikke nå
       </button>
     </section>

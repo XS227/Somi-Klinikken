@@ -4,6 +4,7 @@ import { InternalLinkList } from '@/components/InternalLinkList'
 import { BLOG_LINKS, PRIORITY_GUIDES } from '@/lib/internalLinks'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { TreatmentSearch } from '@/components/TreatmentSearch'
 import { getCmsExcerpts } from '@/lib/somi/treatments'
 
 export const revalidate = 300
@@ -63,7 +64,7 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'permanent-makeup',
-    title: 'Permanent makeup',
+    title: 'Microblading og permanent makeup',
     desc: 'Microblading, Powder Brows, Lipblush og Eyeliner – naturlige resultater tilpasset deg.',
     icon: '✨',
   },
@@ -106,8 +107,8 @@ const categories: TreatmentCategory[] = [
   },
   {
     slug: 'harfjerning-voks-elektrolyse',
-    title: 'Hårfjerning voks/elektrolyse',
-    desc: 'Rask og skånsom voksbehandling og elektrolyse for alle hudtyper.',
+    title: 'Brasiliansk voksing og annen hårfjerning',
+    desc: 'Se priser for brasiliansk voksing, kombinasjoner med andre områder og informasjon om elektrolyse.',
     icon: '✂️',
   },
 ]
@@ -124,13 +125,15 @@ export default async function BehandlingerPage() {
           <p className="muted" style={{ marginTop: 12, maxWidth: '64ch' }}>
             Velg en kategori under for å lese mer om behandlingen, hva du kan forvente og
             hvordan vi jobber. Priser finner du på{' '}
-            <a href="/priser" style={{ color: '#6B7B8D', textDecoration: 'underline' }}>prissiden</a>.
+            <a href="/priser" style={{ color: '#383838', textDecoration: 'underline' }}>prissiden</a>.
           </p>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
             <a className="btn btn--primary" href="/booking">Book time hos SOMI</a>
             <a href="/behandlinger/vippeloft-sandnes" style={{display:'inline-flex',alignItems:'center',padding:'10px 18px',border:'1px solid #d6adb3',borderRadius:999,color:'#4b4145',textDecoration:'none'}}>Vippeløft i Sandnes · Se pris og behandling</a>
           </div>
         </header>
+
+        <TreatmentSearch />
 
         <div style={{
           display: 'grid',
@@ -159,8 +162,8 @@ export default async function BehandlingerPage() {
                     width: 'fit-content',
                     padding: '5px 9px',
                     borderRadius: 999,
-                    background: 'rgba(107,123,141,0.10)',
-                    color: '#6B7B8D',
+                    background: 'rgba(221,179,179,0.10)',
+                    color: '#383838',
                     fontSize: 11,
                     fontWeight: 700,
                     letterSpacing: '.04em',
@@ -175,7 +178,7 @@ export default async function BehandlingerPage() {
                 <p style={{ fontSize: 14, color: 'rgba(56,56,56,0.68)', lineHeight: 1.55, margin: 0 }}>
                   {excerpts[cat.slug] ?? cat.desc}
                 </p>
-                <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600, marginTop: 4 }}>
+                <span style={{ fontSize: 13, color: '#383838', fontWeight: 600, marginTop: 4 }}>
                   {cat.comingSoon ? 'Mer informasjon kommer' : 'Les mer →'}
                 </span>
               </>
@@ -183,14 +186,14 @@ export default async function BehandlingerPage() {
 
             if (cat.comingSoon) {
               return (
-                <div key={cat.slug} style={{ ...cardStyle, opacity: 0.92 }}>
+                <div key={cat.slug} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={{ ...cardStyle, opacity: 0.92 }}>
                   {cardContent}
                 </div>
               )
             }
 
             return (
-              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} style={cardStyle}>
+              <a key={cat.slug} href={`/behandlinger/${cat.slug}`} data-treatment-card data-search={`${cat.title} ${cat.desc}`} style={cardStyle}>
                 {cardContent}
               </a>
             )

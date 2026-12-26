@@ -1,0 +1,192 @@
+.page {
+  width: min(100%, 680px);
+  margin: auto;
+  padding: clamp(32px, 6vw, 84px) clamp(20px, 4vw, 48px);
+  color: #383838;
+}
+.page h1,
+.page h2 {
+  font:
+    400 clamp(38px, 5vw, 64px)/1.12 Georgia,
+    serif;
+  margin: 18px 0;
+}
+.page h2 {
+  font-size: 29px;
+  margin-top: 36px;
+}
+.page p {
+  margin: 12px 0 22px;
+  font-size: 17px;
+}
+.page a:not(:global(.btn)),
+.logout {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+.logout {
+  border: none;
+  background: none;
+  padding: 10px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.split {
+  display: grid;
+  background: #faf8f6;
+}
+.photo {
+  position: relative;
+  height: clamp(45vw, 45svh, 80vw);
+}
+.photo img {
+  object-position: center top;
+}
+.card {
+  background: #f6f3ef;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 20px;
+}
+.card p {
+  font-size: 15px;
+}
+.card label {
+  display: block;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.card input {
+  accent-color: #383838;
+  vertical-align: middle;
+}
+.card input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0 7px 0 0;
+}
+.card input[type='email'] {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  padding: 11px;
+  border: 1px solid #827974;
+  border-radius: 8px;
+}
+.card fieldset {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid #c9c3bd;
+  padding: 14px 0;
+  margin: 0;
+}
+.card legend {
+  font-weight: 600;
+  padding: 0 8px 0 0;
+}
+@media (min-width: 800px) {
+  .photo {
+    height: auto;
+  }
+  .split {
+    grid-template-columns: 44% 1fr;
+    min-height: 78vh;
+  }
+}
+
+.notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #eef3ee;
+  border: 1px solid #b8c9b8;
+  color: #383838;
+}
+.notice strong {
+  display: block;
+  font: 400 20px/1.3 Georgia, serif;
+}
+.notice span {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+.notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+.noticeWarn {
+  background: #f8efef;
+  border-color: #ddb3b3;
+}
+.panel {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 8px;
+}
+.panel > div {
+  background: #f6f3ef;
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.panel h3 {
+  margin: 0 0 8px;
+  font: 400 20px/1.3 Georgia, serif;
+}
+.panel p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.panel ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.panel li {
+  margin: 6px 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.chips span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(56, 56, 56, 0.15);
+  font-size: 14px;
+}
+@media (min-width: 640px) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelWide {
+    grid-column: 1 / -1;
+  }
+}
+.invite {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #f6f1ec;
+  border: 1px solid rgba(56, 56, 56, 0.1);
+  max-width: 640px;
+}
+.invite h2 {
+  margin: 0 0 8px;
+  font: 400 24px/1.25 Georgia, serif;
+}
+.invite p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.6;
+}
