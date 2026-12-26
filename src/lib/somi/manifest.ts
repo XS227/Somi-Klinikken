@@ -18,10 +18,10 @@ export const VERIFICATION: Record<
 > = {
   e2e_chatgpt: null,
   e2e_claude: null,
-  // CI grønn på 9ee6cc6 (databasetester mot MongoDB-replica set, produksjonsbygg, Playwright/Chromium).
-  mongodb_integration: { date: '2026-12-18', commit: '9ee6cc6', result: 'pass' },
-  // Automatisert Chromium-test (13 sjekker). Ikke test på ekte Z Fold eller med skjermleser.
-  browser_widget: { date: '2026-12-18', commit: '9ee6cc6', result: 'pass' },
+  // Kjørt 26.12.2026 på sammenslått kode: databasetester mot isolert MongoDB-replica set og produksjonsbygg.
+  mongodb_integration: { date: '2026-12-26', commit: '24d60a9', result: 'pass' },
+  // Automatisert Chromium-test (13 sjekker) med resepsjonisten slått på lokalt. Ikke ekte Z Fold eller skjermleser.
+  browser_widget: { date: '2026-12-26', commit: '24d60a9', result: 'pass' },
 }
 
 type ToolLike = { name: string; description?: string; inputSchema?: unknown }

@@ -114,3 +114,8 @@ Kjørt lokalt mot en disponibel MongoDB 7.0 (replica set, egen port, tom databas
 - `tests/somi-widget-browser.mjs` (nytt, Chromium): 12 sjekker PASS – boble ca. 5 s uten autoåpning eller forespørsel, ikke gjentatt i økta, trykkflater ≥ 44 px, tastatur (Enter, fokus, Esc, fokus tilbake, Tab), svar uten personopplysninger i forespørsel, medisinsk spørsmål gir overføring, ingen kundedata ved instruksjonsangrep, ingen overflyt/panel innenfor skjerm ved 344/390/673/884/1440 px (Z Fold-bredder), tilgjengelige navn og aria-live, nettverksfeil, reduced motion, 404 for ukjent behandling.
 - CMS-only behandling: publisert gir 200, utkast og arkivert gir 404.
 - **Fortsatt ikke gjort:** test på ekte Z Fold-enhet, skjermleser (VoiceOver/TalkBack), ChatGPT/Claude-E2E. `VERIFICATION` i manifestet er derfor uendret (`mongodb_integration` og `browser_widget` settes først etter at CI har kjørt grønt på PR-en).
+
+## Status 26.12.2026 (commit 24d60a9)
+- Kjørt lokalt mot isolert MongoDB (egen port, tom base): database 19/19, `test:somi` 125/125, produksjonsbygg, nettlesertest 3/3, widget 13/13, kontraktscript 26/26 med eier, redaktør, ansatt og leser.
+- Den offentlige resepsjonisten er produksjonsversjonen (PR #236) og er **avslått** (`SOMI_FRONT_RECEPTIONIST_ENABLED=false`). Bryteren leses ved bygg for widgeten, så å slå den på krever ny utrulling.
+- **Ikke gjort:** ChatGPT-E2E, Claude-E2E etter `docs/SOMI-E2E-CHECKLIST.md`, ekte Z Fold-enhet, skjermleser. Manifestet rapporterer derfor `unverified`.
