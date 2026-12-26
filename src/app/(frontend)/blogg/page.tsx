@@ -1,3 +1,4 @@
+import { visiblePostsWhere } from '@/lib/somi/schedule'
 import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import type { Metadata } from 'next'
@@ -36,7 +37,7 @@ export default async function BloggPage() {
     const payload = await getPayload({ config })
     const result = await payload.find({
       collection: 'posts',
-      where: { published: { not_equals: false } },
+      where: await visiblePostsWhere(payload),
       limit: 24,
       sort: '-publishedDate',
       depth: 1,
