@@ -250,16 +250,10 @@
   scroll-margin-top: 80px;
 }
 .somi-agent-mark {
+  display: block;
   width: 50px;
   height: 50px;
-  display: grid;
-  place-items: center;
-  background: #784c5c;
-  color: white;
-  border-radius: 50% 50% 15% 50%;
-  font:
-    32px Georgia,
-    serif;
+  background: url('/img/brand/somi-o.png?v=2') center/contain no-repeat;
   margin-bottom: 20px;
 }
 .somi-agent-intro small {

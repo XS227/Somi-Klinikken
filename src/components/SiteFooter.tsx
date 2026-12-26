@@ -48,11 +48,11 @@ export function SiteFooter({ data }: { data?: FooterData }) {
           {/* Col 1 – Om oss */}
           <div>
             <Image
-              src="/img/brand/somi-klinikken-logo-horizontal.png"
+              src="/img/brand/somi-logo-mark.png"
               alt="SOMI Klinikken"
-              width={240}
-              height={68}
-              style={{ height: 'auto', width: 120, opacity: 0.9, filter: 'brightness(0) invert(1)', marginBottom: 16, display: 'block' }}
+              width={309}
+              height={320}
+              style={{ height: 'auto', width: 88, opacity: 0.9, filter: 'brightness(0) invert(1)', marginBottom: 16, display: 'block' }}
             />
             <p className="footer3-desc">
               SOMI Klinikken er et spesialisert skjønnhetssenter i Sandnes. Vi tilbyr

@@ -1,18 +1,21 @@
-import type { Where } from 'payload'
+import type { Payload, Where } from 'payload'
 
-/** Innlegg som er synlige i lister, forside og sitemap: publisert og ikke planlagt frem i tid. */
-export function visiblePostsWhere(now: Date = new Date()): Where {
-  return {
-    and: [
-      { published: { not_equals: false } },
-      {
-        or: [
-          { publishedDate: { exists: false } },
-          { publishedDate: { less_than_equal: now.toISOString() } },
-        ],
-      },
-    ],
-  }
+/**
+ * Innlegg som er synlige i lister, forside og sitemap: publisert og ikke planlagt frem i tid.
+ * Planlagte hentes først og utelates på id. Et «eldre enn nå»-filter ville også skjult gamle innlegg
+ * der publishedDate er lagret som tekst i databasen.
+ */
+export async function visiblePostsWhere(payload: Payload, now: Date = new Date()): Promise<Where> {
+  const scheduled = await payload.find({
+    collection: 'posts',
+    where: { publishedDate: { greater_than: now.toISOString() } },
+    limit: 500,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const published: Where = { published: { not_equals: false } }
+  const ids = scheduled.docs.map((d) => d.id)
+  return ids.length ? { and: [published, { id: { not_in: ids } }] } : published
 }
 
 /** Planlagt = publisert med publiseringstidspunkt frem i tid. */

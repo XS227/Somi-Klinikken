@@ -35,6 +35,8 @@ Status: **kartlegging, ingen kodeendring.** «Aktiv» er verifisert i kode; alt 
 | Offentlig resepsjonist (widget) | `POST /api/somi/receptionist` + `Receptionist.tsx`. Regelbasert (ingen KI-modell), svarer bare fra publisert innhold | **Implementert i PR, ikke deployet** | 3 |
 | product_variants, stock_*, order_manage, shipping_manage, payment_audit, quote_manage | Ikke relevant for klinikk (booking er eksternt) | Ikke relevant | – |
 
+| medarbeiderforvaltning | list_employees, employee_details, employee_create, employee_update, employee_set_active (bare administrator, fra PR #179) | Publisert 26.12.2026 | – |
+
 ## Faser
 1. **Innholdslivssyklus og plan** – alt merket «1». Lavest risiko, størst nytte for Katarina.
 2. **Innboks, saker og interne varsler.**

@@ -65,9 +65,7 @@ export function AgentWorkspace({ customerAccess }: { customerAccess: boolean }) 
   return (
     <section className="somi-agent" id="somi-agent" aria-labelledby="somi-agent-title">
       <div className="somi-agent-intro">
-        <span className="somi-agent-mark" aria-hidden>
-          S
-        </span>
+        <span className="somi-agent-mark" aria-hidden />
         <p className="somi-eyebrow">DIN INTERNE ASSISTENT</p>
         <h2 id="somi-agent-title">Hei, jeg er SOMI.</h2>
         <p>Jeg finner godkjente svar, behandlinger og det som venter i arbeidslisten din.</p>

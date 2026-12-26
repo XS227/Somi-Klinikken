@@ -1,9 +1,11 @@
 import { visiblePostsWhere } from '@/lib/somi/schedule'
+import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import Image from 'next/image'
+import { fallbackPostImage } from '@/lib/content/postImage'
 import { InternalLinkList } from '@/components/InternalLinkList'
 import { PRIORITY_TREATMENTS, TREATMENT_LINKS } from '@/lib/internalLinks'
 
@@ -29,13 +31,13 @@ function formatDate(dateStr: string | null | undefined) {
 }
 
 export default async function BloggPage() {
-  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
+  let posts: { id: string; title: string; slug: string; excerpt?: string | null; publishedDate?: string | null; author?: string | null; reelId?: string | null; category?: string | null; relatedTreatments?: string[] | null; featuredImage?: { url?: string | null; alt?: string | null } | null }[] = []
 
   try {
     const payload = await getPayload({ config })
     const result = await payload.find({
       collection: 'posts',
-      where: visiblePostsWhere(),
+      where: await visiblePostsWhere(payload),
       limit: 24,
       sort: '-publishedDate',
       depth: 1,
@@ -49,12 +51,15 @@ export default async function BloggPage() {
     <main style={{ paddingTop: 48, paddingBottom: 64 }}>
       <div className="container">
 
-        <header style={{ marginBottom: 40 }}>
-          <div className="kicker">Blogg</div>
-          <h1 className="h1" style={{ marginTop: 8 }}>Faglige artikler og råd</h1>
-          <p className="muted" style={{ marginTop: 12, maxWidth: '60ch' }}>
-            Les om behandlinger, råd og tips fra teamet hos SOMI Klinikken i Sandnes.
-          </p>
+        <header className={styles.pair} style={{ marginBottom: 40 }}>
+          <div>
+            <div className="kicker">Blogg</div>
+            <h1 className="h1" style={{ marginTop: 8 }}>Faglige artikler og råd</h1>
+            <p className="muted" style={{ marginTop: 12, maxWidth: '60ch' }}>
+              Les om behandlinger, råd og tips fra teamet hos SOMI Klinikken i Sandnes.
+            </p>
+          </div>
+          <Image src="/img/somi/solsikker.webp" alt="Solsikker på disken hos SOMI Klinikken" width={900} height={1599} sizes="(max-width: 660px) 100vw, 30vw" />
         </header>
 
         {posts.length === 0 ? (
@@ -90,11 +95,14 @@ export default async function BloggPage() {
                       />
                     </div>
                   ) : (
-                    <div style={{
-                      height: 140, background: 'linear-gradient(135deg,#ede5dd,#ddb3b3)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      <span style={{ fontFamily: 'Georgia,serif', fontSize: 32, color: '#fff', opacity: 0.7 }}>S</span>
+                    <div style={{ height: 200, overflow: 'hidden' }}>
+                      <Image
+                        src={fallbackPostImage(post)}
+                        alt=""
+                        width={600}
+                        height={400}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
                     </div>
                   )}
                   <div style={{ padding: '18px 20px', display: 'grid', gap: 8 }}>
@@ -108,9 +116,9 @@ export default async function BloggPage() {
                     )}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
                       <span style={{ fontSize: 13, color: 'rgba(56,56,56,0.5)' }}>
-                        {post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
+                        {post.reelId ? '▶ Video · ' : ''}{post.author ?? 'SOMI Klinikken'}{post.publishedDate ? ` · ${formatDate(post.publishedDate)}` : ''}
                       </span>
-                      <span style={{ fontSize: 13, color: '#6B7B8D', fontWeight: 600 }}>Les mer →</span>
+                      <span style={{ fontSize: 13, color: '#383838', fontWeight: 600 }}>Les mer →</span>
                     </div>
                   </div>
                 </article>

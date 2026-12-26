@@ -22,12 +22,12 @@ export const TREATMENT_LINKS = {
   'klassisk-hudpleie': t('klassisk-hudpleie', 'Ansiktsbehandling med Dermalogica', 'Skreddersydd klassisk hudpleie for alle hudtyper.'),
   'laser-tattoo-removal': t('laser-tattoo-removal', 'Laser tatoveringsfjerning i Sandnes', 'Laserbehandling med Zimmer-kjøling og gratis konsultasjon.'),
   'fjerning-permanent-makeup': t('fjerning-permanent-makeup', 'Fjerning av permanent makeup (PMU) i Sandnes', 'Laserfjerning av bryn, gratis konsultasjon og mulighet for gratis testskudd.'),
-  'permanent-makeup': t('permanent-makeup', 'Bryn og vipper – microblading og powderbrows', 'Naturlige bryn, lipblush og eyeliner tilpasset ansiktet ditt.'),
+  'permanent-makeup': t('permanent-makeup', 'Microblading og permanent makeup', 'Naturlige bryn, lipblush og eyeliner tilpasset ansiktet ditt.'),
   'biorepeel-cl3': t('biorepeel-cl3', 'BioRePeel CL3 i Sandnes', 'Skånsom medisinsk peeling som gir glød uten nedetid.'),
   'prx-t33': t('prx-t33', 'PRX-T33 biorevitalisering', 'Nålefri behandling som strammer opp og gir huden glød.'),
   'laser-harfjerning': t('laser-harfjerning', 'Laser hårfjerning', 'Varig hårfjerning med sertifisert laserspesialist.'),
   'injeksjonsbehandlinger': t('injeksjonsbehandlinger', 'Rynkebehandling og filler', 'Naturlig foryngelse med erfaren behandler.'),
-  'harfjerning-voks-elektrolyse': t('harfjerning-voks-elektrolyse', 'Voksing og elektrolyse', 'Rask og skånsom hårfjerning.'),
+  'harfjerning-voks-elektrolyse': t('harfjerning-voks-elektrolyse', 'Brasiliansk voksing og elektrolyse', 'Se pris og varighet for voksing alene eller i kombinasjon med andre områder.'),
   'gratis-konsultasjon': t('gratis-konsultasjon', 'Gratis hudkonsultasjon', 'Uforpliktende vurdering av hud og behandlingsønsker.'),
 } satisfies Record<string, InternalLink>
 
@@ -52,6 +52,7 @@ export const PRIORITY_TREATMENTS: TreatmentSlug[] = [
   'klassisk-hudpleie',
   'laser-tattoo-removal',
   'permanent-makeup',
+  'harfjerning-voks-elektrolyse',
   'biorepeel-cl3',
 ]
 

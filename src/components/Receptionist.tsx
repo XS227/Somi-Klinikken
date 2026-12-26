@@ -1,11 +1,28 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 type Msg = { from: 'user' | 'bot'; text: string; links?: { label: string; url: string }[] }
 const TREATMENT = /^\/behandlinger\/([a-z0-9-]+)\/?$/
 const BUBBLE_MS = 5000
+
+/**
+ * Anonyme, samtykkebevisste målinger: bare hendelsens navn og sidetype. Aldri meldingstekst, behandling, adresse eller IDer.
+ * Ingenting sendes hvis nettleseren ber om det (Global Privacy Control / Do Not Track) eller samtykke er avslått.
+ * Et klikk på bookinglenken er et klikk, ikke en bekreftet booking.
+ */
+type Gtag = (...args: unknown[]) => void
+function track(event: 'receptionist_open' | 'receptionist_cta_click' | 'booking_outbound_click', pageType: 'treatment' | 'other') {
+  try {
+    const w = window as Window & { gtag?: Gtag; __somiConsent?: { analytics?: boolean } }
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
+    if (nav.globalPrivacyControl || navigator.doNotTrack === '1' || w.__somiConsent?.analytics === false) return
+    w.gtag?.('event', event, { page_type: pageType })
+  } catch {}
+}
+const BOOKING_HOST = 'somi.bestille.no'
 
 /**
  * Offentlig resepsjonist nederst til høyre. Åpner aldri av seg selv. På behandlingssider vises
@@ -19,6 +36,7 @@ export default function Receptionist() {
   const [busy, setBusy] = useState(false)
   const [text, setText] = useState('')
   const [msgs, setMsgs] = useState<Msg[]>([])
+  const pageType = slug ? 'treatment' : 'other'
   const input = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const log = useRef<HTMLDivElement>(null)
@@ -62,6 +80,7 @@ export default function Receptionist() {
     if (!message || busy) return
     setText('')
     setMsgs((m) => [...m, { from: 'user', text: message }])
+    input.current?.focus()
     setBusy(true)
     try {
       const res = await fetch('/api/somi/receptionist', {
@@ -69,6 +88,8 @@ export default function Receptionist() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           message,
+          // Kort, flyktig historikk så oppfølgingsspørsmål henger sammen. Lagres ikke på serveren.
+          history: msgs.slice(-6).map((m) => ({ role: m.from === 'user' ? 'user' : 'assistant', text: m.text.slice(0, 500) })),
           context: slug
             ? {
                 pageType: 'treatment',
@@ -102,7 +123,9 @@ export default function Receptionist() {
     <div className="somi-rcp" onKeyDown={(e) => e.key === 'Escape' && open && close()}>
       <style>{`
         .somi-rcp{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-        .somi-rcp__btn{min-width:48px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#383838;color:#fff;font:600 15px system-ui;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+        .somi-rcp__btn{width:58px;height:58px;padding:0;flex:none;border-radius:50%;border:2px solid white;background:#fff url('/img/brand/somi-o.png?v=2') center/88% no-repeat;color:white;font:600 14px system-ui;cursor:pointer;box-shadow:0 4px 18px #38212638}
+        .somi-rcp__btn[aria-expanded=true]{background:#383838}
+        .somi-rcp__shortcuts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-weight:600;text-decoration:underline}
         .somi-rcp__btn:focus-visible,.somi-rcp__send:focus-visible,.somi-rcp__x:focus-visible,.somi-rcp input:focus-visible{outline:3px solid #DDB3B3;outline-offset:2px}
         .somi-rcp__bubble{background:#fff;color:#383838;border:1px solid rgba(56,56,56,.15);border-radius:14px;padding:9px 13px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-width:min(240px,calc(100vw - 24px))}
         .somi-rcp__panel{width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 96px));display:flex;flex-direction:column;background:#fff;color:#383838;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.25);overflow:hidden}
@@ -122,7 +145,7 @@ export default function Receptionist() {
       {open && (
         <div className="somi-rcp__panel" role="dialog" aria-label="Spør SOMI Klinikken">
           <div className="somi-rcp__head">
-            <span>Spør SOMI</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span aria-hidden style={{ width: 26, height: 26, background: "url('/img/brand/somi-o.png?v=2') center/contain no-repeat" }} />Spør SOMI</span>
             <button type="button" className="somi-rcp__x" aria-label="Lukk" onClick={close}>
               ×
             </button>
@@ -131,13 +154,27 @@ export default function Receptionist() {
             <div className="somi-rcp__m somi-rcp__m--bot">
               {slug
                 ? 'Hei! Jeg kan svare på pris, varighet, forberedelser og hvordan behandlingen foregår.'
-                : 'Hei! Åpne en behandlingsside og spør derfra, eller spør om pris, varighet og booking.'}
+                : 'Hei! Jeg er SOMIs digitale resepsjonist. Hva lurer du på om priser eller booking?'}
+            </div>
+            <div className="somi-rcp__shortcuts">
+              <Link href="/booking" onClick={() => track('receptionist_cta_click', pageType)}>
+                Bestill time
+              </Link>
             </div>
             {msgs.map((m, i) => (
               <div key={i} className={`somi-rcp__m somi-rcp__m--${m.from}`}>
                 {m.text}
                 {m.links?.map((l) => (
-                  <a key={l.url} href={l.url}>
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    onClick={() => {
+                      track('receptionist_cta_click', pageType)
+                      try {
+                        if (new URL(l.url, location.href).hostname === BOOKING_HOST) track('booking_outbound_click', pageType)
+                      } catch {}
+                    }}
+                  >
                     {l.label}
                   </a>
                 ))}
@@ -146,8 +183,8 @@ export default function Receptionist() {
             {busy && <div className="somi-rcp__m somi-rcp__m--bot">…</div>}
           </div>
           <div className="somi-rcp__note">
-            Generell informasjon fra nettsiden. Ingen medisinsk rådgivning. Ikke skriv
-            personopplysninger.
+            Generell informasjon fra nettsiden, ingen medisinsk rådgivning. Ikke skriv helseopplysninger eller
+            personopplysninger. Svar kan lages av en KI-tjeneste. Samtalen lagres ikke.
           </div>
           <form className="somi-rcp__form" onSubmit={send}>
             <input
@@ -174,11 +211,18 @@ export default function Receptionist() {
         ref={button}
         type="button"
         className="somi-rcp__btn"
+        aria-label={open ? 'Lukk resepsjonisten' : 'Åpne SOMIs digitale resepsjonist'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => {
+          if (open) close()
+          else {
+            setOpen(true)
+            track('receptionist_open', pageType)
+          }
+        }}
       >
-        {open ? 'Lukk' : 'Spør oss'}
+        {open ? 'Lukk' : null}
       </button>
     </div>
   )

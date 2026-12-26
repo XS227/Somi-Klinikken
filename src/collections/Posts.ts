@@ -46,6 +46,28 @@ export const Posts: CollectionConfig = {
               label: 'Forsidebilde',
             },
             {
+              name: 'reelId',
+              type: 'text',
+              label: 'Instagram Reel-ID (valgfri)',
+              validate: (value: unknown) =>
+                !value || /^[A-Za-z0-9_-]{6,20}$/.test(String(value))
+                  ? true
+                  : 'Bruk bare ID-en fra lenken (for eksempel DNq3ST7s9Zd), ikke hele adressen.',
+              admin: {
+                description:
+                  'Del av adressen etter /reel/. Behold store og små bokstaver og siste tegn (også understrek). Videoen lastes først når leseren velger det.',
+              },
+            },
+            {
+              name: 'relatedTreatments',
+              type: 'text',
+              hasMany: true,
+              label: 'Tilknyttede behandlinger (slugger)',
+              admin: {
+                description: 'For eksempel laser-harfjerning. Artikkelen vises under «Nytt fra SOMI» på disse behandlingssidene.',
+              },
+            },
+            {
               name: 'content',
               type: 'richText',
               label: 'Innhold',

@@ -11,15 +11,16 @@ export function VippsLoginButton() {
         gap: '16px',
         marginBottom: '28px',
         padding: '24px',
-        background: '#f8f7f6',
+        background: '#ede5dd',
         borderRadius: '10px',
-        border: '1px solid #e0dbd6',
+        border: '1px solid #e8e6e4',
       }}
     >
       <p style={{
         margin: 0,
-        fontWeight: 700,
-        fontSize: '15px',
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 400,
+        fontSize: '22px',
         color: '#383838',
         textAlign: 'center',
       }}>
@@ -27,8 +28,9 @@ export function VippsLoginButton() {
       </p>
       <p style={{
         margin: 0,
-        fontSize: '13px',
-        color: '#666',
+        fontFamily: 'Corbel, system-ui, sans-serif',
+        fontSize: '14px',
+        color: '#4a4643',
         textAlign: 'center',
         maxWidth: '280px',
       }}>

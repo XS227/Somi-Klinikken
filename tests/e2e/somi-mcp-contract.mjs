@@ -74,7 +74,7 @@ if (lists.OWNER) {
   for (const role of ['EDITOR', 'STAFF', 'VIEWER'])
     if (lists[role]) record(`${role}: bare delmengde av OWNER`, lists[role].every((n) => lists.OWNER.includes(n)))
   if (lists.VIEWER)
-    record('VIEWER: ingen skrive- eller saksverktøy', !lists.VIEWER.some((n) => /^(task_manage|calendar_entry|faq_manage|treatment_|media_upload|media_bank|post_|home_campaign|notification_send|case_|reply_case)/.test(n)))
+    record('VIEWER: ingen skrive- eller saksverktøy', !lists.VIEWER.some((n) => /^(task_manage|calendar_entry|faq_manage|treatment_(?!details)|media_upload|media_bank|post_(?!details)|home_campaign|notification_send|case_|reply_case)/.test(n)))
 }
 
 // 3. Uautorisert kall: verktøy utenfor rollen skal avvises

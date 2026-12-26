@@ -29,7 +29,14 @@ try {
   await page.goto(`${base}/admin`, { waitUntil: 'networkidle' })
   await page.getByRole('heading', { name: 'SOMI-panelet', exact: true }).waitFor()
   assert.equal(await page.locator('.app-header').count(), 1, 'One panel shell')
-  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 7)
+  assert.equal(await page.locator('.somi-module-grid .somi-card').count(), 8)
+  assert.equal(await page.locator('.somi-module-grid a[href="/api/somi/tripletex"]').count(), 1)
+  const accountingPage = await context.newPage()
+  const tripletex = await accountingPage.goto(`${base}/api/somi/tripletex`)
+  assert.equal(tripletex.status(), 200)
+  assert.match(await tripletex.text(), /<h1>Tripletex<\/h1>/)
+  assert.match(tripletex.headers()['cache-control'], /no-store/)
+  await accountingPage.close()
   await page.locator('.nav-toggler:visible').first().click()
   await page.getByRole('navigation', { name: 'Moduler' }).waitFor()
   await page.waitForFunction(
@@ -68,6 +75,7 @@ try {
   })
   assert.equal(editorLogin.status(), 200, await editorLogin.text())
   const editorPage = await editorContext.newPage()
+  assert.equal((await editorPage.goto(`${base}/api/somi/tripletex`)).status(), 403)
   await editorPage.goto(`${base}/admin/somi-help`, { waitUntil: 'networkidle' })
   await editorPage
     .getByRole('heading', { name: 'Innhold, bilder og varsler', exact: true })
@@ -105,6 +113,15 @@ try {
     resource: `${base}/api/somi/mcp`,
     scope: 'somi:panel',
   })
+  const guest = await anonymous.newPage()
+  await guest.goto(`${base}/api/somi/authorize?${query}`)
+  await guest.waitForURL((url) => url.pathname === '/admin/login')
+  await guest.locator('a[href="/api/vipps/start"]').first().waitFor()
+  assert.equal(await guest.getByRole('button', { name: 'Godkjenn tilkobling' }).count(), 0)
+  const pendingCookies = await anonymous.cookies(`${base}/api/vipps/callback`)
+  assert.ok(pendingCookies.some((cookie) => cookie.name === 'somi-oauth-pending'))
+  await guest.close()
+
   await page.goto(`${base}/api/somi/authorize?${query}`)
   await page.getByRole('heading', { name: 'SOMI i ChatGPT' }).waitFor()
   let callback = ''
@@ -144,8 +161,40 @@ try {
     data: { jsonrpc: '2.0', id: 8, method: 'tools/list' },
   })
   assert.equal(revoked.status(), 401)
+  // Replay: reusing an authorization code must fail and revoke what it already issued.
+  const replayVerifier = crypto.randomBytes(32).toString('base64url')
+  const replayQuery = new URLSearchParams(query)
+  replayQuery.set(
+    'code_challenge',
+    crypto.createHash('sha256').update(replayVerifier).digest('base64url'),
+  )
+  callback = ''
+  await page.goto(`${base}/api/somi/authorize?${replayQuery}`)
+  await page.getByRole('button', { name: 'Godkjenn tilkobling', exact: true }).click()
+  await page.waitForURL('https://chatgpt.com/connector_platform_oauth_redirect**')
+  const replayCode = new URL(callback).searchParams.get('code')
+  assert.ok(replayCode)
+  const first = await context.request.post(`${base}/api/somi/token`, {
+    form: { grant_type: 'authorization_code', code: replayCode, code_verifier: replayVerifier },
+  })
+  assert.equal(first.status(), 200, await first.text())
+  const firstTokens = await first.json()
+  const live = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${firstTokens.access_token}` },
+    data: { jsonrpc: '2.0', id: 9, method: 'tools/list' },
+  })
+  assert.equal(live.status(), 200)
+  const second = await context.request.post(`${base}/api/somi/token`, {
+    form: { grant_type: 'authorization_code', code: replayCode, code_verifier: replayVerifier },
+  })
+  assert.equal(second.status(), 400)
+  const afterReplay = await context.request.post(`${base}/api/somi/mcp`, {
+    headers: { Authorization: `Bearer ${firstTokens.access_token}` },
+    data: { jsonrpc: '2.0', id: 10, method: 'tools/list' },
+  })
+  assert.equal(afterReplay.status(), 401, 'Code replay revokes the tokens it issued')
   assert.deepEqual(errors, [])
-  console.log('PASS consent, PKCE exchange, MCP call, refresh and revocation')
+  console.log('PASS consent, PKCE exchange, MCP call, refresh, revocation and code replay')
 } finally {
   await browser.close()
 }

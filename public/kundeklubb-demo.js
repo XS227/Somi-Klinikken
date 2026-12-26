@@ -2,13 +2,13 @@
 "use strict";
 var stages=[
 {label:"Velkomst",html:
-'<div class="ph-head"><div class="ph-logo">SOMI<span>✳</span></div><span class="ph-icon-round">♡</span></div>'+
+'<div class="ph-head"><div class="ph-logo"><img src="/img/brand/somi-o.png" alt="">SOMI</div><span class="ph-icon-round">♡</span></div>'+
 '<div class="ph-content"><span class="ph-kicker">VELKOMMEN TIL SOMI CIRCLE</span><h3 class="ph-title">En liten ekstra<br>oppmerksomhet. ♡</h3><p class="ph-desc">Vi ønsker å ta vare på deg, også mellom besøkene. Bli en del av SOMI Circle og oppdag ditt eget kundeunivers.</p>'+
 '<div class="ph-picture"><img src="/img/klinikk/somi-klinikken-behandlingsrom.webp" alt="Behandlingsrom hos SOMI"></div>'+
 '<span class="ph-kicker">DIN PERSONLIGE KLUBB</span><div class="ph-field">Fornavn (eksempel)</div><div class="ph-field">E-postadresse (eksempel)</div>'+
 '<div class="ph-btn">Bli med i SOMI Circle →</div><div class="ph-subline">Illustrasjon – ingen registrering skjer</div></div>'},
 {label:"Min side",html:
-'<div class="ph-head"><div class="ph-logo">SOMI<span>✳</span></div><span class="ph-icon-round">☷</span></div>'+
+'<div class="ph-head"><div class="ph-logo"><img src="/img/brand/somi-o.png" alt="">SOMI</div><span class="ph-icon-round">☷</span></div>'+
 '<div class="ph-content"><div class="ph-profile"><div><span class="ph-greeting">DIN PERSONLIGE SIDE</span><h3 class="ph-title" style="margin:7px 0">Hei, Nora ♡</h3></div><span class="ph-avatar">N</span></div>'+
 '<p class="ph-desc">Så hyggelig å se deg igjen. Her er det siste fra ditt SOMI-univers.</p>'+
 '<div class="ph-card"><small>DITT MEDLEMSKAP</small><strong>SOMI Circle</strong><span>Din faste plass hos oss ✧</span><div class="ph-progress"><i></i></div><small>Eksempel på medlemsoversikt</small></div>'+
@@ -16,7 +16,7 @@ var stages=[
 '<div class="ph-list"><small>FRA SOMI TIL DEG</small><strong>En god hudrutine begynner her</strong><span>Inspirasjon og råd fra klinikken ↗</span></div></div>'+
 '<div class="ph-botnav"><span><b>⌂</b>Hjem</span><span><b>✧</b>Fordeler</span><span><b>▦</b>Behandling</span><span><b>♙</b>Profil</span></div>'},
 {label:"Medlemsfordeler",html:
-'<div class="ph-head"><div class="ph-logo">SOMI<span>✳</span></div><span class="ph-icon-round">✧</span></div>'+
+'<div class="ph-head"><div class="ph-logo"><img src="/img/brand/somi-o.png" alt="">SOMI</div><span class="ph-icon-round">✧</span></div>'+
 '<div class="ph-content"><span class="ph-kicker">DINE MEDLEMSFORDELER</span><h3 class="ph-title">En fordel å<br>være en del av oss.</h3><p class="ph-desc">Et eksempel på hvordan opptjening og personlige fordeler kan presenteres.</p>'+
 '<div class="ph-card" style="background:#efe0d8"><small>DIN POENGSALDO · DEMO</small><div class="ph-points">420 <small>poeng</small></div><span>Din SOMI-reise, samlet på ett sted</span><div class="ph-progress"><i style="width:42%"></i></div><small>Illustrerte poeng – ikke ekte saldo</small></div>'+
 '<div class="ph-list"><small>UTVALGT TIL DEG</small><strong>Velkommen til Circle ♡</strong><span>Forslag til velkomstfordel</span></div>'+
@@ -24,7 +24,7 @@ var stages=[
 '<span class="ph-badge">Medlemsnyheter</span><span class="ph-badge">Personlige invitasjoner</span></div>'+
 '<div class="ph-botnav"><span><b>⌂</b>Hjem</span><span><b>✧</b>Fordeler</span><span><b>▦</b>Behandling</span><span><b>♙</b>Profil</span></div>'},
 {label:"Behandling",html:
-'<div class="ph-head"><div class="ph-logo">SOMI<span>✳</span></div><span class="ph-icon-round">♡</span></div>'+
+'<div class="ph-head"><div class="ph-logo"><img src="/img/brand/somi-o.png" alt="">SOMI</div><span class="ph-icon-round">♡</span></div>'+
 '<div class="ph-content"><span class="ph-kicker">VELG DET SOM PASSER DEG</span><h3 class="ph-title">Klar for litt<br>egentid?</h3><p class="ph-desc">Fra kundeklubben skal veien til informasjon og timebestilling føles enkel og trygg.</p>'+
 '<div class="ph-treatment"><img class="ph-timg" src="/img/klinikk/somi-klinikken-behandlingsrom.webp" alt=""><div><strong>Hudpleie</strong><small>Faglig tilpassede behandlinger<br>Utforsk behandlinger ↗</small></div></div>'+
 '<div class="ph-treatment"><img class="ph-timg" src="/img/klinikk/somi-klinikken-interior-sandnes.webp" alt=""><div><strong>Laser</strong><small>Se informasjon og alternativer<br>Utforsk behandlinger ↗</small></div></div>'+
@@ -32,7 +32,7 @@ var stages=[
 '<div class="ph-btn">Gå videre til timebestilling ↗</div><div class="ph-subline">Kun simulert – ingen booking blir opprettet</div></div>'+
 '<div class="ph-botnav"><span><b>⌂</b>Hjem</span><span><b>✧</b>Fordeler</span><span><b>▦</b>Behandling</span><span><b>♙</b>Profil</span></div>'},
 {label:"Oppfølging",html:
-'<div class="ph-head"><div class="ph-logo">SOMI<span>✳</span></div><span class="ph-icon-round">✉</span></div>'+
+'<div class="ph-head"><div class="ph-logo"><img src="/img/brand/somi-o.png" alt="">SOMI</div><span class="ph-icon-round">✉</span></div>'+
 '<div class="ph-content"><span class="ph-kicker">ET LITE HEI FRA OSS</span><h3 class="ph-title">Vi tar vare<br>på relasjonen.</h3><p class="ph-desc">Tenk deg hyggelige, relevante oppdateringer til riktig tid – alltid med respekt for kundens ønsker.</p>'+
 '<div class="ph-article"><small class="ph-kicker" style="margin-bottom:8px">VELKOMMEN TIL SOMI CIRCLE</small><strong>Takk for at du er en del av oss ♡</strong><small>Et personlig velkomstbrev som forklarer hvordan medlemskapet fungerer.</small></div>'+
 '<div class="ph-article"><small class="ph-kicker" style="margin-bottom:8px">FAGLIG INSPIRASJON</small><strong>Gode rutiner mellom besøkene</strong><small>Generelle hudpleietips og informasjon – uten medisinske løfter.</small></div>'+

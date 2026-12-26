@@ -148,9 +148,12 @@ describe('bilder og planlagt blogg', () => {
     await confirm(callAssetTool, ctx, 'post_schedule', { post_id: id, cancel: true })
     expect(db['posts'][id].published).toBe(false)
   })
-  it('synlig-filter skjuler fremtidige innlegg', () => {
-    const w: any = visiblePostsWhere(new Date('2026-12-18T00:00:00Z'))
-    expect(JSON.stringify(w)).toContain('2026-12-18T00:00:00.000Z')
+  it('synlig-filter skjuler bare innlegg som er planlagt frem i tid', async () => {
+    const found = { docs: [{ id: 'planlagt' }] }
+    const payload = { find: async () => found } as any
+    expect(JSON.stringify(await visiblePostsWhere(payload))).toContain('planlagt')
+    found.docs = []
+    expect(await visiblePostsWhere(payload)).toEqual({ published: { not_equals: false } })
     expect(isScheduled({ published: true, publishedDate: '2999-01-01T00:00:00Z' })).toBe(true)
     expect(isScheduled({ published: true, publishedDate: '2000-01-01T00:00:00Z' })).toBe(false)
     expect(isScheduled({ published: false, publishedDate: '2999-01-01T00:00:00Z' })).toBe(false)

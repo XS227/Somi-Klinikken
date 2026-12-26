@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import './profhilo.css'
+import { SomiVideoPlayer } from '@/components/SomiVideoPlayer'
+import { SOMI_VIDEOS } from '@/lib/content/videos'
+
+const skinVideos = SOMI_VIDEOS.filter((v) => ['microneedling-season-is-up', 'dyprens'].includes(v.id))
 
 export const metadata: Metadata = {
   title: 'Profhilo i Sandnes | Naturlig hudforbedring | SOMI Klinikken',
@@ -42,8 +46,8 @@ export default function ProfhiloPage(){
         <div className="prof-actions"><a className="prof-btn prof-btn--primary" href="/booking">Book konsultasjon →</a><a className="prof-btn prof-btn--ghost" href="#slik-fungerer">Les mer</a></div>
       </div>
       <div className="prof-hero__media" data-scroll-fade>
-        <Image src="/img/profhilo/profhilo-portrait.webp" alt="Kvinne med naturlig glød og hydrert hud – Profhilo hos SOMI Klinikken" fill priority sizes="(max-width:900px) 100vw,52vw"/>
-        <div className="prof-orb prof-orb--one"><Drop/></div><div className="prof-orb prof-orb--two"><Spark/></div><div className="prof-orb prof-orb--three"><Leaf/></div>
+        <Image src="/img/klinikk/somi-klinikken-behandlingsrom.webp" alt="Behandlingsrommet hos SOMI Klinikken i Sandnes" fill priority sizes="(max-width:900px) 100vw,52vw"/>
+        
       </div>
     </section>
     <section className="prof-benefits" aria-label="Fordeler med Profhilo">
@@ -74,9 +78,8 @@ export default function ProfhiloPage(){
       </article>)}</div>
     </section>
     <section className="prof-areas prof-section">
-      <div className="prof-areas__visual" data-scroll-fade>
-        <Image src="/img/profhilo/profhilo-portrait.webp" alt="Profhilo kan brukes i ansikt, hals, dekolletasje og på hender" fill sizes="(max-width:900px) 100vw,48vw"/>
-        {areas.map(([title],i)=><span key={title} className={`prof-area-dot prof-area-dot--${i+1}`}><span>{title}</span></span>)}
+      <div className="prof-areas__visual prof-areas__visual--video" data-scroll-fade>
+        <SomiVideoPlayer videos={skinVideos} heading="Fra hudpleie hos SOMI" intro="Klipp fra hudpleiebehandlinger i klinikken vår i Sandnes." compact />
       </div>
       <div className="prof-areas__copy">
         <div className="prof-kicker" data-scroll-fade>Behandlingsområder</div>

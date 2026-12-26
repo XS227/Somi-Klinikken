@@ -1,3 +1,5 @@
+import styles from '@/components/ClinicPhotos.module.css'
+import Image from 'next/image'
 import React from 'react'
 import type { Metadata } from 'next'
 
@@ -75,26 +77,22 @@ export default function BookingPage() {
             />
           </div>
 
-          <p style={{marginTop:18,fontSize:14,color:'#61595c'}}>
-            Vises ikke kalenderen? <a href="https://somi.bestille.no/OnCust2/#!/" target="_blank" rel="noopener noreferrer" style={{color:'#7c4e5c',fontWeight:700,textDecoration:'underline'}}>Åpne timebestillingen i eget vindu</a>.
+          <p style={{marginTop:18,fontSize:14,color:'rgba(56,56,56,0.72)'}}>
+            Vises ikke kalenderen? <a href="https://somi.bestille.no/OnCust2/#!/" target="_blank" rel="noopener noreferrer" style={{color:'#383838',fontWeight:700,textDecoration:'underline'}}>Åpne timebestillingen i eget vindu</a>.
           </p>
           {/* Fallback contact */}
-          <div style={{
-            marginTop: 32, padding: '28px 32px',
-            borderRadius: 18,
-            background: 'rgba(244,227,220,0.35)',
-            border: '1px solid rgba(221,179,179,0.2)',
-            display: 'grid',
-            gap: 8,
-          }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: 16 }}>Kan du ikke booke online?</p>
-            <p style={{ margin: 0, color: 'rgba(56,56,56,0.72)', fontSize: 15, lineHeight: 1.65 }}>
-              Ring oss på{' '}
-              <a href="tel:+4792939171" style={{ color: '#383838', fontWeight: 600 }}>+47 929 39 171</a>
-              {' '}eller send en e-post til{' '}
-              <a href="mailto:post@somiklinikken.no" style={{ color: '#383838', fontWeight: 600 }}>post@somiklinikken.no</a>
-              {' '}– vi hjelper deg gjerne.
-            </p>
+          <div className={styles.help}>
+            <div>
+              <p style={{ margin: 0, fontWeight: 600, fontSize: 16 }}>Kan du ikke booke online?</p>
+              <p style={{ margin: 0, color: 'rgba(56,56,56,0.72)', fontSize: 15, lineHeight: 1.65 }}>
+                Ring oss på{' '}
+                <a href="tel:+4792939171" style={{ color: '#383838', fontWeight: 600 }}>+47 929 39 171</a>
+                {' '}eller send en e-post til{' '}
+                <a href="mailto:post@somiklinikken.no" style={{ color: '#383838', fontWeight: 600 }}>post@somiklinikken.no</a>
+                {' '}– vi hjelper deg gjerne.
+              </p>
+            </div>
+            <Image src="/img/somi/velkommen.webp" alt="Blomster og SOMI-skilt ved resepsjonen" width={1200} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
           </div>
         </div>
       </section>

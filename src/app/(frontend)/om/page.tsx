@@ -1,3 +1,6 @@
+import styles from '@/components/ClinicPhotos.module.css'
+import { SomiVideoPlayer } from '@/components/SomiVideoPlayer'
+import { SOMI_VIDEOS } from '@/lib/content/videos'
 import React from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -69,15 +72,21 @@ export default function OmPage() {
           </div>
         </div>
 
+        <div className={styles.gallery}>
+          <Image src="/img/somi/resepsjon.webp" alt="Resepsjonen hos SOMI Klinikken i Sandnes" width={1066} height={1600} sizes="(max-width: 660px) 100vw, 40vw" />
+          <Image src="/img/somi/venteomrade.webp" alt="Venteområdet med rosa lenestoler og et buet speil" width={1066} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
+          <Image src="/img/somi/skulpturer.webp" alt="To skulpturer i en belyst nisje i klinikken" width={1200} height={1600} sizes="(max-width: 660px) 100vw, 30vw" />
+        </div>
+
         {/* 4. Statistikk */}
         <div
           className="reveal"
           style={{
             marginBottom: 64,
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
             gap: 16,
-            maxWidth: 720,
+            maxWidth: 900,
             margin: '0 auto 64px',
             textAlign: 'center',
           }}
@@ -102,6 +111,15 @@ export default function OmPage() {
           ))}
         </div>
 
+        {/* SOMI-video – egen spiller med alle klippene */}
+        <div className="reveal" style={{ marginBottom: 64 }}>
+          <SomiVideoPlayer
+            videos={SOMI_VIDEOS}
+            heading="SOMI i bevegelse"
+            intro="Se klinikken og behandlingene våre. Trykk på et klipp i listen, så spilles det av med lyd når du velger det."
+          />
+        </div>
+
         {/* 5. CTA */}
         <div
           className="reveal"
@@ -120,8 +138,8 @@ export default function OmPage() {
             Book en gratis konsultasjon og finn ut hvilken behandling som passer for deg.
           </p>
           <div className="cta-row" style={{ justifyContent: 'center' }}>
-            <a className="btn" href={BOOKING_URL}
-              style={{ background: '#DDB3B3', borderColor: 'rgba(221,179,179,0.4)', color: '#FFFFFF', fontWeight: 600 }}>
+            <a className="btn btn--accent" href={BOOKING_URL}
+              style={{ fontWeight: 600 }}>
               Book konsultasjon
             </a>
             <a className="btn" href="/behandlinger"

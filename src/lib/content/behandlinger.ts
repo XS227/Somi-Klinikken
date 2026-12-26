@@ -21,7 +21,11 @@ export type BehandlingData = {
   sammenligningLink?: { slug: string; title: string }
   beforeAfter?: { src: string; alt: string; heading: string; caption: string }
   video?: { src: string; heading: string; caption: string }
+  /** Flere korte klipp (stående 9:16). Vises under hovedvideoen. */
+  videos?: TreatmentVideo[]
 }
+
+export type TreatmentVideo = { src: string; poster: string; heading: string; caption: string; captions?: string }
 
 export const peelingSammenligning = {
   title: 'Hva er forskjellen på PRX-T33 og BioRePeel CL3?',
@@ -182,11 +186,25 @@ export const behandlingerData: Record<string, BehandlingData> = {
     sammenligningLink: { slug: 'prx-t33', title: 'PRX-T33 – Biorevitalisering uten nåler' },
   },
   'permanent-makeup': {
-    title: 'Permanent Makeup',
+    title: 'Microblading og permanent makeup',
     tagline: 'Naturlige bryn og liner – skreddersydd for deg',
     heroDesc: 'Hos SOMI Klinikken er målet at du skal oppnå et resultat du er fornøyd med – med teknikk tilpasset din hudtype og ditt ansikt.',
     hvaSer: 'Permanent makeup er en kosmetisk behandling der pigment festes i hudens øvre lag for å etterligne naturlig sminke. Vi tilbyr Microblading (hårstrek-metoden), Powder Brows (pudder-look) og Lipblush.',
     hvemPasser: 'Permanent makeup passer for deg som ønsker å spare tid på daglig sminke, har sparse eller ujevne bryn, eller som ønsker en friskere og mer definert look. Microblading passer best for tørr hud, mens Powder Brows passer alle hudtyper.',
+    videos: [
+      {
+        src: '/v/behandling/lipblush.mp4',
+        poster: '/img/video/lipblush.webp',
+        heading: 'Lipblush hos SOMI',
+        caption: 'Et glimt fra en lipblush-behandling. Resultatet varierer fra person til person, og vi vurderer alltid egnethet på en konsultasjon først.',
+      },
+      {
+        src: '/v/behandling/lipblush-healed-2-years.mp4',
+        poster: '/img/video/lipblush-healed-2-years.webp',
+        heading: 'Lipblush – resultat etter to år',
+        caption: 'Et tilhelet lipblush-resultat to år etter behandlingen, vist med kundens samtykke. Utseendet over tid avhenger av hud, pigment og pleie.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Katarina tegner opp fasong og diskuterer ønsket farge og teknikk.',
       'Numbing-krem påføres i 20–30 minutter.',
@@ -229,6 +247,20 @@ export const behandlingerData: Record<string, BehandlingData> = {
       heading: 'Se hvordan behandlingen foregår',
       caption: 'Et lite glimt av hvordan du blir tatt imot og hvordan en laserbehandling foregår hos SOMI Klinikken.',
     },
+    videos: [
+      {
+        src: '/v/behandling/soprano-ice-3-bolgelengder.mp4',
+        poster: '/img/video/soprano-ice-3-bolgelengder.webp',
+        heading: 'Soprano ICE og tre bølgelengder',
+        caption: 'Slik fungerer laser hårfjerning med Soprano ICE. Vi velger innstillinger etter hud- og hårtype på konsultasjonen.',
+      },
+      {
+        src: '/v/behandling/laser-harfjerning.mp4',
+        poster: '/img/video/laser-harfjerning.webp',
+        heading: 'Laser hårfjerning',
+        caption: 'Et kort klipp fra en laser hårfjerning-behandling hos SOMI.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Arianna vurderer hudtype og hårtype og lager en behandlingsplan.',
       'Huden forberedes og laser kalibreres etter din hudtype.',
@@ -269,6 +301,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
       heading: 'Resultat etter kun 2 behandlinger',
       caption: 'Bildet viser resultatet etter kun to laserbehandlinger, hvor tatoveringen allerede har blitt betydelig svakere. Hos SOMI er hudens helse alltid førsteprioritet. Vi legger vekt på en trygg, skånsom og individuelt tilpasset behandling, og gir deg realistisk informasjon om hva du kan forvente gjennom hele prosessen.',
     },
+    videos: [
+      {
+        src: '/v/behandling/laser-tattoo-removal.mp4',
+        poster: '/img/video/laser-tattoo-removal.webp',
+        heading: 'Laser tatoveringsfjerning',
+        caption: 'Slik kan en laserbehandling for tatoveringsfjerning se ut. Antall behandlinger og resultat varierer, og vi går gjennom det på konsultasjonen.',
+      },
+    ],
     steps: [
       'Gratis konsultasjon: Vi vurderer tatoveringen, huden og forventet behandlingsforløp. Du kan få et gratis testskudd hvis du ønsker og behandleren vurderer det som egnet.',
       'Huden forberedes og behandlingsparametere settes.',
@@ -398,6 +438,21 @@ export const behandlingerData: Record<string, BehandlingData> = {
     heroDesc: 'Hos SOMI Klinikken tilbyr vi medisinsk hudpleie med behandlinger som gir dokumentert effekt på hudens struktur og utseende.',
     hvaSer: 'Medisinsk hudpleie bruker aktive ingredienser og avanserte teknikker med dokumentert effekt på hudens struktur, pigmentering og aldring. Vi tilbyr PRX-T33, microneedling, kjemisk peel og mer.',
     hvemPasser: 'Medisinsk hudpleie passer for deg med rosacea, hyperpigmentering, akne, arr eller tegn på aldring. Emma vurderer din hud og anbefaler riktig behandling.',
+    videos: [
+      {
+        src: '/v/behandling/dyprens.mp4',
+        poster: '/img/video/dyprens.webp',
+        heading: 'Dyprens hos SOMI',
+        caption: 'Et glimt fra en dyprens-behandling. Vi vurderer huden din på en gratis konsultasjon før vi anbefaler behandling.',
+      },
+
+      {
+        src: '/v/behandling/microneedling-season-is-up.mp4',
+        poster: '/img/video/microneedling-season-is-up.webp',
+        heading: 'Microneedling hos SOMI',
+        caption: 'Et kort klipp fra en microneedling-behandling. Book gratis konsultasjon, så ser vi på huden din sammen.',
+      },
+    ],
     steps: [
       'Konsultasjon med Face Mapping-analyse.',
       'Behandlingsplan tilpasset din hudtype.',
@@ -452,9 +507,9 @@ export const behandlingerData: Record<string, BehandlingData> = {
     ],
   },
   'harfjerning-voks-elektrolyse': {
-    title: 'Hårfjerning – voks og elektrolyse',
+    title: 'Brasiliansk voksing og annen hårfjerning',
     tagline: 'Rask og skånsom behandling',
-    heroDesc: 'SOMI Klinikken tilbyr voksbehandling og elektrolyse for effektiv hårfjerning i Sandnes.',
+    heroDesc: 'Hos SOMI i Sandnes kan du bestille brasiliansk voksing alene eller sammen med voksing av armhuler og legger. Vi tilbyr også voksing av andre områder og elektrolyse.',
     hvaSer: 'Voksbehandling fjerner hår ved roten for glatt hud i 3–6 uker. Elektrolyse er en permanent metode som ødelegger hårfollikelens vekstceller med elektrisk strøm.',
     hvemPasser: 'Voks passer for de fleste som ønsker raskere og lengre holdbarhet enn barbering. Elektrolyse passer for deg som ønsker permanent hårfjerning på mindre områder.',
     steps: [
@@ -511,6 +566,14 @@ export const behandlingerData: Record<string, BehandlingData> = {
 }
 
 export const customMetaTitles: Record<string, { title: string; description: string }> = {
+  'permanent-makeup': {
+    title: 'Microblading i Sandnes | Permanent makeup hos SOMI',
+    description: 'Se pris og varighet for microblading hos SOMI Klinikken i Sandnes. Sammenlign hårstråteknikk og powder brows, og bestill gratis konsultasjon.',
+  },
+  'harfjerning-voks-elektrolyse': {
+    title: 'Brasiliansk voksing i Sandnes | Voks og elektrolyse | SOMI',
+    description: 'Se priser og varighet for brasiliansk voksing hos SOMI i Langgata 31 i Sandnes. Velg ett område eller kombiner med armhuler og legger.',
+  },
   'prx-t33': {
     title: 'PRX-T33 i Sandnes | Biorevitalisering uten nåler | SOMI Klinikken',
     description:

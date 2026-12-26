@@ -126,20 +126,30 @@ export async function issueCode(ctx: StaffContext, pending: PendingGrant) {
     .update(`code:${pending.nonce}:${ctx.user.id}`)
     .digest('base64url')
   // Deterministic hash makes a consent nonce single-use even with simultaneous approve requests.
-  await ctx.payload.create({
-    collection: 'somi-oauth',
-    overrideAccess: true,
-    data: {
-      tokenHash: hash(code),
-      kind: 'code',
-      userId: String(ctx.user.id),
-      clientId: pending.clientId,
-      sessionId: hash(pending.nonce),
-      expiresAt: new Date(Date.now() + 600_000).toISOString(),
-      challenge: pending.challenge,
-      redirectUri: pending.redirectUri,
-    },
-  })
+  try {
+    await ctx.payload.create({
+      collection: 'somi-oauth',
+      overrideAccess: true,
+      data: {
+        tokenHash: hash(code),
+        kind: 'code',
+        userId: String(ctx.user.id),
+        clientId: pending.clientId,
+        sessionId: hash(pending.nonce),
+        expiresAt: new Date(Date.now() + 600_000).toISOString(),
+        challenge: pending.challenge,
+        redirectUri: pending.redirectUri,
+      },
+    })
+  } catch (e) {
+    // A second approve (double click, retry) hits the unique tokenHash: answer clearly, not 500.
+    const duplicate =
+      /duplicate|E11000|unique|value must be unique/i.test(String((e as Error)?.message)) ||
+      (e as { code?: number })?.code === 11000
+    if (duplicate)
+      throw new PanelError('Tilkoblingen er allerede godkjent. Gå tilbake til ChatGPT eller Claude.', 409)
+    throw e
+  }
   return code
 }
 type Grant = {
@@ -209,13 +219,13 @@ export async function exchangeToken(payload: Payload, body: Record<string, strin
   }
   const grant = (await store.findOne(filter).lean()) as unknown as Grant | null
   if (!grant) {
-    if (!isCode) {
-      const replay = (await store
-        .findOne({ tokenHash: hash(secret), kind: 'refresh', consumed: true })
-        .lean()) as unknown as Grant | null
-      if (replay && (!body.client_id || body.client_id === replay.clientId))
-        await store.updateMany({ sessionId: replay.sessionId }, { $set: { revoked: true } })
-    }
+    // RFC 6749 §4.1.2: a reused authorization code, like a reused refresh token,
+    // revokes everything already issued from it.
+    const replay = (await store
+      .findOne({ tokenHash: hash(secret), kind: isCode ? 'code' : 'refresh', consumed: true })
+      .lean()) as unknown as Grant | null
+    if (replay && (!body.client_id || body.client_id === replay.clientId))
+      await store.updateMany({ sessionId: replay.sessionId }, { $set: { revoked: true } })
     throw new PanelError('invalid_grant')
   }
   if (
@@ -234,6 +244,10 @@ export async function exchangeToken(payload: Payload, body: Record<string, strin
   const consumed = await store.findOneAndUpdate(filter, { $set: { consumed: true } }).lean()
   if (!consumed) throw new PanelError('invalid_grant')
   const tokens = await createTokens(payload, grant)
+  // Expired rows are useless; drop those older than a week so the collection does not grow forever.
+  void store
+    .deleteMany({ expiresAt: { $lt: new Date(Date.now() - 7 * 86400_000) } })
+    .catch(() => undefined)
   if (isCode) {
     const client = clientKind(grant.clientId)
     if (client) await recordAgentConnection(payload, user, client)

@@ -5,6 +5,9 @@ import { behandlingerData } from '@/lib/content/behandlinger'
 import { getCmsOnlyTreatments, getHiddenTreatmentSlugs } from '@/lib/somi/treatments'
 import { visiblePostsWhere } from '@/lib/somi/schedule'
 
+// Oppdateres hver time slik at nye/publiserte innlegg kommer med uten ny deploy.
+export const revalidate = 3600
+
 const BASE_URL = 'https://somiklinikken.no'
 
 const STATIC_ROUTES = [
@@ -35,12 +38,9 @@ const BEHANDLING_SLUGS = [
   'vippeloft-sandnes',
 ]
 
-// Planlagte blogginnlegg blir synlige uten at noen lagrer: oppdater sitemap minst hver time.
-export const revalidate = 3600
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: `${BASE_URL}${route}`,
+    url: `${BASE_URL}${route || '/'}`,
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: route === '' ? 1 : 0.7,
   }))
@@ -63,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const [pagesResult, postsResult] = await Promise.all([
       payload.find({ collection: 'pages', limit: 200, depth: 0 }),
-      payload.find({ collection: 'posts', where: visiblePostsWhere(), limit: 200, depth: 0 }),
+      payload.find({ collection: 'posts', where: await visiblePostsWhere(payload), limit: 200, depth: 0 }),
     ])
 
     // 'home' er duplikat av forsiden, og resten av de statiske rutene har egne

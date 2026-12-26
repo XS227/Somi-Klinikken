@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import React from 'react'
 import type { Metadata } from 'next'
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: 'Gavekort | SOMI Klinikken',
     description: 'Den perfekte gaven – et gavekort til SOMI Klinikken.',
-    images: ['/img/brand/logo.png'],
+    images: ['/img/somi/gavekort.webp'],
   },
   alternates: {
     canonical: 'https://somiklinikken.no/gavekort',
@@ -85,7 +86,7 @@ export default function GavekortPage() {
             className="gavekort-hero-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'minmax(0,1fr) minmax(0,auto)',
+              gridTemplateColumns: 'minmax(0,1fr) minmax(0,min(36vw,432px))',
               gap: 40,
               alignItems: 'center',
             }}
@@ -138,84 +139,20 @@ export default function GavekortPage() {
               </div>
             </div>
 
-            {/* Decorative gift card mockup */}
-            <div
+            <Image
               className="reveal"
-              aria-hidden="true"
+              src="/img/somi/gavekort.webp"
+              alt="Gavekort fra SOMI Klinikken med tilhørende konvolutt"
+              width={1254}
+              height={1254}
+              sizes="(max-width: 720px) 100vw, (max-width: 1200px) 36vw, 432px"
+              preload
               style={{
-                width: 'clamp(220px,28vw,340px)',
-                aspectRatio: '16/10',
-                borderRadius: 22,
-                background: 'linear-gradient(135deg, #383838 0%, #555 100%)',
-                boxShadow: '0 28px 56px rgba(56,56,56,0.22), 0 8px 20px rgba(56,56,56,0.14)',
-                padding: '28px 28px 22px',
-                display: 'grid',
-                alignContent: 'space-between',
-                color: '#fff',
-                position: 'relative',
-                overflow: 'hidden',
-                flexShrink: 0,
+                display: 'block', width: 'min(100%, 432px)',
+                height: 'auto', borderRadius: 22,
+                boxShadow: '0 18px 42px rgba(56, 45, 36, 0.13)',
               }}
-            >
-              {/* Card shine */}
-              <div style={{
-                position: 'absolute', inset: 0, pointerEvents: 'none',
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 60%)',
-                borderRadius: 22,
-              }} />
-              {/* Pink accent bar */}
-              <div style={{
-                position: 'absolute', top: 0, left: 0, right: 0,
-                height: 4, borderRadius: '22px 22px 0 0',
-                background: 'linear-gradient(90deg, #DDB3B3, #e8c9c9)',
-              }} />
-
-              <div>
-                <p style={{
-                  margin: 0, fontSize: 10, letterSpacing: '0.14em',
-                  textTransform: 'uppercase', opacity: 0.62, color: '#DDB3B3',
-                }}>
-                  Somi Klinikken
-                </p>
-                <p style={{
-                  margin: '6px 0 0', fontFamily: 'Georgia,serif',
-                  fontSize: 'clamp(15px,1.8vw,22px)', fontWeight: 400,
-                  letterSpacing: '0.01em', lineHeight: 1.1,
-                }}>
-                  Gavekort
-                </p>
-              </div>
-
-              <div>
-                <p style={{
-                  margin: 0, fontSize: 9, letterSpacing: '0.12em',
-                  textTransform: 'uppercase', opacity: 0.5,
-                }}>
-                  Langgata 31, 4306 Sandnes
-                </p>
-                <div style={{
-                  display: 'flex', gap: 6, marginTop: 8, alignItems: 'center',
-                }}>
-                  <div style={{
-                    width: 28, height: 28, borderRadius: '50%',
-                    background: 'rgba(221,179,179,0.22)',
-                    border: '1px solid rgba(221,179,179,0.40)',
-                  }} />
-                  <div style={{
-                    width: 28, height: 28, borderRadius: '50%',
-                    background: 'rgba(221,179,179,0.14)',
-                    border: '1px solid rgba(221,179,179,0.30)',
-                    marginLeft: -12,
-                  }} />
-                  <p style={{
-                    margin: 0, fontSize: 11, opacity: 0.5,
-                    letterSpacing: '0.04em',
-                  }}>
-                    somiklinikken.no
-                  </p>
-                </div>
-              </div>
-            </div>
+            />
           </div>
         </div>
       </section>

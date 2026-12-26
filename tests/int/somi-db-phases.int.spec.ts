@@ -256,25 +256,32 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI faser mot ekte
     const old = await mk(`db-gammel-${sfx}`, { publishedDate: '2020-01-01T00:00:00.000Z' })
     const noDate = await mk(`db-udatert-${sfx}`, {})
     const draft = await mk(`db-utkast-${sfx}`, { published: false })
+    // Eldre innlegg i produksjon har publishedDate lagret som tekst, og skal fortsatt vises.
+    const text = await mk(`db-tekstdato-${sfx}`, {})
+    await (payload.db as any).collections.posts.collection.updateOne(
+      { slug: text.slug },
+      { $set: { publishedDate: '2026-08-01T08:00:00.000Z' } },
+    )
     const sched = await mk(`db-planlagt-${sfx}`, { published: false })
     const when = new Date(Date.now() + 3600_000).toISOString()
     await confirm(editor, 'post_schedule', { post_id: String(sched.id), publish_at: when })
     const visible = (
       await payload.find({
         collection: 'posts',
-        where: visiblePostsWhere(),
+        where: await visiblePostsWhere(payload),
         limit: 200,
         overrideAccess: true,
       })
     ).docs.map((p) => p.slug)
     expect(visible).toContain(old.slug)
     expect(visible).toContain(noDate.slug)
+    expect(visible).toContain(text.slug)
     expect(visible).not.toContain(draft.slug)
     expect(visible).not.toContain(sched.slug) // planlagt i fremtiden
     const later = (
       await payload.find({
         collection: 'posts',
-        where: visiblePostsWhere(new Date(Date.now() + 2 * 3600_000)),
+        where: await visiblePostsWhere(payload, new Date(Date.now() + 2 * 3600_000)),
         limit: 200,
         overrideAccess: true,
       })
@@ -364,7 +371,7 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI faser mot ekte
     expect(m.tool_count_for_you).toBeLessThan(m.tool_count_server)
     expect(m.tools_for_you).not.toContain('case_list')
 
-    const data = await loadReceptionData(payload, { pageType: 'treatment', slug: 'prx-t33' })
+    const data = await loadReceptionData(payload, 'prx-t33')
     expect(data.treatment?.slug).toBe('prx-t33')
     expect(Array.isArray(data.prices)).toBe(true) // innholdet avhenger av om prislisten er initialisert i denne databasen
     const r = respond('Hvordan foregår behandlingen?', data)
@@ -372,7 +379,7 @@ describe.skipIf(process.env.SOMI_DATABASE_TESTS !== 'true')('SOMI faser mot ekte
     // ikke-publisert behandling gir ingen kontekst
     await confirm(owner, 'treatment_status', { slug: 'prx-t33', action: 'unpublish' })
     expect(
-      (await loadReceptionData(payload, { pageType: 'treatment', slug: 'prx-t33' })).treatment,
+      (await loadReceptionData(payload, 'prx-t33')).treatment,
     ).toBeUndefined()
     await confirm(owner, 'treatment_status', { slug: 'prx-t33', action: 'publish' })
   })
