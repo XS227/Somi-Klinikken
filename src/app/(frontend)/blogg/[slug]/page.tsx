@@ -1,3 +1,4 @@
+import { isScheduled, visiblePostsWhere } from '@/lib/somi/schedule'
 import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
 import { notFound } from 'next/navigation'
@@ -150,11 +151,11 @@ export default async function BloggPostPage({ params }: Props) {
     featuredImage?: { url?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null
   } | undefined
 
-  if (!post) notFound()
+  if (!post || isScheduled(post)) notFound()
 
   const relatedResult = await payload.find({
     collection: 'posts',
-    where: { slug: { not_equals: slug }, published: { not_equals: false } },
+    where: { and: [{ slug: { not_equals: slug } }, await visiblePostsWhere(payload)] },
     limit: 3,
     sort: '-publishedDate',
     depth: 1,
