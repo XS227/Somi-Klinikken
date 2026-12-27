@@ -35,7 +35,8 @@ const TREATMENT_MAP: Record<string, string[]> = {
     'oppfriskning-eyeliner-oppe-eller-nede',
     'skjonnhetsflekk',
     'fregner',
-    // Bryn og vipper har ingen egen side — nærmeste er PMU/bryn
+  ],
+  'vippeloft-sandnes': [
     'browlamination',
     'browlamination-vippeloft',
     'vippeloft',
@@ -154,7 +155,7 @@ export const legacyRedirects: Redirect[] = [
   r('/u.html', '/'),
   r('/leads.html', '/'),
   r('/faq.html', '/'),
-  r('/personvern.html', '/'),
+  r('/personvern.html', '/personvern'),
   r('/vilkar.html', '/'),
   r('/partials/:file([^/]+)\\.html', '/'),
   r('/priser.html', '/priser'),
@@ -172,11 +173,13 @@ export const legacyRedirects: Redirect[] = [
   r('/team.html', '/team'),
   r('/pmu.html', `${B}/permanent-makeup`),
 
+  r(`${B}/vippeloft`, `${B}/vippeloft-sandnes`),
+
   // Kategorier
   r('/kategorier/hudpleie.html', `${B}/medisinsk-hudpleie`),
   r('/kategorier/dermalogica.html', `${B}/klassisk-hudpleie`),
   r('/kategorier/microblading.html', `${B}/permanent-makeup`),
-  r('/kategorier/bryn-og-vipper.html', `${B}/permanent-makeup`),
+  r('/kategorier/bryn-og-vipper.html', `${B}/vippeloft-sandnes`),
 
   // Laser-pakkepriser (x-4) er alltid laser hårfjerning
   r(`${B}/:slug([^/]+-x-4)\\.html`, `${B}/laser-harfjerning`),
@@ -188,7 +191,7 @@ export const legacyRedirects: Redirect[] = [
   r('/blogg/velg-riktig-brynbehandling.html', '/blogg/permanent-makeup-naturlige-bryn'),
   r('/blogg/dermalogica-etterbehandling.html', '/blogg/hudpleie-dermalogica-sandnes'),
   r('/blogg/hygiene-og-sikkerhet.html', '/blogg'),
-  r('/blogg/vippeloft-varighet.html', '/blogg'),
+  r('/blogg/vippeloft-varighet.html', `${B}/vippeloft-sandnes`),
 
   // Catch-all: ukjente gamle .html-URL-er skal aldri gi 404
   r(`${B}/:slug([^/]+)\\.html`, B),

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { TreatmentVideos } from '@/components/TreatmentVideos'
+import { InternalLinkList } from '@/components/InternalLinkList'
+import { relatedForTreatment } from '@/lib/internalLinks'
 import type { TreatmentVideo } from '@/lib/content/behandlinger'
 
 export const metadata: Metadata = {
@@ -51,6 +53,10 @@ export default function VippeloftSandnes() {
           <Link className="btn btn--primary" href="/booking">Se ledige timer</Link>
           <a href="tel:+4792939171" style={{display:'inline-flex',alignItems:'center',fontWeight:700,color:'#473a3e'}}>Ring 929 39 171</a>
         </div>
+      </section>
+      <section style={{marginTop:44}}>
+        <h2 className="h2" style={{marginBottom:18}}>Andre behandlinger</h2>
+        <InternalLinkList links={relatedForTreatment('vippeloft-sandnes').treatments} />
       </section>
       <p style={{marginTop:24}}><Link href="/behandlinger" style={{textDecoration:'underline'}}>Alle behandlinger hos SOMI</Link></p>
     </div>

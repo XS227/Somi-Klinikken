@@ -122,7 +122,7 @@ export default async function BehandlingPage({ params }: Props) {
         }}>
           <div style={{
             position: 'absolute', inset: 0,
-            backgroundImage: 'url(/img/klinikk/somi-klinikken-interior-sandnes.webp)',
+            backgroundImage: 'url(/img/klinikk/somi-klinikken-interior-hero.webp)',
             backgroundSize: 'cover', backgroundPosition: 'center',
             opacity: 0.15,
           }} />

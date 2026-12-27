@@ -28,6 +28,8 @@ export const TREATMENT_LINKS = {
   'laser-harfjerning': t('laser-harfjerning', 'Laser hårfjerning', 'Varig hårfjerning med sertifisert laserspesialist.'),
   'injeksjonsbehandlinger': t('injeksjonsbehandlinger', 'Rynkebehandling og filler', 'Naturlig foryngelse med erfaren behandler.'),
   'harfjerning-voks-elektrolyse': t('harfjerning-voks-elektrolyse', 'Brasiliansk voksing og elektrolyse', 'Se pris og varighet for voksing alene eller i kombinasjon med andre områder.'),
+  'vippeloft-sandnes': t('vippeloft-sandnes', 'Vippeløft og brynstyling i Sandnes', 'Se pris og varighet for vippeløft, brynstyling og kombinasjoner.'),
+  'profhilo': t('profhilo', 'Profhilo i Sandnes', 'Les om behandlingen og hvordan den foregår hos SOMI.'),
   'gratis-konsultasjon': t('gratis-konsultasjon', 'Gratis hudkonsultasjon', 'Uforpliktende vurdering av hud og behandlingsønsker.'),
 } satisfies Record<string, InternalLink>
 
@@ -52,6 +54,7 @@ export const PRIORITY_TREATMENTS: TreatmentSlug[] = [
   'klassisk-hudpleie',
   'laser-tattoo-removal',
   'permanent-makeup',
+  'vippeloft-sandnes',
   'harfjerning-voks-elektrolyse',
   'biorepeel-cl3',
 ]
@@ -66,15 +69,17 @@ export const PRIORITY_GUIDES: BlogSlug[] = [
 
 const RELATED: Record<TreatmentSlug, { treatments: TreatmentSlug[]; posts: BlogSlug[] }> = {
   'medisinsk-hudpleie': { treatments: ['biorepeel-cl3', 'prx-t33', 'klassisk-hudpleie'], posts: ['prx-t33-vs-biorepeel-sandnes', 'gratis-konsultasjon-hudpleie-sandnes'] },
-  'klassisk-hudpleie': { treatments: ['medisinsk-hudpleie', 'biorepeel-cl3', 'permanent-makeup'], posts: ['hudpleie-dermalogica-sandnes', 'gratis-konsultasjon-hudpleie-sandnes'] },
+  'klassisk-hudpleie': { treatments: ['medisinsk-hudpleie', 'biorepeel-cl3', 'vippeloft-sandnes'], posts: ['hudpleie-dermalogica-sandnes', 'gratis-konsultasjon-hudpleie-sandnes'] },
   'biorepeel-cl3': { treatments: ['prx-t33', 'medisinsk-hudpleie', 'klassisk-hudpleie'], posts: ['prx-t33-vs-biorepeel-sandnes', 'hudpleie-dermalogica-sandnes'] },
   'prx-t33': { treatments: ['biorepeel-cl3', 'medisinsk-hudpleie', 'klassisk-hudpleie'], posts: ['prx-t33-vs-biorepeel-sandnes', 'gratis-konsultasjon-hudpleie-sandnes'] },
   'laser-tattoo-removal': { treatments: ['fjerning-permanent-makeup', 'laser-harfjerning', 'medisinsk-hudpleie'], posts: ['laser-tattoo-removal-sandnes'] },
   'fjerning-permanent-makeup': { treatments: ['laser-tattoo-removal', 'permanent-makeup', 'gratis-konsultasjon'], posts: ['microblading-sandnes', 'permanent-makeup-naturlige-bryn'] },
-  'permanent-makeup': { treatments: ['fjerning-permanent-makeup', 'klassisk-hudpleie', 'injeksjonsbehandlinger'], posts: ['permanent-makeup-naturlige-bryn', 'microblading-sandnes'] },
+  'permanent-makeup': { treatments: ['vippeloft-sandnes', 'fjerning-permanent-makeup', 'klassisk-hudpleie'], posts: ['permanent-makeup-naturlige-bryn', 'microblading-sandnes'] },
   'laser-harfjerning': { treatments: ['harfjerning-voks-elektrolyse', 'laser-tattoo-removal', 'medisinsk-hudpleie'], posts: ['laser-harfjerning-sandnes'] },
-  'injeksjonsbehandlinger': { treatments: ['prx-t33', 'biorepeel-cl3', 'medisinsk-hudpleie'], posts: ['injeksjonsbehandlinger-sandnes'] },
-  'harfjerning-voks-elektrolyse': { treatments: ['laser-harfjerning', 'permanent-makeup', 'klassisk-hudpleie'], posts: ['laser-harfjerning-sandnes'] },
+  'injeksjonsbehandlinger': { treatments: ['profhilo', 'prx-t33', 'medisinsk-hudpleie'], posts: ['injeksjonsbehandlinger-sandnes'] },
+  'harfjerning-voks-elektrolyse': { treatments: ['laser-harfjerning', 'vippeloft-sandnes', 'klassisk-hudpleie'], posts: ['laser-harfjerning-sandnes'] },
+  'vippeloft-sandnes': { treatments: ['permanent-makeup', 'klassisk-hudpleie', 'harfjerning-voks-elektrolyse'], posts: ['permanent-makeup-naturlige-bryn'] },
+  'profhilo': { treatments: ['injeksjonsbehandlinger', 'prx-t33', 'biorepeel-cl3'], posts: ['injeksjonsbehandlinger-sandnes'] },
   'gratis-konsultasjon': { treatments: ['medisinsk-hudpleie', 'biorepeel-cl3', 'laser-tattoo-removal'], posts: ['gratis-konsultasjon-hudpleie-sandnes', 'prx-t33-vs-biorepeel-sandnes'] },
 }
 
@@ -94,7 +99,7 @@ const POST_TREATMENTS: Record<string, TreatmentSlug[]> = {
   'gratis-konsultasjon-hudpleie-sandnes': ['gratis-konsultasjon', 'medisinsk-hudpleie', 'biorepeel-cl3'],
   'laser-tattoo-removal-sandnes': ['laser-tattoo-removal', 'fjerning-permanent-makeup'],
   'microblading-sandnes': ['permanent-makeup', 'fjerning-permanent-makeup'],
-  'permanent-makeup-naturlige-bryn': ['permanent-makeup', 'fjerning-permanent-makeup'],
+  'permanent-makeup-naturlige-bryn': ['permanent-makeup', 'vippeloft-sandnes', 'fjerning-permanent-makeup'],
   'laser-harfjerning-sandnes': ['laser-harfjerning', 'harfjerning-voks-elektrolyse'],
   'injeksjonsbehandlinger-sandnes': ['injeksjonsbehandlinger', 'prx-t33'],
   'moet-jane-kosmetisk-sykepleie-somi': ['injeksjonsbehandlinger', 'medisinsk-hudpleie'],

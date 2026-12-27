@@ -37,7 +37,7 @@ export function SomiVideoPlayer({ videos, heading, intro, compact }: { videos: S
               src={cur.src}
               poster={cur.poster}
               playsInline
-              preload="metadata"
+              preload={cur.poster ? 'none' : 'metadata'}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onEnded={() => { setPlaying(false); if (i < videos.length - 1) { setPlaying(true); go(i + 1) } }}

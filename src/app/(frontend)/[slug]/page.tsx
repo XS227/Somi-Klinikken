@@ -7,6 +7,13 @@ import { Render } from '@measured/puck/rsc'
 import type { Data } from '@measured/puck'
 import { puckConfig } from '@/puck/config'
 
+// Demosider skal kunne åpnes med lenke, men ikke ligge i Google.
+const DEMO = /-demo$/
+// Brukes bare når feltet i panelet er tomt.
+const DESCRIPTIONS: Record<string, string> = {
+  kontakt: 'Kontakt SOMI Klinikken i Langgata 31, Sandnes. Ring +47 929 39 171, send e-post eller book time på nett.',
+}
+
 type Props = {
   params: Promise<{ slug: string }>
 }
@@ -27,7 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: page.meta?.title ?? `${page.title} | SOMI Klinikken`,
-    description: page.meta?.description ?? undefined,
+    description: page.meta?.description || DESCRIPTIONS[slug],
+    ...(DEMO.test(slug) ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: `https://somiklinikken.no/${slug}`,
     },

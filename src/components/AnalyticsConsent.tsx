@@ -1,0 +1,115 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import styles from './AnalyticsConsent.module.css'
+
+const KEY = 'somi.samtykke.v1'
+const DAYS = 180
+type Choice = 'ja' | 'nei'
+type W = Window & {
+  dataLayer?: unknown[]
+  gtag?: (...args: unknown[]) => void
+  __somiConsent?: { analytics?: boolean }
+  [k: `ga-disable-${string}`]: boolean | undefined
+}
+
+function read(): Choice | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || 'null')
+    if (v && v.til > Date.now() && (v.valg === 'ja' || v.valg === 'nei')) return v.valg
+  } catch {}
+  return null
+}
+
+let started = false
+function apply(gaId: string, allow: boolean) {
+  const w = window as unknown as W
+  w.__somiConsent = { analytics: allow }
+  w[`ga-disable-${gaId}`] = !allow
+  if (!allow) {
+    if (started) w.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+    const host = location.hostname.replace(/^www\./, '')
+    for (const c of document.cookie.split('; ')) {
+      const name = c.split('=')[0]
+      if (!/^_ga(_|$)/.test(name)) continue
+      for (const domain of ['', `; Domain=${host}`, `; Domain=.${host}`]) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`
+    }
+    return
+  }
+  if (started) {
+    w.gtag?.('consent', 'update', { analytics_storage: 'granted' })
+    return
+  }
+  started = true
+  w.dataLayer = w.dataLayer || []
+  // gtag.js krever arguments-objektet, ikke en vanlig liste
+  w.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer!.push(arguments)
+  }
+  w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  w.gtag('js', new Date())
+  w.gtag('config', gaId)
+  const s = document.createElement('script')
+  s.async = true
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`
+  document.head.append(s)
+}
+
+/** Statistikk lastes først etter et ja. Klikk mot booking og telefon telles uten å si hvilken behandling eller person. */
+export default function AnalyticsConsent({ gaId }: { gaId: string }) {
+  const [open, setOpen] = useState(false)
+  const first = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const sync = () => {
+      const c = read()
+      apply(gaId, c === 'ja')
+      setOpen(c === null)
+    }
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href], [data-samtykke]')
+      if (!a) return
+      if (a.matches('[data-samtykke]')) {
+        setOpen(true)
+        requestAnimationFrame(() => first.current?.focus())
+        return
+      }
+      const w = window as unknown as W
+      if (!w.__somiConsent?.analytics) return
+      const url = new URL((a as HTMLAnchorElement).href, location.href)
+      if (url.hostname === 'somi.bestille.no') w.gtag?.('event', 'booking_click', { method: 'kalender' })
+      else if (url.origin === location.origin && url.pathname === '/booking' && location.pathname !== '/booking') w.gtag?.('event', 'booking_click', { method: 'bookingside' })
+      else if (url.protocol === 'tel:') w.gtag?.('event', 'phone_click')
+    }
+    sync()
+    const other = (e: StorageEvent) => { if (!e.key || e.key === KEY) sync() }
+    document.addEventListener('click', click, true)
+    window.addEventListener('storage', other)
+    return () => {
+      document.removeEventListener('click', click, true)
+      window.removeEventListener('storage', other)
+    }
+  }, [gaId])
+
+  function choose(valg: Choice) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ valg, til: Date.now() + DAYS * 86400000 }))
+    } catch {}
+    apply(gaId, valg === 'ja')
+    setOpen(false)
+  }
+
+  if (!open) return null
+  return (
+    <section className={styles.box} aria-label="Samtykke til statistikk" data-somi-samtykke>
+      <p>
+        Kan vi telle besøk med Google Analytics? Det hjelper oss å gjøre nettsiden bedre. <a href="/personvern">Les mer</a>
+      </p>
+      <div>
+        <button ref={first} type="button" onClick={() => choose('nei')}>Nei takk</button>
+        <button type="button" onClick={() => choose('ja')}>Ja, det er greit</button>
+      </div>
+    </section>
+  )
+}

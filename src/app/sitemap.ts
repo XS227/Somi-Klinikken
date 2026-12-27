@@ -20,6 +20,7 @@ const STATIC_ROUTES = [
   '/gavekort',
   '/team',
   '/blogg',
+  '/personvern',
 ]
 
 const BEHANDLING_SLUGS = [
@@ -71,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const reservedSlugs = new Set(['home', ...STATIC_ROUTES.filter(Boolean).map((r) => r.slice(1))])
 
     pageEntries = pagesResult.docs
-      .filter((page) => typeof page.slug === 'string' && page.slug.length > 0 && !reservedSlugs.has(page.slug))
+      .filter((page) => typeof page.slug === 'string' && page.slug.length > 0 && !reservedSlugs.has(page.slug) && !page.slug.endsWith('-demo'))
       .map((page) => ({
         url: `${BASE_URL}/${page.slug}`,
         lastModified: page.updatedAt ? new Date(page.updatedAt) : undefined,

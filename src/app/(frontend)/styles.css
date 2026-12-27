@@ -263,6 +263,9 @@ html:has(#somi-menu[open]), body:has(#somi-menu[open]) { overflow: hidden; }
   gap: 12px; flex-wrap: wrap;
 }
 .footer3-bottom p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.38); }
+.footer3-bottom p a, .footer3-bottom p button {
+  padding: 12px 8px; border: 0; background: none; font: inherit; color: rgba(255,255,255,0.72); text-decoration: underline; cursor: pointer;
+}
 .footer3-credits {
   font-size: 13px; color: rgba(255,255,255,0.38); text-decoration: none;
   transition: color var(--dur-2);

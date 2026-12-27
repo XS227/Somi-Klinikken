@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { SiteHeader } from '@/components/SiteHeader'
 import LaserCampaignNotice from '@/components/LaserCampaignNotice'
+import AnalyticsConsent from '@/components/AnalyticsConsent'
 import Receptionist from '@/components/Receptionist'
 import { SiteFooter } from '@/components/SiteFooter'
 import type { HeaderData } from '@/components/SiteHeader'
@@ -62,10 +63,6 @@ const siteScript = `
   }
 })();
 `
-
-const gaScript = GA_ID
-  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`
-  : ''
 
 function UnderArbeidPage() {
   return (
@@ -147,10 +144,12 @@ export default async function FrontendLayout({ children }: { children: React.Rea
     address: {
       '@type': 'PostalAddress',
       streetAddress: address.split(',')[0]?.trim(),
-      postalCode: address.split(',')[1]?.trim().split(' ')[0],
+      postalCode: address.match(/\b\d{4}\b/)?.[0] ?? '4306', // adressen i panelet kan mangle postnummer
       addressLocality: 'Sandnes',
       addressCountry: 'NO',
     },
+    geo: { '@type': 'GeoCoordinates', latitude: 58.852658, longitude: 5.735732 }, // Kartverket, Langgata 31
+    hasMap: 'https://www.google.com/maps?q=Langgata+31,+4306+Sandnes',
     sameAs: [instagram, facebook].filter(Boolean),
   }
 
@@ -167,12 +166,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <SiteFooter data={footerData} />
         {process.env.SOMI_FRONT_RECEPTIONIST_ENABLED === 'true' && <Receptionist />}
         <script dangerouslySetInnerHTML={{ __html: siteScript }} />
-        {GA_ID && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-            <script dangerouslySetInnerHTML={{ __html: gaScript }} />
-          </>
-        )}
+        {GA_ID && <AnalyticsConsent gaId={GA_ID} />}
       </body>
     </html>
   )

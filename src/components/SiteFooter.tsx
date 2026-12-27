@@ -117,6 +117,10 @@ export function SiteFooter({ data }: { data?: FooterData }) {
         {/* Bottom bar */}
         <div className="footer3-bottom">
           <p>{copyright.includes(String(year)) ? copyright : copyright.replace(/\d{4}/, String(year))}</p>
+          <p>
+            <a href="/personvern">Personvern</a>
+            <button type="button" data-samtykke>Samtykke</button>
+          </p>
           <a
             href="https://www.setai.no"
             target="_blank"
