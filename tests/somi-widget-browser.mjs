@@ -50,6 +50,11 @@ try {
   assert.equal(await page.locator('.somi-rcp__bubble').count(), 0, 'boblen gjentas ikke')
   ok('boble vises ikke på nytt i samme økt')
 
+  // 2b. Samtykkeboksen dekker ikke knappen på mobil
+  await btn.click({ trial: true, timeout: 5000 })
+  await page.getByRole('button', { name: 'Nei takk' }).click()
+  ok('samtykkeboksen dekker ikke knappen')
+
   // 3. Størrelser og plassering (nederst til høyre, trykkflater >= 44 px)
   const box = await btn.boundingBox()
   assert.ok(box.height >= 44 && box.width >= 44, 'knapp >= 44 px')

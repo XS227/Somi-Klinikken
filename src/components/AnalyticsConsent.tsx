@@ -60,6 +60,7 @@ function apply(gaId: string, allow: boolean) {
 export default function AnalyticsConsent({ gaId }: { gaId: string }) {
   const [open, setOpen] = useState(false)
   const first = useRef<HTMLButtonElement>(null)
+  const box = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const sync = () => {
@@ -92,6 +93,22 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
     }
   }, [gaId])
 
+  // På smale skjermer fyller boksen bunnen. Andre faste knapper løftes med --samtykke-h så de aldri dekkes.
+  useEffect(() => {
+    const el = box.current
+    if (!open || !el) return
+    const root = document.documentElement.style
+    const fit = () => root.setProperty('--samtykke-h', matchMedia('(max-width: 600px)').matches ? `${el.offsetHeight}px` : '0px')
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    window.addEventListener('resize', fit)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', fit)
+      root.removeProperty('--samtykke-h')
+    }
+  }, [open])
+
   function choose(valg: Choice) {
     try {
       localStorage.setItem(KEY, JSON.stringify({ valg, til: Date.now() + DAYS * 86400000 }))
@@ -102,7 +119,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
 
   if (!open) return null
   return (
-    <section className={styles.box} aria-label="Samtykke til statistikk" data-somi-samtykke>
+    <section ref={box} className={styles.box} aria-label="Samtykke til statistikk" data-somi-samtykke>
       <p>
         Kan vi telle besøk med Google Analytics? Det hjelper oss å gjøre nettsiden bedre. <a href="/personvern">Les mer</a>
       </p>
