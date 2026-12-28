@@ -1,3 +1,4 @@
+import { visitReport } from './visits'
 import { seoSummary } from './seo'
 import type { StaffContext } from './server'
 import { can } from './access'
@@ -41,6 +42,7 @@ export async function panelOverview({ payload, user }: StaffContext) {
   ])
   const seo = await seoSummary()
   return {
+    ...(can(user,'settings') ? { visits: await visitReport(payload).catch(() => null) } : {}),
     name: 'SOMI-panelet',
     identity: { id: user.id, name: user.name || user.email, role: user.role },
     onboarding: onboardingFor(user),

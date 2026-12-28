@@ -1,0 +1,12 @@
+{
+    "module": "besok",
+    "version": "1.0.0",
+    "schema": 1,
+    "files": {
+        "ENDRINGER.md": "b0fe137bf9e11ec4f1ba2c205fe0c4a7df4433aef809bdbb0b4cc35baf7bc4cf",
+        "besok.php": "8bf44e7a70ae2a56fa5c60c817462d718a009b1728860797c836f23c8b96c729",
+        "kontrakt.php": "90ed4220d072253e9a5d92282e92af3da99032b57c809859c0f281007fa8f1b5",
+        "visits.mjs": "61b32f768dd5a300bbe10418059631e22c2a4bf6210aafbaf1c4e8874dbbd1fc",
+        "visits.test.mjs": "611cdcb95c618340184243d9b54d8ac5dc069da0fc3bc144236a10b51eff99a5"
+    }
+}
