@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { observeVisits, clearVisit } from '@/lib/felles/besok/visits.mjs'
 import styles from './AnalyticsConsent.module.css'
 
 const KEY = 'somi.samtykke.v1'
@@ -16,7 +18,7 @@ type W = Window & {
 function read(): Choice | null {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || 'null')
-    if (v && v.til > Date.now() && (v.valg === 'ja' || v.valg === 'nei')) return v.valg
+    if (v && v.til > Date.now() && (v.valg === 'ja' || v.valg === 'nei')) return v.valg === 'nei' || v.visits === 1 ? v.valg : null
   } catch {}
   return null
 }
@@ -58,13 +60,33 @@ function apply(gaId: string, allow: boolean) {
 
 /** Statistikk lastes først etter et ja. Klikk mot booking og telefon telles uten å si hvilken behandling eller person. */
 export default function AnalyticsConsent({ gaId }: { gaId: string }) {
+  const pathname = usePathname()
+  const visits = useRef<ReturnType<typeof observeVisits> | null>(null)
+  const [accepted, setAccepted] = useState<boolean | null>(null)
   const [open, setOpen] = useState(false)
   const first = useRef<HTMLButtonElement>(null)
   const box = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    visits.current?.navigate()
+  }, [pathname])
+  useEffect(() => {
+    if (accepted === null) return
+    if (!accepted) {
+      clearVisit()
+      return
+    }
+    visits.current = observeVisits('/api/somi/visits', () => read() === 'ja', true)
+    return () => {
+      visits.current?.stop()
+      visits.current = null
+    }
+  }, [accepted])
+
+  useEffect(() => {
     const sync = () => {
       const c = read()
+      setAccepted(c === 'ja')
       apply(gaId, c === 'ja')
       setOpen(c === null)
     }
@@ -79,6 +101,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
       const w = window as unknown as W
       if (!w.__somiConsent?.analytics) return
       const url = new URL((a as HTMLAnchorElement).href, location.href)
+      if (url.hostname === 'somi.bestille.no') visits.current?.event('booking_click')
       if (url.hostname === 'somi.bestille.no') w.gtag?.('event', 'booking_click', { method: 'kalender' })
       else if (url.origin === location.origin && url.pathname === '/booking' && location.pathname !== '/booking') w.gtag?.('event', 'booking_click', { method: 'bookingside' })
       else if (url.protocol === 'tel:') w.gtag?.('event', 'phone_click')
@@ -111,8 +134,9 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
 
   function choose(valg: Choice) {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ valg, til: Date.now() + DAYS * 86400000 }))
+      localStorage.setItem(KEY, JSON.stringify({ valg, visits: 1, til: Date.now() + DAYS * 86400000 }))
     } catch {}
+    setAccepted(valg === 'ja' && read() === 'ja')
     apply(gaId, valg === 'ja')
     setOpen(false)
   }
@@ -121,7 +145,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
   return (
     <section ref={box} className={styles.box} aria-label="Samtykke til statistikk" data-somi-samtykke>
       <p>
-        Kan vi telle besøk med Google Analytics? Det hjelper oss å gjøre nettsiden bedre. <a href="/personvern">Les mer</a>
+        Kan vi telle besøk lokalt og med Google Analytics? Det hjelper oss å gjøre nettsiden bedre. <a href="/personvern">Les mer</a>
       </p>
       <div>
         <button ref={first} type="button" onClick={() => choose('nei')}>Nei takk</button>

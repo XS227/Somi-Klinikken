@@ -145,6 +145,30 @@ export async function PanelDashboard(props: AdminViewServerProps) {
       </div>
       <AgentWorkspace customerAccess={can(req.user, 'customers')} />
       <NotificationHelp userId={String(req.user.id)} />
+      {can(req.user, 'settings') && (
+        <section className="somi-section">
+          <div className="somi-section-heading">
+            <h2>Besøk i dag</h2>
+            <span>{data.visits?.day} · Norsk tid · Med samtykke</span>
+          </div>
+          <p>Hver handling telles én gang per sidevisning. Bookingklikk viser interesse. Bekreftede timer ser du i bookingsystemet.</p>
+          {!data.visits ? <p>Statistikken er utilgjengelig nå.</p> :
+            !data.visits.groups.length ? <p>Ingen registrerte besøk ennå.</p> :
+            <div className="somi-integration-grid">
+              {data.visits.groups.map(({key, counts}) => (
+                <article className="somi-card" key={key}>
+                  <h3>{key}</h3>
+                  {Object.entries(counts).map(([label, count]) => <p key={label}>{label} <strong>{count}</strong></p>)}
+                </article>
+              ))}
+            </div>}
+          {!!data.visits?.navigation.length && (
+            <details><summary>Videre navigasjon</summary>
+              {data.visits.navigation.map(([path, count]) => <p key={path}>{path} · {count}</p>)}
+            </details>
+          )}
+        </section>
+      )}
       <section className="somi-section">
         <div className="somi-section-heading">
           <h2>Tilkoblinger</h2>
