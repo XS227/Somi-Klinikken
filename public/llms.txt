@@ -1,0 +1,30 @@
+# SOMI Klinikken
+
+> SOMI Klinikken er en hud- og skjønnhetsklinikk i Langgata 31 i Sandnes. Klinikken tilbyr hudpleie, bryn, permanent makeup, vippeløft, voksing og laser. Konsultasjon er gratis.
+
+Denne filen er en oversikt for KI-assistenter. Priser og behandlinger kan endres, så bruk alltid prissiden som kilde. Innholdet er generell informasjon og erstatter ikke vurdering hos behandler. Resultater varierer fra person til person.
+
+## Viktige sider
+- [Behandlinger](https://somiklinikken.no/behandlinger): alle behandlinger
+- [Priser](https://somiklinikken.no/priser): gjeldende priser og varighet
+- [Bestill time](https://somiklinikken.no/booking): timebestilling på nett
+- [Gratis konsultasjon](https://somiklinikken.no/behandlinger/gratis-konsultasjon): for deg som er usikker på valg av behandling
+- [Resultater](https://somiklinikken.no/resultater): bilder fra klinikken
+- [Gavekort](https://somiklinikken.no/gavekort)
+
+## Behandlinger
+- [Medisinsk hudpleie](https://somiklinikken.no/behandlinger/medisinsk-hudpleie): hudanalyse, microneedling og peel
+- [Klassisk hudpleie](https://somiklinikken.no/behandlinger/klassisk-hudpleie): ansiktsbehandlinger med Dermalogica
+- [Permanent makeup og microblading](https://somiklinikken.no/behandlinger/permanent-makeup)
+- [Fjerning av permanent makeup](https://somiklinikken.no/behandlinger/fjerning-permanent-makeup)
+- [Vippeløft](https://somiklinikken.no/behandlinger/vippeloft-sandnes)
+- [Voksing og elektrolyse](https://somiklinikken.no/behandlinger/harfjerning-voks-elektrolyse)
+- [Laser hårfjerning](https://somiklinikken.no/behandlinger/laser-harfjerning)
+- [Tatoveringsfjerning med laser](https://somiklinikken.no/behandlinger/laser-tattoo-removal)
+
+## Om klinikken
+- [Om SOMI](https://somiklinikken.no/om)
+- [Teamet](https://somiklinikken.no/team)
+- [Blogg](https://somiklinikken.no/blogg): artikler om hud, bryn og laser
+- [Kontakt](https://somiklinikken.no/kontakt): Langgata 31, Sandnes, telefon +47 929 39 171
+- [Personvern](https://somiklinikken.no/personvern)
