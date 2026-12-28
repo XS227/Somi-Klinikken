@@ -1,0 +1,17 @@
+.box {
+  position: fixed; z-index: 9000; left: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px));
+  box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: #fff; color: #383838;
+  border: 1px solid #e8e6e4; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+}
+.box p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+.box a { color: inherit; text-decoration: underline; }
+.box div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Ja og nei er like tydelige */
+.box button {
+  min-height: 44px; padding: 8px 10px; border: 0; border-radius: 999px; background: #ddb3b3; color: #383838;
+  font: 600 15px/1.2 inherit; font-family: inherit; cursor: pointer;
+}
+.box button:focus-visible { outline: 3px solid #383838; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .box { left: 0; right: 0; bottom: 0; width: 100%; border-radius: 18px 18px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+}

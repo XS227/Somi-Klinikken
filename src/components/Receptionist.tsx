@@ -122,13 +122,13 @@ export default function Receptionist() {
   return (
     <div className="somi-rcp" onKeyDown={(e) => e.key === 'Escape' && open && close()}>
       <style>{`
-        .somi-rcp{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+        .somi-rcp{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--samtykke-h,0px));z-index:60;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
         .somi-rcp__btn{width:58px;height:58px;padding:0;flex:none;border-radius:50%;border:2px solid white;background:#fff url('/img/brand/somi-o.png?v=2') center/88% no-repeat;color:white;font:600 14px system-ui;cursor:pointer;box-shadow:0 4px 18px #38212638}
         .somi-rcp__btn[aria-expanded=true]{background:#383838}
         .somi-rcp__shortcuts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-weight:600;text-decoration:underline}
         .somi-rcp__btn:focus-visible,.somi-rcp__send:focus-visible,.somi-rcp__x:focus-visible,.somi-rcp input:focus-visible{outline:3px solid #DDB3B3;outline-offset:2px}
         .somi-rcp__bubble{background:#fff;color:#383838;border:1px solid rgba(56,56,56,.15);border-radius:14px;padding:9px 13px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-width:min(240px,calc(100vw - 24px))}
-        .somi-rcp__panel{width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 96px));display:flex;flex-direction:column;background:#fff;color:#383838;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.25);overflow:hidden}
+        .somi-rcp__panel{width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 96px - var(--samtykke-h,0px)));display:flex;flex-direction:column;background:#fff;color:#383838;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.25);overflow:hidden}
         .somi-rcp__head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#383838;color:#fff;font-weight:600}
         .somi-rcp__x{min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
         .somi-rcp__log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
