@@ -121,14 +121,14 @@ export function SiteFooter({ data }: { data?: FooterData }) {
             <a href="/personvern">Personvern</a>
             <button type="button" data-samtykke>Samtykke</button>
           </p>
-          <a
-            href="https://www.setai.no"
-            target="_blank"
-            rel="noopener"
-            className="footer3-credits"
-          >
-            Bygget av SETai
-          </a>
+          <p className="footer3-made">
+            <a href="https://www.setai.no" target="_blank" rel="noopener" className="footer3-credits">
+              Bygget av SETai
+            </a>
+            <a href="https://sipress.no/" target="_blank" rel="noopener" className="footer3-credits">
+              Laget med SIpress
+            </a>
+          </p>
         </div>
 
       </div>
