@@ -52,7 +52,10 @@ test('Tripletex transport, approved sources, review barrier and reconciliation',
         assert.equal(q.get('dateTo'),month==='2026-07'?'2026-08-01':'2027-01-01')
         return list([{id:1,employee:{id:17},activity:{id:4},date:month+'-05',approved,hours}])
       case '/salary/type':return list([{id:31}])
-      case '/salary/payslip':return list(duplicate?[{year:2026,month:7}]:[])
+      case '/salary/payslip':
+        // Tripletex svarer 422 når måneden mangler
+        assert.deepEqual(['yearFrom','monthFrom','yearTo','monthTo'].map(k=>q.get(k)),['2026','1','2027','1'])
+        return list(duplicate?[{year:2026,month:7}]:[])
       case '/salary/transaction/:createSalaryRun':
         assert.equal(opts.method,'POST')
         assert.deepEqual(JSON.parse(opts.body),[17])
