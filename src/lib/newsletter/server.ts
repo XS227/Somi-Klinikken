@@ -3,6 +3,7 @@ import nodemailer, { type Transporter } from 'nodemailer'
 import { headers as nextHeaders } from 'next/headers'
 import { getPayload, type Payload, type Where } from 'payload'
 import config from '@payload-config'
+import type {} from '@payloadcms/db-mongodb'
 import { renderEmail, type Template } from './render'
 import { can } from '@/lib/somi/access'
 
@@ -93,6 +94,27 @@ export async function enqueueCampaign(payload: Payload, campaignId: string) {
 
 const MAX_ATTEMPTS = 3
 
+const LEASE_MS = 10 * 60_000
+
+/** Én kjøring om gangen, også på tvers av prosesser. Etter et krasj slipper låsen av seg selv når fristen er ute. */
+export async function queueLock(payload: Payload) {
+  const db = payload.db.connection.db
+  if (!db) throw new Error('Databasen er utilgjengelig')
+  const locks = db.collection<{ _id: string; owner: string; until: Date }>('newsletter_locks')
+  const owner = crypto.randomUUID()
+  const until = () => new Date(Date.now() + LEASE_MS)
+  try {
+    await locks.updateOne({ _id: 'queue', until: { $lt: new Date() } }, { $set: { owner, until: until() } }, { upsert: true })
+  } catch (e) {
+    if ((e as { code?: number }).code === 11000) return null // en annen kjøring har låsen
+    throw e
+  }
+  return {
+    renew: async () => (await locks.updateOne({ _id: 'queue', owner }, { $set: { until: until() } })).matchedCount === 1,
+    release: async () => { await locks.deleteOne({ _id: 'queue', owner }) },
+  }
+}
+
 /** Process due campaigns and send up to one minute's worth of rate-limited mail. */
 export async function processQueue(payload: Payload) {
   const cfg = mailConfig()
@@ -101,6 +123,16 @@ export async function processQueue(payload: Payload) {
     result.skipped = !cfg.smtpConfigured ? 'SMTP er ikke konfigurert' : 'Utsendelse er ikke aktivert (NEWSLETTER_SENDING_ENABLED)'
     return result
   }
+  const lock = await queueLock(payload)
+  if (!lock) return { ...result, skipped: 'En annen utsendelse kjører allerede' }
+  try {
+    return await sendDue(payload, cfg, result, lock.renew)
+  } finally {
+    await lock.release()
+  }
+}
+
+async function sendDue(payload: Payload, cfg: ReturnType<typeof mailConfig>, result: { sent: number; failed: number; skipped: string }, renew: () => Promise<boolean>) {
   const now = new Date().toISOString()
   // Approved + due scheduled campaigns start sending.
   const due = await payload.find({ collection: 'newsletter-campaigns', where: { and: [{ status: { equals: 'scheduled' } }, { scheduledAt: { less_than_equal: now } }, { approvedAt: { exists: true } }] }, limit: 20, depth: 0 })
@@ -115,6 +147,7 @@ export async function processQueue(payload: Payload) {
     if (budget <= 0) break
     const q = await payload.find({ collection: 'newsletter-deliveries', where: { and: [{ campaign: { equals: c.id } }, { status: { equals: 'queued' } }, { nextAttemptAt: { less_than_equal: sendNow } }] }, limit: budget, depth: 0 })
     for (const d of q.docs) {
+      if (!(await renew())) return { ...result, skipped: 'Låsen gikk tapt. Resten sendes ved neste kjøring' }
       budget--
       const sub = await payload.find({ collection: 'newsletter-subscribers', where: { email: { equals: d.email } }, limit: 1, depth: 0 })
       const s = sub.docs[0]
