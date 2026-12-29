@@ -24,8 +24,8 @@ say "Gjeldende: $OLD_BRANCH @ ${OLD_SHA:0:7}; mål: origin/$TARGET_BRANCH"
 rollback() {
   say "!!! ROLLBACK"
   sudo systemctl stop $SVC || true
-  rm -rf "$REPO/.next"
-  mv "$BK/.next.old" "$REPO/.next" 2>/dev/null || cp -a "$BK/.next.copy" "$REPO/.next"
+  # Fjern det nye bygget bare når det forrige faktisk finnes.
+  if [ -d "$BK/.next.old" ]; then rm -rf "$REPO/.next"; mv "$BK/.next.old" "$REPO/.next"; fi
   git -C "$REPO" checkout -q "$OLD_BRANCH" 2>&1 || git -C "$REPO" checkout -q "$OLD_SHA"
   sudo systemctl start $SVC
   sleep 8
@@ -45,7 +45,6 @@ if git diff --quiet "$OLD_SHA" origin/$TARGET_BRANCH -- package.json package-loc
 # 2. Backup -------------------------------------------------------------------
 say "2/7 Backup til $BK"
 echo "$OLD_BRANCH $OLD_SHA" > "$BK/previous-commit.txt"
-cp -a "$REPO/.next" "$BK/.next.copy"
 cp "$REPO/.env" "$BK/env.copy" && chmod 600 "$BK/env.copy"
 ( cd "$REPO" && node -e '
 const {MongoClient}=require("mongodb");const {EJSON}=require("bson");const fs=require("fs");
@@ -59,7 +58,8 @@ chmod -R go-rwx "$BK"
 # 3. Stopp og bytt kode -------------------------------------------------------
 say "3/7 Stopper $SVC og bytter til $TARGET_BRANCH"
 sudo systemctl stop $SVC || { say "Kunne ikke stoppe tjenesten"; exit 1; }
-mv "$REPO/.next" "$BK/.next.old"
+# Flyttes, ikke kopieres: forrige bygg er sikkerhetskopien.
+mv "$REPO/.next" "$BK/.next.old" || { say "Kunne ikke flytte forrige bygg"; sudo systemctl start $SVC; exit 1; }
 git checkout -q -B $TARGET_BRANCH origin/$TARGET_BRANCH || rollback
 say "Kode: $(git log -1 --format='%h %s')"
 
@@ -104,6 +104,7 @@ say "Rollback senere: bash $BK/rollback.sh"
 cat > "$BK/rollback.sh" <<EOF
 #!/usr/bin/env bash
 set -e
+[ -d $BK/.next.old ] || { echo "Bygget i denne kopien er ryddet bort. Bygg commit $OLD_SHA på nytt."; exit 1; }
 sudo systemctl stop $SVC
 rm -rf $REPO/.next && cp -a $BK/.next.old $REPO/.next
 git -C $REPO checkout -q $OLD_BRANCH
@@ -111,3 +112,15 @@ sudo systemctl start $SVC
 sleep 8; curl -s -o /dev/null -w 'lokal HTTP %{http_code}\n' -m 20 http://127.0.0.1:3002/
 EOF
 chmod 700 "$BK/rollback.sh"
+
+# Rydding: byggcachen trengs ikke for tilbakerulling, og bare de nyeste byggene beholdes.
+# Database, .env og commit-nummer beholdes i alle kopier.
+rm -rf "$BK/.next.old/cache"
+KEEP=${SOMI_KEEP_BUILDS:-5}
+ls -1d "$(dirname "$BK")"/somi-deploy-20[0-9][0-9][0-9][0-9][0-9][0-9]T*Z 2>/dev/null | sort -r | tail -n +$((KEEP + 1)) | while read -r old; do
+  [ -d "$old/.next.old" ] || [ -d "$old/.next.copy" ] || continue
+  # Eldre rollback.sh sletter .next før den kopierer, så den må ikke kunne kjøres uten bygg.
+  [ -f "$old/rollback.sh" ] && mv "$old/rollback.sh" "$old/rollback.utgatt" && chmod 600 "$old/rollback.utgatt"
+  rm -rf "$old/.next.old" "$old/.next.copy"
+  say "Ryddet gammelt bygg i $(basename "$old") (database og .env er beholdt)"
+done
