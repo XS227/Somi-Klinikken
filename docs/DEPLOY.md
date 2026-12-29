@@ -6,7 +6,7 @@ Produksjon kjører på samme server som koden: `somi-klinikken.service` (`npm st
 
 1. PR er merget til `nextjs-app` og CI er grønn.
 2. På serveren: `bash deploy/release.sh`.
-3. Skriptet gjør, i rekkefølge: preflight (ren arbeidskopi, diskplass) → backup av `.next`, `.env` og databasen (EJSON) til `~/backups/somi-deploy-<tid>/` → stopper tjenesten og bytter til `nextjs-app` → `npm ci` hvis låsfilen er endret → bygg → start og helsesjekk → verifiserer sentrale sider og media → skriver `rollback.sh`.
+3. Skriptet gjør, i rekkefølge: preflight (ren arbeidskopi, diskplass) → backup av `.env` og databasen (EJSON), og flytting av forrige `.next`, til `~/backups/somi-deploy-<tid>/` → stopper tjenesten og bytter til `nextjs-app` → `npm ci` hvis låsfilen er endret → bygg → start og helsesjekk → verifiserer sentrale sider og media → skriver `rollback.sh`.
 4. Feiler bygg eller verifisering, rulles forrige versjon tilbake automatisk.
 
 Tjenesten er nede ca. 3–5 minutter under bygg.
@@ -16,6 +16,8 @@ Tjenesten er nede ca. 3–5 minutter under bygg.
 ```bash
 bash ~/backups/somi-deploy-<tid>/rollback.sh
 ```
+
+Etter en vellykket utrulling beholdes bygget fra de 5 siste (`SOMI_KEEP_BUILDS`). Database, `.env` og commit-nummer beholdes i alle kopier. Eldre versjoner må bygges på nytt fra commit-nummeret.
 
 Databasen røres ikke av tilbakerulling; eksporten i samme mappe er til manuell gjenoppretting.
 
