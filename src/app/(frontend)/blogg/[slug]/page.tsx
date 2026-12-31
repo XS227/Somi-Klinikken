@@ -1,3 +1,4 @@
+import { seoTitle } from '@/lib/seoTitle'
 import { isScheduled, visiblePostsWhere } from '@/lib/somi/schedule'
 import styles from '@/components/ClinicPhotos.module.css'
 import React from 'react'
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const isDraft = post.published === false
 
     return {
-      title: post.meta?.title ?? `${post.title} | SOMI Klinikken Sandnes`,
+      title: post.meta?.title ?? seoTitle(post.title),
       description: desc,
       openGraph: {
         type: 'article',
